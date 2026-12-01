@@ -31,7 +31,11 @@ class KnowledgeProfile:
 
 
 def build_profile(
-    solved: SolvedList, catalog: tuple[Problem, ...], taxonomy_ids: frozenset[str]
+    solved: SolvedList,
+    catalog: tuple[Problem, ...],
+    taxonomy_ids: frozenset[str],
+    *,
+    taxonomy_version: str = TAXONOMY_VERSION,
 ) -> KnowledgeProfile:
     """Build transparent bounded evidence from recency, difficulty and frequency.
 
@@ -98,7 +102,7 @@ def build_profile(
         solved.username,
         solved.source,
         solved.collected_at,
-        TAXONOMY_VERSION,
+        taxonomy_version,
         solved.total_reported,
         len(solved.problem_ids) - len(unknown) - len(metadata_only),
         tuple(sorted(unknown)),

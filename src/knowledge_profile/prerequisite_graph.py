@@ -3,6 +3,7 @@
 from collections import deque
 
 GRAPH_VERSION = "concept-dag-1"
+SERVING_GRAPH_VERSION = "concept-dag-2"
 
 # Edges point from a prerequisite to the concept that builds on it. This is a
 # reviewed teaching scaffold, not a claim that every problem requires every edge.
@@ -38,16 +39,27 @@ DEPENDENCIES: dict[str, tuple[str, ...]] = {
 }
 
 
-def validate_dag(taxonomy_ids: frozenset[str]) -> tuple[str, ...]:
+SERVING_DEPENDENCIES = {
+    **DEPENDENCIES,
+    "string_processing": (),
+    "simulation": (),
+    "computational_geometry": (),
+}
+
+
+def validate_dag(
+    taxonomy_ids: frozenset[str],
+    dependencies: dict[str, tuple[str, ...]] = DEPENDENCIES,
+) -> tuple[str, ...]:
     """Validate exact node coverage and return a deterministic topological order."""
-    if set(DEPENDENCIES) != set(taxonomy_ids):
+    if set(dependencies) != set(taxonomy_ids):
         raise ValueError(
             "Prerequisite DAG nodes must match the locked taxonomy exactly"
         )
-    dependents = {node: [] for node in DEPENDENCIES}
-    indegree = {node: len(parents) for node, parents in DEPENDENCIES.items()}
-    for node, parents in DEPENDENCIES.items():
-        if len(set(parents)) != len(parents) or set(parents) - set(DEPENDENCIES):
+    dependents = {node: [] for node in dependencies}
+    indegree = {node: len(parents) for node, parents in dependencies.items()}
+    for node, parents in dependencies.items():
+        if len(set(parents)) != len(parents) or set(parents) - set(dependencies):
             raise ValueError(f"Invalid prerequisites for {node}")
         for parent in parents:
             dependents[parent].append(node)
@@ -60,21 +72,21 @@ def validate_dag(taxonomy_ids: frozenset[str]) -> tuple[str, ...]:
             indegree[child] -= 1
             if indegree[child] == 0:
                 ready.append(child)
-    if len(order) != len(DEPENDENCIES):
+    if len(order) != len(dependencies):
         raise ValueError("Prerequisite graph contains a cycle")
     return tuple(order)
 
 
 def ancestors(concept_id: str) -> tuple[str, ...]:
     """Return transitive prerequisites in deterministic topological order."""
-    if concept_id not in DEPENDENCIES:
+    if concept_id not in SERVING_DEPENDENCIES:
         raise ValueError(f"Unknown concept: {concept_id}")
     needed: set[str] = set()
-    pending = list(DEPENDENCIES[concept_id])
+    pending = list(SERVING_DEPENDENCIES[concept_id])
     while pending:
         parent = pending.pop()
         if parent not in needed:
             needed.add(parent)
-            pending.extend(DEPENDENCIES[parent])
-    order = validate_dag(frozenset(DEPENDENCIES))
+            pending.extend(SERVING_DEPENDENCIES[parent])
+    order = validate_dag(frozenset(SERVING_DEPENDENCIES), SERVING_DEPENDENCIES)
     return tuple(node for node in order if node in needed)

@@ -5,7 +5,12 @@ from collections.abc import Iterable
 from datetime import date
 from pathlib import Path
 
-from .models import LEGACY_PROBLEM_SOURCE, TAXONOMY_VERSION, Problem
+from .models import (
+    LEGACY_PROBLEM_SOURCE,
+    SERVING_TAXONOMY_VERSION,
+    TAXONOMY_VERSION,
+    Problem,
+)
 
 _LEETCODE_PROBLEM_URL = re.compile(
     r"https://leetcode\.com/problems/([a-z0-9]+(?:-[a-z0-9]+)*)/"
@@ -24,14 +29,21 @@ class CatalogValidationError(ValueError):
     """Catalog data violates the frozen MVP schema or taxonomy."""
 
 
-def load_taxonomy_ids(path: Path) -> frozenset[str]:
+def load_taxonomy_ids(path: Path, *, version: str = TAXONOMY_VERSION) -> frozenset[str]:
     text = path.read_text(encoding="utf-8")
-    if f"**Version:** `{TAXONOMY_VERSION}`" not in text:
+    expected = {TAXONOMY_VERSION: 28, SERVING_TAXONOMY_VERSION: 31}.get(version)
+    if expected is None or f"**Version:** `{version}`" not in text:
         raise CatalogValidationError("Taxonomy version mismatch")
     ids = re.findall(r"^\| `([a-z][a-z0-9_]*)` \|", text, re.MULTILINE)
-    if len(ids) != 28 or len(set(ids)) != len(ids):
-        raise CatalogValidationError("Expected 28 unique taxonomy IDs")
+    if len(ids) != expected or len(set(ids)) != len(ids):
+        raise CatalogValidationError(f"Expected {expected} unique taxonomy IDs")
     return frozenset(ids)
+
+
+def load_serving_taxonomy(root: Path) -> frozenset[str]:
+    return load_taxonomy_ids(
+        root / "docs/CONCEPT_TAXONOMY_V2.md", version=SERVING_TAXONOMY_VERSION
+    )
 
 
 def validate_problem(problem: Problem, taxonomy_ids: frozenset[str]) -> None:

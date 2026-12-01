@@ -8,9 +8,15 @@ from pathlib import Path
 import pytest
 
 from src.data.catalog import load_seed, read_json, read_sqlite, write_json, write_sqlite
-from src.data.models import CURATED_CATALOG_VERSION, SERVING_CATALOG_VERSION
+from src.data.catalog_topics import project_topic
+from src.data.models import (
+    CATALOG_METADATA_VERSION,
+    SERVING_CATALOG_VERSION,
+    SERVING_TAXONOMY_VERSION,
+)
 from src.data.validation import (
     CatalogValidationError,
+    load_serving_taxonomy,
     load_taxonomy_ids,
     validate_catalog,
     validate_problem,
@@ -86,42 +92,53 @@ def test_committed_catalog_exports_match_seed(problems) -> None:
     assert read_sqlite(sample / "catalog_mvp-1.0.sqlite3", TAXONOMY) == problems
 
 
-def test_serving_catalog_extends_frozen_seed_in_both_formats(problems) -> None:
+def test_serving_catalog_fully_maps_current_dsa_pool(problems) -> None:
     sample = ROOT / "data/sample"
-    version = SERVING_CATALOG_VERSION
-    additions = load_seed(
-        sample / f"problems_additions_{CURATED_CATALOG_VERSION}.psv", TAXONOMY
+    taxonomy = load_serving_taxonomy(ROOT)
+    prior = read_json(
+        sample / f"catalog_{CATALOG_METADATA_VERSION}.json",
+        TAXONOMY,
+        version=CATALOG_METADATA_VERSION,
     )
-    metadata = load_seed(sample / f"problems_metadata_{version}.psv", TAXONOMY)
-    expected = validate_catalog((*problems, *additions, *metadata), TAXONOMY)
-    assert len(metadata) == 550
+    curated = {row.problem_id: row for row in prior if row.concepts}
+    assert len(curated) == 127
+    assert all(curated[row.problem_id] == row for row in problems)
+    assert set(TAXONOMY) < taxonomy
+    topics = load_seed(
+        sample / f"problems_topics_{SERVING_CATALOG_VERSION}.psv", taxonomy
+    )
+    expected = validate_catalog((*curated.values(), *topics), taxonomy)
+    assert len(topics) == 514 and len(expected) == 641
     assert all(
-        not row.tags and not row.concepts and row.acceptance_rate is None
-        for row in metadata
+        item.tags and item.concepts and "Database" not in item.tags for item in expected
     )
-    curated = validate_catalog((*problems, *additions), TAXONOMY)
-    assert (
-        read_sqlite(
-            sample / f"catalog_{CURATED_CATALOG_VERSION}.sqlite3",
-            TAXONOMY,
-            version=CURATED_CATALOG_VERSION,
-        )
-        == curated
-    )
-    json_path = sample / f"catalog_{version}.json"
-    sqlite_path = sample / f"catalog_{version}.sqlite3"
-    assert len(expected) == 677
-    assert read_json(json_path, TAXONOMY, version=version) == expected
-    assert read_sqlite(sqlite_path, TAXONOMY, version=version) == expected
+
+    json_path = sample / f"catalog_{SERVING_CATALOG_VERSION}.json"
+    sqlite_path = sample / f"catalog_{SERVING_CATALOG_VERSION}.sqlite3"
+    release = {
+        "version": SERVING_CATALOG_VERSION,
+        "taxonomy_version": SERVING_TAXONOMY_VERSION,
+    }
+    assert read_json(json_path, taxonomy, **release) == expected
+    assert read_sqlite(sqlite_path, taxonomy, **release) == expected
     with pytest.raises(CatalogValidationError, match="version"):
-        read_json(json_path, TAXONOMY)
+        read_json(json_path, taxonomy, version=SERVING_CATALOG_VERSION)
     with pytest.raises(CatalogValidationError, match="version"):
-        read_sqlite(sqlite_path, TAXONOMY)
-    assert all(
-        item.source.startswith("https://leetcode.com/problems/")
-        and item.acceptance_rate is None
-        for item in additions
-    )
+        read_sqlite(sqlite_path, taxonomy, version=SERVING_CATALOG_VERSION)
+
+    removed = {p.problem_id for p in prior} - {p.problem_id for p in expected}
+    assert len(removed) == 36 and {175, 1934, 2356} <= removed
+    assert all(item.acceptance_rate is None for item in topics)
+
+
+def test_topic_projection_prefers_specific_evidence_and_rejects_unsupported_topics() -> (
+    None
+):
+    assert project_topic(1, ("Array", "Trie"))[0] == "trie"
+    assert project_topic(2801, ("String", "Dynamic Programming"))[0] == "digit_dp"
+    assert project_topic(4081, ("Dynamic Programming", "Math"))[0] == "knapsack_dp"
+    with pytest.raises(CatalogValidationError, match="No supported concept"):
+        project_topic(1, ("Database",))
 
 
 def test_json_rejects_missing_fields_and_wrong_version(

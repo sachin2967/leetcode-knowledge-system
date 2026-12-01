@@ -106,3 +106,13 @@ practice export. This expands the serving catalog to 677 public problems in
 Concept-based recommendations, prerequisite diagnosis, grounded hints and learner
 evidence continue to require curated mappings. The original benchmark remains
 pinned to its own version and pool.
+
+## Scope amendment — complete serving catalog metadata (2 December 2026)
+
+The owner requested topic tags and concept mappings for the DSA problems and
+excluded SQL. The 641-problem serving catalog uses `mvp-2`, which preserves the
+existing 28 concept IDs and definitions and adds string processing, state
+simulation and computational geometry. The serving catalog, graph, profile and mentor use the new
+version. The frozen benchmark retains its original taxonomy and inputs. Imported
+topic-to-concept mappings record their evidence and need independent review before
+claims about mapping accuracy or ranking quality.

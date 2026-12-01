@@ -8,7 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from src.api.app import create_app
-from src.data.models import SERVING_CATALOG_VERSION
+from src.data.models import SERVING_CATALOG_VERSION, SERVING_TAXONOMY_VERSION
 from src.data.solved import SolvedList, SolvedListError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 @pytest.fixture
 def local_root(tmp_path: Path) -> Path:
     for relative in (
-        "docs/CONCEPT_TAXONOMY.md",
+        "docs/CONCEPT_TAXONOMY_V2.md",
         f"data/sample/catalog_{SERVING_CATALOG_VERSION}.sqlite3",
         "data/sample/demo_solved_mvp-1.json",
     ):
@@ -33,10 +33,10 @@ def test_demo_journey_and_openapi(local_root: Path) -> None:
 
     with TestClient(create_app(local_root, public_fetcher=no_network)) as client:
         assert client.get("/health").json() == {"status": "ok"}
-        assert len(client.get("/concepts").json()) == 28
+        assert len(client.get("/concepts").json()) == 31
         graph = client.get("/concept-graph").json()
-        assert len(graph["prerequisites"]) == 28
-        assert graph["version"] == "concept-dag-1"
+        assert len(graph["prerequisites"]) == 31
+        assert graph["version"] == "concept-dag-2"
         catalog = client.get("/catalog").json()
         assert {76, 732, 902} <= {p["problem_id"] for p in catalog}
         added_target = client.post("/practice", json={"target_problem_id": 732})
@@ -99,45 +99,50 @@ def test_practice_excludes_already_solved_problems(local_root: Path) -> None:
         assert 1 not in ids
 
 
-def test_metadata_only_discovery_and_solved_exclusion(local_root: Path) -> None:
+def test_expanded_catalog_supports_diagnosis_hints_and_solved_exclusion(
+    local_root: Path,
+) -> None:
     def fetch(username, catalog):
-        return SolvedList(username, (4,), "mock public accepts", "2026-12-02", 1)
+        return SolvedList(username, (6, 175), "mock public accepts", "2026-12-02", 2)
 
     with TestClient(create_app(local_root, public_fetcher=fetch)) as client:
         ready = client.get("/ready").json()
-        assert ready["catalog_size"] == 677
+        assert ready["catalog_size"] == 641
         assert ready["catalog_version"] == SERVING_CATALOG_VERSION
-        query = "Median of Two Sorted Arrays"
-        choice = {"query": query, "target_problem_id": 4}
+        assert ready["taxonomy_version"] == SERVING_TAXONOMY_VERSION
+        choice = {
+            "query": "Zigzag Conversion",
+            "target_problem_id": 6,
+            "concepts": ["string_processing"],
+        }
         demo = client.post("/practice", json=choice)
         assert demo.status_code == 200
         report = demo.json()
-        assert 4 in {row["problem_id"] for row in report["recommendations"]}
-        assert report["diagnosis"]["readiness"] == "Unavailable"
-        assert report["diagnosis"]["practice_path"] == []
+        assert 6 in {row["problem_id"] for row in report["recommendations"]}
+        assert report["diagnosis"]["target_problem_id"] == 6
+        assert report["diagnosis"]["missing_concepts"] == ["string_processing"]
+        assert report["diagnosis"]["practice_path"]
         hint = client.post(
             "/mentor",
-            json={"problem_id": 4, "question": "How should I start?", "level": 1},
+            json={"problem_id": 6, "question": "How should I start?", "level": 1},
         )
-        assert hint.status_code == 422
-        assert "curated" in hint.json()["detail"]
+        assert hint.status_code == 200
+        assert hint.json()["retrieved_concepts"] == ["string_processing"]
+        assert hint.json()["retrieved_evidence"][0].startswith("Catalog mapping:")
 
-        concepts = client.post(
-            "/practice", json={"query": query, "concepts": ["binary_search"]}
-        ).json()
-        assert concepts["recommendations"]
-        assert 4 not in {row["problem_id"] for row in concepts["recommendations"]}
+        sql = client.post("/practice", json={"target_problem_id": 175})
+        assert sql.status_code == 404
 
         public = client.post(
             "/practice",
             json={**choice, "source": {"mode": "public", "username": "fixture"}},
         ).json()
         profile = public["profile"]
-        assert profile["mapped_solves"] == 0
-        assert profile["unknown_problem_ids"] == []
-        assert profile["solved_without_concepts"] == [4]
-        assert all(row["status"] == "unobserved" for row in profile["concepts"])
-        assert 4 not in {row["problem_id"] for row in public["recommendations"]}
+        assert profile["taxonomy_version"] == SERVING_TAXONOMY_VERSION
+        assert profile["mapped_solves"] == 1
+        assert profile["unknown_problem_ids"] == [175]
+        assert profile["solved_without_concepts"] == []
+        assert 6 not in {row["problem_id"] for row in public["recommendations"]}
 
 
 def test_public_profile_preserves_sparse_and_unmapped_evidence(

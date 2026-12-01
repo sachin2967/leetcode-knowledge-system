@@ -21,7 +21,7 @@ trusted local use. Public hosting with personal-code access is deliberately not 
 
 ## Highlights
 
-- **28-concept prerequisite DAG** with transitive diagnosis and an ordered Easy-to-Hard
+- **31-concept prerequisite DAG** with transitive diagnosis and an ordered Easy-to-Hard
   practice path. Diagnosis explains coverage; it is not a solve-probability estimate.
 - **Evidence-based learner profile:** difficulty-weighted solves with recency decay and
   noisy-OR frequency aggregation; `covered` needs two distinct solves.
@@ -57,7 +57,7 @@ There is no FAISS or other vector index.
 ```mermaid
 flowchart LR
     S[Solved history<br/>demo fixture or public accepts] --> P[Concept profile<br/>weighted evidence]
-    C[(Catalog + taxonomy<br/>677 problems, 28 concepts)] --> P
+    C[(Catalog + taxonomy<br/>641 DSA problems, 31 concepts)] --> P
     P --> D[Prerequisite diagnosis<br/>DAG expansion]
     D --> R[Ranker<br/>concept-aware]
     C --> R
@@ -100,12 +100,11 @@ python -m streamlit run streamlit_app/app.py --server.address 127.0.0.1 --server
 
 The rebuild combines the [original seed](data/sample/problems_seed.psv),
 [16 curated additions](data/sample/problems_additions_mvp-1.1.psv), and
-[550 metadata-only entries](data/sample/problems_metadata_mvp-1.2.psv).
-It writes the serving catalog `mvp-1.2` as a
-[JSON export](data/sample/catalog_mvp-1.2.json) and
-[SQLite store](data/sample/catalog_mvp-1.2.sqlite3). The catalog contains 677
-problems. Each of the 127 curated problems has concept mappings. The other 550
-are searchable by title and show that their concept mappings are pending.
+[514 topic-enriched entries](data/sample/problems_topics_mvp-1.3.psv).
+It writes the serving catalog `mvp-1.3` as a
+[JSON export](data/sample/catalog_mvp-1.3.json) and
+[SQLite store](data/sample/catalog_mvp-1.3.sqlite3). All 641 DSA problems
+have topic tags and a concept mapping in the [serving taxonomy](docs/CONCEPT_TAXONOMY_V2.md).
 The rebuild runs offline. Acceptance rates are null. The UI defaults to the loopback API; set `LKS_API_URL` to
 override. In the UI, choose **demo**, target **76: Minimum Window Substring**, and submit
 to see evidence, missing prerequisites and the Easy-to-Hard path. Difficulty is a ranking
@@ -115,22 +114,22 @@ collection date, unmapped IDs and incomplete-history uncertainty; nothing is per
 
 ## Catalog intake
 
-The offline import examined 637 rows from an owner-provided practice export.
-It kept 635 distinct Accepted problems, found 85 already in the curated catalog,
-and added 550 metadata-only rows. The two other statuses were excluded and there
-were no duplicate Accepted IDs. Only the problem ID, title, difficulty, public
-URL and intake date are published in the metadata seed.
+The local practice export contributed 635 distinct Accepted IDs. The metadata
+intake matched 85 already in the curated catalog and added 550 public problem
+records in `mvp-1.2`. The raw export and account activity stay local.
 
-To audit another export, put the CSV under ignored `data/raw/` and run the command
-with the date you consulted it. It writes a fresh sanitized seed and prints counts.
+For `mvp-1.3`, a pinned public topic archive matched 543 of those 550 entries
+by slug, problem ID, title and difficulty. The remaining seven use tags and
+rationales derived from their public descriptions or hints. The serving pool
+excludes the archive's 36 Database entries. All 514 added DSA entries have a
+mapping rationale. Most use a deterministic projection from topic tags, and
+explicit overrides handle selected problems that need a more specific mapping.
+Mapping accuracy has yet to be independently measured. See the
+[topic provenance](data/sample/catalog_topic_sources_mvp-1.3.json).
 
-```powershell
-python -m scripts.prepare_catalog_metadata --source practice_history.csv --collected-at 2026-12-02 --output data/raw/catalog_metadata_check.psv
-```
-
-The 111-problem ranking benchmark and its archived popularity comparator stay
-pinned to `mvp-1.0`. The expanded serving catalog has no full-pool evaluation
-or popularity snapshot yet.
+The 111-problem ranking benchmark and its archived popularity comparator retain
+the `mvp-1.0` catalog and the `mvp-1` taxonomy. The 641-problem serving catalog
+still needs its own evaluation pool and popularity coverage.
 
 ## API
 
@@ -138,7 +137,7 @@ or popularity snapshot yet.
 | --- | --- |
 | `GET /health` | Loaded service health |
 | `GET /catalog`, `GET /concepts` | Validated catalog and locked concept IDs |
-| `GET /concept-graph` | Versioned prerequisite DAG covering the 28 stable concept IDs |
+| `GET /concept-graph` | Versioned prerequisite DAG covering the 31 serving concept IDs |
 | `POST /profiles` | `{ "mode": "demo" }` or `{ "mode": "public", "username": "..." }` |
 | `POST /practice` | Source, query, concepts, optional difficulty/target ID, and limit (1–50); returns profile, recommendations, and optional diagnosis/path |
 | `POST /mentor` | `{ "problem_id": 76, "question": "How should I start?", "level": 1 }`; returns one retrieved hint level (1–4) |
@@ -289,7 +288,7 @@ limited to this authored, incomplete pool.
 
 ## Diagnose prerequisites
 
-`src.knowledge_profile.prerequisite_graph` defines a versioned DAG across all 28 stable taxonomy IDs. Diagnosis expands each curated target mapping through transitive prerequisites and reports evidence IDs. Only `covered` evidence meets the Ready threshold; emerging or unobserved concepts appear as gaps, and an ordered Easy-to-Hard practice path is returned. This is a coverage explanation, never a solve-probability estimate. The edges are a reviewed teaching scaffold, not universal requirements for every problem.
+`src.knowledge_profile.prerequisite_graph` defines a versioned DAG across all 31 serving concept IDs. Diagnosis expands each curated target mapping through transitive prerequisites and reports evidence IDs. Only `covered` evidence meets the Ready threshold; emerging or unobserved concepts appear as gaps, and an ordered Easy-to-Hard practice path is returned. This is a coverage explanation, never a solve-probability estimate. The edges are a reviewed teaching scaffold, not universal requirements for every problem.
 
 ## Import and retrieve your accepted code (local only)
 
@@ -329,7 +328,7 @@ of this establishes cloud availability or model safety.
 
 | Capability | Status |
 | --- | --- |
-| Catalog and 28-concept taxonomy | Complete |
+| 641-problem DSA catalog and 31-concept taxonomy | Complete coverage |
 | Profiles from public history and demo fixture | Complete |
 | Frozen ranking and guardrail evaluations | Complete (small, scoped) |
 | Prerequisite diagnosis and practice paths | Complete |

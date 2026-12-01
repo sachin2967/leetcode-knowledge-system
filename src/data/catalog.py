@@ -89,11 +89,12 @@ def write_json(
     taxonomy_ids: frozenset[str],
     *,
     version: str = CATALOG_VERSION,
+    taxonomy_version: str = TAXONOMY_VERSION,
 ) -> None:
     problems = validate_catalog(problems, taxonomy_ids)
     payload = {
         "catalog_version": version,
-        "taxonomy_version": TAXONOMY_VERSION,
+        "taxonomy_version": taxonomy_version,
         "problems": [asdict(problem) for problem in problems],
     }
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -103,12 +104,16 @@ def write_json(
 
 
 def read_json(
-    path: Path, taxonomy_ids: frozenset[str], *, version: str = CATALOG_VERSION
+    path: Path,
+    taxonomy_ids: frozenset[str],
+    *,
+    version: str = CATALOG_VERSION,
+    taxonomy_version: str = TAXONOMY_VERSION,
 ) -> tuple[Problem, ...]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     if set(payload) != {"catalog_version", "taxonomy_version", "problems"} or (
         payload["catalog_version"] != version
-        or payload["taxonomy_version"] != TAXONOMY_VERSION
+        or payload["taxonomy_version"] != taxonomy_version
     ):
         raise CatalogValidationError("Catalog or taxonomy version mismatch")
     return validate_catalog(
@@ -122,6 +127,7 @@ def write_sqlite(
     taxonomy_ids: frozenset[str],
     *,
     version: str = CATALOG_VERSION,
+    taxonomy_version: str = TAXONOMY_VERSION,
 ) -> None:
     problems = validate_catalog(problems, taxonomy_ids)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -150,7 +156,7 @@ def write_sqlite(
                 "INSERT INTO metadata VALUES (?, ?)",
                 [
                     ("catalog_version", version),
-                    ("taxonomy_version", TAXONOMY_VERSION),
+                    ("taxonomy_version", taxonomy_version),
                 ],
             )
             db.executemany(
@@ -183,13 +189,17 @@ def write_sqlite(
 
 
 def read_sqlite(
-    path: Path, taxonomy_ids: frozenset[str], *, version: str = CATALOG_VERSION
+    path: Path,
+    taxonomy_ids: frozenset[str],
+    *,
+    version: str = CATALOG_VERSION,
+    taxonomy_version: str = TAXONOMY_VERSION,
 ) -> tuple[Problem, ...]:
     with closing(sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True)) as db:
         metadata = dict(db.execute("SELECT key, value FROM metadata"))
         if metadata != {
             "catalog_version": version,
-            "taxonomy_version": TAXONOMY_VERSION,
+            "taxonomy_version": taxonomy_version,
         }:
             raise CatalogValidationError("Catalog or taxonomy version mismatch")
         rows = db.execute(

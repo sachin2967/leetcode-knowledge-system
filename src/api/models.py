@@ -27,7 +27,7 @@ class ProfileRequest(RequestModel):
 class PracticeRequest(RequestModel):
     source: ProfileRequest = Field(default_factory=ProfileRequest)
     query: str = Field(default="", max_length=500)
-    concepts: list[str] = Field(default_factory=list, max_length=28)
+    concepts: list[str] = Field(default_factory=list, max_length=31)
     difficulty: Literal["Easy", "Medium", "Hard"] | None = None
     limit: int = Field(default=10, ge=1, le=50, strict=True)
     target_problem_id: int | None = Field(default=None, gt=0, strict=True)

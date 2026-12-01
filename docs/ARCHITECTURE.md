@@ -14,7 +14,7 @@ flowchart LR
     C --> K
     C --> R[Candidate retrieval and ranking]
     K --> D[Prerequisite diagnosis]
-    G[28-node prerequisite DAG] --> D
+    G[31-node serving prerequisite DAG] --> D
     K --> R
     C --> Q[Pattern cards and invariants]
     Q --> H[Socratic retrieval and hint ladder]
@@ -61,7 +61,7 @@ Node.js, heavy React, a mandatory vector database, and cloud infrastructure are 
 
 ## Decision record
 
-1. **Taxonomy first.** Use the 28 IDs in [CONCEPT_TAXONOMY.md](CONCEPT_TAXONOMY.md) for all MVP labels. Later changes require an explicit version and migration plan.
+1. **Taxonomy first.** Use the [serving taxonomy](CONCEPT_TAXONOMY_V2.md) for product concepts and the [frozen taxonomy](CONCEPT_TAXONOMY.md) for existing evaluation fixtures. Changes require a new version and migration plan.
 2. **Public list for profile, opt-in code for templates.** A public profile does not imply access to submissions.
 3. **Prerequisite coverage has narrow meaning.** “Ready” is an explanation of recorded concept coverage, not a calibrated prediction.
 4. **Baseline before sophistication.** Freeze evaluation data and measure tag overlap and popularity before embedding features or learning to rank.
@@ -119,9 +119,32 @@ them from evidence. Practice still excludes those known solves. Diagnosis
 reports unavailable when concepts are missing. The archived popularity baseline
 and existing evaluation results cover the 111-problem `mvp-1.0` pool.
 
+### Serving catalog mvp-1.3
+
+The serving pool keeps the 127 curated problems and enriches 514 previously
+metadata-only DSA problems. A pinned topic archive supplies tags for 507 of
+those 514. Seven newer problems use curated tags based on first-party
+descriptions or hints. Another 36 archive matches were classified Database
+and excluded from the serving pool. The [topic source record](../data/sample/catalog_topic_sources_mvp-1.3.json)
+includes the archive revision, digest and match counts. Each new row includes
+its public URL and a mapping rationale. Source tags identify candidate
+solution families and each row is projected to one concept. The mentor
+labels projection evidence as a catalog mapping.
+
+The serving snapshots use `mvp-2` and `concept-dag-2`. The three added
+concepts have no asserted prerequisites. Demo evidence, the profile builder,
+mentor cards and catalog readers support the expanded taxonomy. Prior catalog
+versions retain their original taxonomy metadata. To regenerate a fresh copy
+of the topic seed from the exact pinned archive, use the offline preparation
+command, then compare to the committed seed.
+
+```powershell
+python -m scripts.prepare_catalog_topics --archive data/raw/topic_archive.json --output data/raw/topics_check.psv
+```
+
 ## Milestones 4–5 diagnosis and personal retrieval
 
-Diagnosis uses a reviewed target-ID map plus the transitive closure of the versioned 28-node concept DAG in `src/knowledge_profile/prerequisite_graph.py`. It compares stable taxonomy IDs against profile evidence; the `covered` status alone satisfies Ready. Emerging and unobserved evidence are returned with supporting IDs and become practice gaps. The graph is a teaching scaffold rather than a universal prerequisite truth.
+Diagnosis uses a reviewed target-ID map plus the transitive closure of the versioned concept DAG in `src/knowledge_profile/prerequisite_graph.py`. It compares stable taxonomy IDs against profile evidence; the `covered` status alone satisfies Ready. Emerging and unobserved evidence are returned with supporting IDs and become practice gaps. The graph is a teaching scaffold rather than a universal prerequisite truth.
 
 Personal accepted code is imported only by an explicit call with `owner_authorized=True`. The source must be under ignored `data/raw/`; rows must identify the same owner and be marked accepted. The private corpus is stored beneath a SHA-256-derived owner directory and retrieval validates owner attribution before returning snippets. This boundary is local and opt-in; it is not multi-user authentication or hosted authorization. Missing corpus, empty corpus, and no search match have separate states. No real private code is present in fixtures or tests.
 
