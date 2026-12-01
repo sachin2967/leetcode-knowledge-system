@@ -9,10 +9,15 @@ from contextlib import closing
 from dataclasses import asdict
 from pathlib import Path
 
-from .models import CATALOG_VERSION, TAXONOMY_VERSION, ConceptMapping, Problem
+from .models import (
+    CATALOG_VERSION,
+    LEGACY_PROBLEM_SOURCE,
+    TAXONOMY_VERSION,
+    ConceptMapping,
+    Problem,
+)
 from .validation import CatalogValidationError, validate_catalog
 
-SOURCE = "LeetCode public problem page (manual curation)"
 FIELDS = frozenset(Problem.__dataclass_fields__)
 
 
@@ -38,7 +43,8 @@ def load_seed(path: Path, taxonomy_ids: frozenset[str]) -> tuple[Problem, ...]:
     with path.open(encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle, delimiter="|")
         required = {"problem_id", "title", "difficulty", "tags", "concepts", "notes"}
-        if not reader.fieldnames or set(reader.fieldnames) != required:
+        fields = set(reader.fieldnames or ())
+        if fields not in (required, required | {"source", "collected_at"}):
             raise CatalogValidationError("Seed columns mismatch")
         for line, row in enumerate(reader, start=2):
             try:
@@ -50,8 +56,8 @@ def load_seed(path: Path, taxonomy_ids: frozenset[str]) -> tuple[Problem, ...]:
                         tags=tuple(row["tags"].split(";")),
                         concepts=tuple(row["concepts"].split(";")),
                         acceptance_rate=None,
-                        source=SOURCE,
-                        collected_at="2026-10-14",
+                        source=row.get("source", LEGACY_PROBLEM_SOURCE),
+                        collected_at=row.get("collected_at", "2026-10-14"),
                         notes=row["notes"],
                     )
                 )
@@ -68,11 +74,15 @@ def mappings_for(problem: Problem) -> tuple[ConceptMapping, ...]:
 
 
 def write_json(
-    path: Path, problems: tuple[Problem, ...], taxonomy_ids: frozenset[str]
+    path: Path,
+    problems: tuple[Problem, ...],
+    taxonomy_ids: frozenset[str],
+    *,
+    version: str = CATALOG_VERSION,
 ) -> None:
     problems = validate_catalog(problems, taxonomy_ids)
     payload = {
-        "catalog_version": CATALOG_VERSION,
+        "catalog_version": version,
         "taxonomy_version": TAXONOMY_VERSION,
         "problems": [asdict(problem) for problem in problems],
     }
@@ -82,10 +92,12 @@ def write_json(
     )
 
 
-def read_json(path: Path, taxonomy_ids: frozenset[str]) -> tuple[Problem, ...]:
+def read_json(
+    path: Path, taxonomy_ids: frozenset[str], *, version: str = CATALOG_VERSION
+) -> tuple[Problem, ...]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     if set(payload) != {"catalog_version", "taxonomy_version", "problems"} or (
-        payload["catalog_version"] != CATALOG_VERSION
+        payload["catalog_version"] != version
         or payload["taxonomy_version"] != TAXONOMY_VERSION
     ):
         raise CatalogValidationError("Catalog or taxonomy version mismatch")
@@ -95,7 +107,11 @@ def read_json(path: Path, taxonomy_ids: frozenset[str]) -> tuple[Problem, ...]:
 
 
 def write_sqlite(
-    path: Path, problems: tuple[Problem, ...], taxonomy_ids: frozenset[str]
+    path: Path,
+    problems: tuple[Problem, ...],
+    taxonomy_ids: frozenset[str],
+    *,
+    version: str = CATALOG_VERSION,
 ) -> None:
     problems = validate_catalog(problems, taxonomy_ids)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -123,7 +139,7 @@ def write_sqlite(
             db.executemany(
                 "INSERT INTO metadata VALUES (?, ?)",
                 [
-                    ("catalog_version", CATALOG_VERSION),
+                    ("catalog_version", version),
                     ("taxonomy_version", TAXONOMY_VERSION),
                 ],
             )
@@ -156,11 +172,13 @@ def write_sqlite(
         temporary_path.unlink(missing_ok=True)
 
 
-def read_sqlite(path: Path, taxonomy_ids: frozenset[str]) -> tuple[Problem, ...]:
+def read_sqlite(
+    path: Path, taxonomy_ids: frozenset[str], *, version: str = CATALOG_VERSION
+) -> tuple[Problem, ...]:
     with closing(sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True)) as db:
         metadata = dict(db.execute("SELECT key, value FROM metadata"))
         if metadata != {
-            "catalog_version": CATALOG_VERSION,
+            "catalog_version": version,
             "taxonomy_version": TAXONOMY_VERSION,
         }:
             raise CatalogValidationError("Catalog or taxonomy version mismatch")

@@ -24,7 +24,7 @@ from src.api.models import (
     TemplateRequest,
 )
 from src.data.catalog import read_sqlite
-from src.data.models import Problem
+from src.data.models import SERVING_CATALOG_VERSION, Problem
 from src.data.personal_code import (
     PersonalCodeError,
     TemplateSearch,
@@ -70,7 +70,9 @@ def create_app(
         )
         validate_dag(application.state.taxonomy)
         application.state.catalog = read_sqlite(
-            root / "data/sample/catalog_mvp-1.0.sqlite3", application.state.taxonomy
+            root / f"data/sample/catalog_{SERVING_CATALOG_VERSION}.sqlite3",
+            application.state.taxonomy,
+            version=SERVING_CATALOG_VERSION,
         )
         yield
 

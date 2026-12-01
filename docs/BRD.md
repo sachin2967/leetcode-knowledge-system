@@ -85,3 +85,15 @@ the dedicated Compose profile mounts no raw/personal data. Request bodies are
 bounded and the image runs as a non-root user. This is not authenticated multi-user
 hosting: TLS, external access controls, and per-client rate limits remain deployment
 requirements. Trusted local behavior and the frozen evaluation set are preserved.
+
+## Scope amendment — catalog coverage expansion (2 December 2026)
+
+The owner approved a first catalog expansion guided by an owner-supplied practice
+export. Select problems marked Accepted whose public metadata and standard
+solutions support underrepresented concepts in the existing taxonomy. The catalog
+ships public problem metadata and curated mappings. Account identifiers,
+submission statuses, dates, counts and code stay out of the catalog and repository.
+
+The serving catalog advances to `mvp-1.1`. Existing evaluations retain their
+111-problem `mvp-1.0` snapshot and frozen judgments. Evaluating the expanded
+catalog requires its own frozen pool and matching baseline coverage.

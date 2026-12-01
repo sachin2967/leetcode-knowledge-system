@@ -5,7 +5,7 @@ from collections.abc import Iterable
 from datetime import date
 from pathlib import Path
 
-from .models import TAXONOMY_VERSION, Problem
+from .models import LEGACY_PROBLEM_SOURCE, TAXONOMY_VERSION, Problem
 
 
 class CatalogValidationError(ValueError):
@@ -76,7 +76,9 @@ def validate_problem(problem: Problem, taxonomy_ids: frozenset[str]) -> None:
         raise CatalogValidationError(
             f"Problem {problem.problem_id}: invalid collected_at"
         ) from exc
-    if problem.source != "LeetCode public problem page (manual curation)":
+    if problem.source != LEGACY_PROBLEM_SOURCE and not re.fullmatch(
+        r"https://leetcode\.com/problems/[a-z0-9]+(?:-[a-z0-9]+)*/", problem.source
+    ):
         raise CatalogValidationError(f"Problem {problem.problem_id}: unexpected source")
 
 

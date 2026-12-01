@@ -57,7 +57,7 @@ There is no FAISS or other vector index.
 ```mermaid
 flowchart LR
     S[Solved history<br/>demo fixture or public accepts] --> P[Concept profile<br/>weighted evidence]
-    C[(Catalog + taxonomy<br/>111 problems, 28 concepts)] --> P
+    C[(Catalog + taxonomy<br/>127 problems, 28 concepts)] --> P
     P --> D[Prerequisite diagnosis<br/>DAG expansion]
     D --> R[Ranker<br/>concept-aware]
     C --> R
@@ -98,11 +98,15 @@ python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000
 python -m streamlit run streamlit_app/app.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-The rebuild validates the curated [seed](data/sample/problems_seed.psv) against the locked
-taxonomy and writes the versioned [JSON export](data/sample/catalog_mvp-1.0.json) and
-[SQLite store](data/sample/catalog_mvp-1.0.sqlite3). No network access or LeetCode
-credentials are needed. Acceptance rates are `null` (no frozen source snapshot) and tags
-are brief manual labels. The UI defaults to the loopback API; set `LKS_API_URL` to
+The rebuild combines the [original seed](data/sample/problems_seed.psv) and the
+[curated additions](data/sample/problems_additions_mvp-1.1.psv), validates them
+against the locked taxonomy, and writes the serving catalog's
+[JSON export](data/sample/catalog_mvp-1.1.json) and
+[SQLite store](data/sample/catalog_mvp-1.1.sqlite3). The 16 additions focus on
+underrepresented concepts and record public problem URLs with mapping reasons.
+The existing ranking evaluations still use their original 111-problem catalog.
+The rebuild is offline and needs no LeetCode credentials. Catalog acceptance
+rates are null and tags are curated labels. The UI defaults to the loopback API; set `LKS_API_URL` to
 override. In the UI, choose **demo**, target **76: Minimum Window Substring**, and submit
 to see evidence, missing prerequisites and the Easy-to-Hard path. Difficulty is a ranking
 preference, not a hard filter, and scores are ordering signals, not probabilities.

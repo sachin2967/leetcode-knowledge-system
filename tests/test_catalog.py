@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from src.data.catalog import load_seed, read_json, read_sqlite, write_json, write_sqlite
+from src.data.models import SERVING_CATALOG_VERSION
 from src.data.validation import (
     CatalogValidationError,
     load_taxonomy_ids,
@@ -46,6 +47,7 @@ def test_seed_size_coverage_and_known_mappings(problems) -> None:
         {"tags": ()},
         {"concepts": ("unknown_id",)},
         {"source": ""},
+        {"source": "https://leetcode.com.example.org/problems/two-sum/"},
         {"collected_at": "yesterday"},
         {"acceptance_rate": 101.0},
         {"notes": ""},
@@ -82,6 +84,27 @@ def test_committed_catalog_exports_match_seed(problems) -> None:
     sample = ROOT / "data/sample"
     assert read_json(sample / "catalog_mvp-1.0.json", TAXONOMY) == problems
     assert read_sqlite(sample / "catalog_mvp-1.0.sqlite3", TAXONOMY) == problems
+
+
+def test_serving_catalog_extends_frozen_seed_in_both_formats(problems) -> None:
+    sample = ROOT / "data/sample"
+    version = SERVING_CATALOG_VERSION
+    additions = load_seed(sample / f"problems_additions_{version}.psv", TAXONOMY)
+    expected = validate_catalog((*problems, *additions), TAXONOMY)
+    json_path = sample / f"catalog_{version}.json"
+    sqlite_path = sample / f"catalog_{version}.sqlite3"
+    assert len(expected) == 127
+    assert read_json(json_path, TAXONOMY, version=version) == expected
+    assert read_sqlite(sqlite_path, TAXONOMY, version=version) == expected
+    with pytest.raises(CatalogValidationError, match="version"):
+        read_json(json_path, TAXONOMY)
+    with pytest.raises(CatalogValidationError, match="version"):
+        read_sqlite(sqlite_path, TAXONOMY)
+    assert all(
+        item.source.startswith("https://leetcode.com/problems/")
+        and item.acceptance_rate is None
+        for item in additions
+    )
 
 
 def test_json_rejects_missing_fields_and_wrong_version(

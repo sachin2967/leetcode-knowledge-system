@@ -8,6 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from src.api.app import create_app
+from src.data.models import SERVING_CATALOG_VERSION
 from src.data.solved import SolvedList, SolvedListError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def local_root(tmp_path: Path) -> Path:
     for relative in (
         "docs/CONCEPT_TAXONOMY.md",
-        "data/sample/catalog_mvp-1.0.sqlite3",
+        f"data/sample/catalog_{SERVING_CATALOG_VERSION}.sqlite3",
         "data/sample/demo_solved_mvp-1.json",
     ):
         destination = tmp_path / relative
@@ -37,7 +38,10 @@ def test_demo_journey_and_openapi(local_root: Path) -> None:
         assert len(graph["prerequisites"]) == 28
         assert graph["version"] == "concept-dag-1"
         catalog = client.get("/catalog").json()
-        assert any(p["problem_id"] == 76 for p in catalog)
+        assert {76, 732, 902} <= {p["problem_id"] for p in catalog}
+        added_target = client.post("/practice", json={"target_problem_id": 732})
+        assert added_target.status_code == 200
+        assert added_target.json()["diagnosis"]["target_problem_id"] == 732
         result = client.post(
             "/practice",
             json={

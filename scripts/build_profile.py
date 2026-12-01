@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from src.data.catalog import read_sqlite
+from src.data.models import SERVING_CATALOG_VERSION
 from src.data.solved import SolvedListError, fetch_public_solved, read_solved_fixture
 from src.data.validation import load_taxonomy_ids
 from src.knowledge_profile.profile import build_profile, profile_dict
@@ -21,7 +22,11 @@ def main() -> None:
     source.add_argument("--username", help="Fetch a public LeetCode accepted list")
     args = parser.parse_args()
     taxonomy = load_taxonomy_ids(ROOT / "docs/CONCEPT_TAXONOMY.md")
-    catalog = read_sqlite(ROOT / "data/sample/catalog_mvp-1.0.sqlite3", taxonomy)
+    catalog = read_sqlite(
+        ROOT / f"data/sample/catalog_{SERVING_CATALOG_VERSION}.sqlite3",
+        taxonomy,
+        version=SERVING_CATALOG_VERSION,
+    )
     try:
         solved = (
             read_solved_fixture(ROOT / "data/sample/demo_solved_mvp-1.json")

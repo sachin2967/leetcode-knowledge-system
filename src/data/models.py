@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 
 CATALOG_VERSION = "mvp-1.0"
+SERVING_CATALOG_VERSION = "mvp-1.1"
+LEGACY_PROBLEM_SOURCE = "LeetCode public problem page (manual curation)"
 TAXONOMY_VERSION = "mvp-1"
 
 

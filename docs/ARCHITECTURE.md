@@ -74,7 +74,7 @@ The BRD's implementation schedule is sequenced as metadata/taxonomy, profile, ra
 
 ## Milestone 2 profile decisions and source limitation
 
-The demo's accepted IDs are a synthetic, versioned fixture. For a public username, the currently accessible LeetCode GraphQL fields provide a total accepted count and a bounded recent accepted submission list, not a complete historical list of problem IDs. This limits the BRD's public solved-list journey: a live profile may have little or no mapped evidence for a learner whose recent solves fall outside the 100-problem local catalog. The profile explicitly reports when observed IDs are fewer than the public total. No absence is interpreted as inability; this limitation must remain visible in later API and UI work.
+The demo's accepted IDs are a synthetic, versioned fixture. For a public username, the currently accessible LeetCode GraphQL fields provide a total accepted count and a bounded recent accepted submission list, not a complete historical list of problem IDs. This limits the BRD's public solved-list journey: a live profile may have little or no mapped evidence for a learner whose recent solves fall outside the local catalog. The profile explicitly reports when observed IDs are fewer than the public total. No absence is interpreted as inability; this limitation must remain visible in later API and UI work.
 
 Recent accepted title slugs are matched to normalized local catalog titles. Unknown slugs remain reported as unmapped. This is a best-effort join until a stable public frontend ID can be retrieved for each submission; it never invents a concept mapping. The fetcher requests no private submission code or credentials and does not persist live history.
 
@@ -85,6 +85,22 @@ Each distinct mapped accepted problem contributes difficulty-weighted evidence t
 `data/sample/ranking_judgments_mvp-1.json` freezes six query definitions, the versioned catalog candidate pool, 0–2 manual relevance grades, and query-level train/test assignments before evaluation output is written. Some judged IDs are outside the catalog; they remain in the fixture and are disclosed per query but excluded from attainable relevance. The ranker does not read judgment grades. `scripts/evaluate_ranking.py` reports the held-out split using the same candidate set for tag overlap, an explicitly named `id_order_fallback`, and concept-aware ranking. Metrics are implemented separately in `src/evaluation/metrics.py`; higher relevance grades receive exponential gain for NDCG, while Recall@5, Recall@10 and MAP treat any positive in-pool grade as relevant.
 
 The catalog has no frozen acceptance-rate/popularity snapshot (`acceptance_rate` is null), so the current comparator is a deterministic problem-ID order. It is not a popularity baseline and must be replaced by sourced, dated popularity data before making a BRD-level baseline claim. The six-query set is intentionally small; results are descriptive, not general ranking-quality evidence. Judgments are held in a fixture separate from ranker code, but both rely on human-maintained catalog metadata, which can itself be wrong.
+
+### Serving catalog mvp-1.1
+
+The serving catalog adds 16 public problems to the original 111. The initial
+selection focused on concepts represented by four or fewer problems in
+`mvp-1.0`. A local owner-supplied export identified familiar candidates and
+provided the public ID, title, difficulty and LeetCode problem URL. The supplemental
+seed records those URLs and the date the export was consulted. The project
+curates tags and mapping reasons from standard solution approaches. The raw export
+and account history are excluded from the catalog. Acceptance rates remain null.
+
+The rebuild joins the original and supplemental seeds, validates duplicate IDs
+and taxonomy membership, and writes a versioned JSON/SQLite pair. The API and
+profile CLI use the new snapshot. The original JSON/SQLite and all existing
+evaluation inputs remain pinned to `mvp-1.0`. The archived submission-count
+baseline covers that original pool.
 
 ## Milestones 4–5 diagnosis and personal retrieval
 
