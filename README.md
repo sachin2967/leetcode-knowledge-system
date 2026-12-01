@@ -194,21 +194,75 @@ tag overlap and the oracle-concept condition on the same frozen judgments.
 | Tag overlap | 0.8302 | 0.6905 | 0.7917 |
 | Supplied oracle concepts | 0.9564 | 0.8571 | 0.9045 |
 
-The text-only path ties tag overlap on this test split. The judgments are still
-small and concept-centric. The oracle condition uses supplied relevance cues,
-and the project still lacks a sourced popularity baseline.
+The text-only path ties tag overlap on this three-query test split. These author
+judgments are small and concept-centric. The oracle condition is supplied concept
+IDs in advance and is a diagnostic, with no product-quality interpretation.
 
-The blinded [worksheet](data/sample/ranking_review_v1.csv) covers 20
-authored queries and 387 candidate pairs. Its fields for human grades
-are blank, so human-reviewed ranking has no results. The scorer rejects blanks
-and changes to frozen candidate identities. Review provenance is recorded in the
-[manifest](data/sample/ranking_review_manifest_v1.json).
-
-```bash
+```powershell
 python -m scripts.audit_ranking_inputs
 ```
 
 See the [audit report](data/sample/ranking_input_audit_v1.json) for per-query results.
+
+#### Grade the frozen worksheet
+
+The [worksheet](data/sample/ranking_review_v1.csv) contains 20 authored queries
+(6 development and 14 test) and 387 candidate pairs. The
+[review manifest](data/sample/ranking_review_manifest_v1.json) records the frozen
+identities and rubric. Human-reviewed scores are pending.
+
+```powershell
+python -m scripts.grade_ranking_review
+```
+
+The CLI shows the query, the title and difficulty of one problem, and its LeetCode
+link. Enter a grade from the displayed rubric, then your optional notes. Each
+completed pair is saved to the worksheet. Enter `q` at the grade prompt or press
+Ctrl+C to pause, then rerun the same command to continue. Use one process per file.
+Allow roughly 3–6 hours for 387 pairs at 30–55 seconds per pair. Unfamiliar problems
+that require reading can take longer.
+
+To keep grades outside the tracked template, initialize an ignored copy. For a
+second rater, initialize a separate blank file and have them grade independently.
+Run agreement after both raters have entered grades.
+
+```powershell
+python -m scripts.grade_ranking_review --worksheet data/raw/review_primary.csv --init
+python -m scripts.grade_ranking_review --worksheet data/raw/review_primary.csv
+python -m scripts.grade_ranking_review --worksheet data/raw/review_second.csv --init
+python -m scripts.grade_ranking_review --worksheet data/raw/review_second.csv
+python -m scripts.grade_ranking_review --worksheet data/raw/review_primary.csv --agreement-with data/raw/review_second.csv
+```
+
+#### Reviewed evaluation protocol
+
+The scorer requires a complete primary worksheet and verifies the frozen hashes.
+After grading, run the following with the primary worksheet path. Omit
+`--worksheet` to use the tracked worksheet, or pass `--second-rater PATH` for
+quadratic-weighted Cohen's kappa on overlapping grades. Ranking metrics use the
+primary grades. The scorer creates `data/sample/reviewed_ranking_report_v1.json`
+and requires a fresh output path for each run.
+
+```powershell
+python -m scripts.evaluate_reviewed_ranking --worksheet data/raw/review_primary.csv
+```
+
+The [ranker manifest](data/sample/review_rankers_v1.json) freezes taxonomy TF-IDF
+and curated synonyms before grading. Both are offline experiments that reuse the
+existing ranker. The scorer compares them on the same queries with the text-only
+product, tag overlap, archived submission-count popularity and the supplied
+oracle-concept diagnostic. The
+[popularity snapshot](data/sample/review_popularity_v1.json) joins all 111 catalog
+IDs to the archive uploaded on 12 April 2025. The original count collection date
+is unknown. Counts include repeated submissions and reflect problem age and exposure.
+
+The primary metric is judged-pool NDCG@10. Recall@5, Recall@10 and MAP also use
+the judged pool. Unjudged results are removed before scoring, and judged@10 shows
+the fraction of ten raw result slots with a grade, including the effect of short
+rankings. The report includes per-query scores, query-bootstrap 95% intervals,
+and paired NDCG@10 win/tie/loss counts against tag overlap. Development results
+are for diagnostics. Evidence comes from the 14 held-out test queries and is
+limited to this authored, incomplete pool.
 
 ## Diagnose prerequisites
 
@@ -246,7 +300,7 @@ of this establishes cloud availability or model safety.
   own safety review.
 - Both services are for a trusted local machine. Owner acknowledgement is not
   authentication for hosted multi-user use.
-- No active users, production hosting or measured popularity-baseline win is claimed.
+- The project has no active-user, production-hosting or reviewed popularity-baseline results.
 
 ## Project status
 
