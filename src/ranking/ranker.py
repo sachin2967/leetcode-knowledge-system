@@ -48,9 +48,14 @@ def rank_problems(
     concepts: tuple[str, ...] = (),
     difficulty: str | None = None,
     profile: KnowledgeProfile | None = None,
+    exclude_problem_ids: frozenset[int] = frozenset(),
     limit: int = 10,
 ) -> tuple[Recommendation, ...]:
     """Rank by explicit concept match, query overlap, and optional learning need.
+
+    ``exclude_problem_ids`` removes candidates such as problems the learner has
+    already solved. Offline evaluation calls leave it empty so the frozen
+    candidate pool is unchanged.
 
     Catalog acceptance rates are currently null, so popularity is not used as a
     hidden tie-breaker. Scores are ordering signals, not solve probabilities.
@@ -70,6 +75,8 @@ def rank_problems(
     )
     rows = []
     for problem in problems:
+        if problem.problem_id in exclude_problem_ids:
+            continue
         overlap = tuple(sorted(target.intersection(problem.concepts)))
         lexical = tag_overlap_score(problem, query)
         difficulty_fit = (
@@ -89,10 +96,10 @@ def rank_problems(
         reasons = []
         if overlap:
             reasons.append("matches " + ", ".join(overlap))
+        if lexical:
+            reasons.append("matches query terms in title or tags")
         if difficulty_fit and difficulty:
             reasons.append(f"fits requested {difficulty} difficulty")
-        elif lexical:
-            reasons.append("matches query terms in title or tags")
         if profile and set(problem.concepts) & (emerging | target) - covered:
             reasons.append("supports concepts with emerging or requested evidence")
         rows.append(
@@ -133,3 +140,10 @@ def practice_path(
             )
         )
     return tuple(result)
+
+
+def solved_problem_ids(profile: KnowledgeProfile) -> frozenset[int]:
+    """Catalog problems already evidenced in a learner profile."""
+    return frozenset(
+        problem_id for item in profile.concepts for problem_id in item.problem_ids
+    )

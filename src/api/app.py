@@ -47,7 +47,7 @@ from src.knowledge_profile.prerequisite_graph import (
 from src.knowledge_profile.profile import KnowledgeProfile, build_profile
 from src.mentor.guardrails import GuardrailError
 from src.mentor.mentor import MentorGenerationError, ollama_generator, retrieve_hint
-from src.ranking.ranker import rank_problems
+from src.ranking.ranker import rank_problems, solved_problem_ids
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -213,6 +213,8 @@ def create_app(
             concepts=tuple(request.concepts),
             difficulty=request.difficulty,
             profile=learner,
+            # Practice suggestions should be new problems, not ones already solved.
+            exclude_problem_ids=solved_problem_ids(learner),
             limit=request.limit,
         )
         return PracticeResponse(

@@ -52,6 +52,13 @@ def test_demo_journey_and_openapi(local_root: Path) -> None:
         assert payload["profile"]["uncertainty"]
         assert len(payload["recommendations"]) == 3
         assert payload["recommendations"][0]["reason"]
+        solved = {
+            problem_id
+            for concept in payload["profile"]["concepts"]
+            for problem_id in concept["problem_ids"]
+        }
+        assert solved, "demo profile should contain solved problems"
+        assert not solved & {r["problem_id"] for r in payload["recommendations"]}
         assert payload["diagnosis"]["target_problem_id"] == 76
         assert payload["diagnosis"]["concepts"][0]["explanation"]
         hint = client.post(
@@ -77,6 +84,15 @@ def test_demo_journey_and_openapi(local_root: Path) -> None:
         )
         schema = client.get("/openapi.json").json()
         assert "/personal/import" in schema["paths"]
+
+
+def test_practice_excludes_already_solved_problems(local_root: Path) -> None:
+    # The demo learner has solved Two Sum (1); searching for it must not return it.
+    with TestClient(create_app(local_root)) as client:
+        result = client.post("/practice", json={"query": "two sum", "limit": 10})
+        assert result.status_code == 200
+        ids = {r["problem_id"] for r in result.json()["recommendations"]}
+        assert 1 not in ids
 
 
 def test_public_profile_preserves_sparse_and_unmapped_evidence(
