@@ -286,6 +286,47 @@ and paired NDCG@10 win/tie/loss counts against tag overlap. Development results
 are for diagnostics. Evidence comes from the 14 held-out test queries and is
 limited to this authored, incomplete pool.
 
+### Familiar-problem review for the expanded catalog
+
+This local benchmark uses catalog `mvp-1.3` and candidates marked Accepted in
+the owner's practice export. The [protocol](data/sample/familiar_review_protocol_v1.json)
+preserves the wording and split assignments of 14 existing queries. It pools
+the raw top ten from the product scoring function, tag overlap, the two frozen
+text rankers, and the supplied-concepts oracle diagnostic, with three random
+controls per query. Complete rankings are frozen before grading. The method
+comparison uses the same familiar candidate pool without a learner profile.
+
+The local bundle lives in ignored `data/raw/familiar_review_v1/`. It includes
+a 24-problem mapping audit with eight problems per difficulty. Enter an audit
+verdict only after checking whether the mapped concept contributes to a
+standard solution. The audit does not create relevance grades or change the
+frozen benchmark. The archived popularity data covers only part of the new
+eligible pool, so the frozen comparison marks popularity unavailable.
+
+Grade the held-out split first. Use the existing relevance rubric and enter
+`q` at the grade prompt to pause. This scores a complete test split with the
+development diagnostics still optional.
+
+```powershell
+python -m scripts.grade_ranking_review --benchmark data/raw/familiar_review_v1 --split test
+python -m scripts.evaluate_familiar_review --benchmark data/raw/familiar_review_v1 --test-only
+```
+
+Omit `--split` and `--test-only` to grade and score both splits. A second
+rater can initialize a fresh worksheet with `--benchmark DIR --worksheet PATH --init`.
+A second worksheet contributes to agreement only. Reports use
+NDCG@10, Recall@5/10, MAP, judged@10, paired query-bootstrap intervals, and
+wins, ties and losses against tag overlap. Claims apply to the held-out,
+familiar-problem pool. The oracle remains a diagnostic condition.
+
+To reproduce the private bundle from an owner-provided export, place the export
+in ignored `data/raw/` and run the offline preparation script with a new target
+directory. Keep raw exports, eligibility, worksheets and audit answers local.
+
+```powershell
+python -m scripts.prepare_familiar_review --source practice_history.csv --directory data/raw/familiar_review_v1
+```
+
 ## Diagnose prerequisites
 
 `src.knowledge_profile.prerequisite_graph` defines a versioned DAG across all 31 serving concept IDs. Diagnosis expands each curated target mapping through transitive prerequisites and reports evidence IDs. Only `covered` evidence meets the Ready threshold; emerging or unobserved concepts appear as gaps, and an ordered Easy-to-Hard practice path is returned. This is a coverage explanation, never a solve-probability estimate. The edges are a reviewed teaching scaffold, not universal requirements for every problem.

@@ -1,0 +1,41 @@
+{
+  "protocol": "familiar-pooled-review-v1",
+  "frozen_on": "2026-12-02",
+  "catalog_version": "mvp-1.3",
+  "taxonomy_version": "mvp-2",
+  "query_source": "review_queries_v1.json",
+  "query_ids": [
+    "r01",
+    "r03",
+    "r04",
+    "r06",
+    "r07",
+    "r08",
+    "r10",
+    "r11",
+    "r12",
+    "r13",
+    "r14",
+    "r16",
+    "r18",
+    "r20"
+  ],
+  "query_selection": "Four existing development requests and ten existing test requests spanning representative algorithm families. Existing wording and split membership are preserved. No prior relevance judgments were consulted.",
+  "eligible_pool": "Distinct Accepted IDs from the owner's local practice export intersected with the serving DSA catalog. Every method receives exactly this candidate universe. No personalization inputs or solved-item exclusion are applied.",
+  "pooling": {
+    "seed": 20261202,
+    "top_k": 10,
+    "random_controls_per_query": 3
+  },
+  "mapping_audit": {
+    "seed": 314159,
+    "n_per_difficulty": 8,
+    "required_concepts": [
+      "string_processing",
+      "simulation",
+      "computational_geometry"
+    ]
+  },
+  "popularity": "The old total-submissions snapshot covers only the original 111-problem pool. Acceptance rates measure success frequency and are not used as a popularity substitute. A new fully covered popularity baseline would require a separately frozen pool.",
+  "baseline_scope": "Current text-only product scoring, tag overlap, the two existing pre-registered text rankers and the separately supplied-concept oracle diagnostic. Reproducibility freezes complete ordered IDs before grading."
+}

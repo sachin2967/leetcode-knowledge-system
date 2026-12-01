@@ -116,3 +116,13 @@ simulation and computational geometry. The serving catalog, graph, profile and m
 version. The frozen benchmark retains its original taxonomy and inputs. Imported
 topic-to-concept mappings record their evidence and need independent review before
 claims about mapping accuracy or ranking quality.
+
+## Scope amendment — familiar-problem ranking review (2 December 2026)
+
+The owner approved a separate mapping audit and blinded evaluation for the
+`mvp-1.3` DSA catalog. Eligible candidates are accepted problems in the
+owner's local practice export that belong to that catalog. Existing query
+wording and split assignments may be reused, while the new candidate pools,
+method rankings and rubric are frozen before human labels. The original
+benchmark keeps its input hashes. Mapping audit answers, relevance grades,
+eligibility and candidate artifacts derived from the owner export stay local.
