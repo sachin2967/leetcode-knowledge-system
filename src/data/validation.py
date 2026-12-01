@@ -7,6 +7,18 @@ from pathlib import Path
 
 from .models import LEGACY_PROBLEM_SOURCE, TAXONOMY_VERSION, Problem
 
+_LEETCODE_PROBLEM_URL = re.compile(
+    r"https://leetcode\.com/problems/([a-z0-9]+(?:-[a-z0-9]+)*)/"
+)
+
+
+def problem_slug(problem: Problem) -> str:
+    """Use the recorded platform slug when it differs from a normalized title."""
+    match = _LEETCODE_PROBLEM_URL.fullmatch(problem.source)
+    if match:
+        return match[1]
+    return re.sub(r"[^a-z0-9]+", "-", problem.title.lower()).strip("-")
+
 
 class CatalogValidationError(ValueError):
     """Catalog data violates the frozen MVP schema or taxonomy."""
@@ -40,20 +52,17 @@ def validate_problem(problem: Problem, taxonomy_ids: frozenset[str]) -> None:
         raise CatalogValidationError(
             f"Problem {problem.problem_id}: invalid difficulty"
         )
-    if (
-        not isinstance(problem.tags, tuple)
-        or not problem.tags
-        or any(not isinstance(tag, str) or not tag.strip() for tag in problem.tags)
+    if not isinstance(problem.tags, tuple) or any(
+        not isinstance(tag, str) or not tag.strip() for tag in problem.tags
     ):
-        raise CatalogValidationError(f"Problem {problem.problem_id}: tags are required")
+        raise CatalogValidationError(f"Problem {problem.problem_id}: invalid tags")
     if (
         not isinstance(problem.concepts, tuple)
-        or not problem.concepts
         or any(not isinstance(concept, str) for concept in problem.concepts)
         or len(set(problem.concepts)) != len(problem.concepts)
     ):
         raise CatalogValidationError(
-            f"Problem {problem.problem_id}: concepts must be nonempty and unique"
+            f"Problem {problem.problem_id}: concepts must be nonblank and unique"
         )
     unknown = set(problem.concepts) - taxonomy_ids
     if unknown:
@@ -76,10 +85,17 @@ def validate_problem(problem: Problem, taxonomy_ids: frozenset[str]) -> None:
         raise CatalogValidationError(
             f"Problem {problem.problem_id}: invalid collected_at"
         ) from exc
-    if problem.source != LEGACY_PROBLEM_SOURCE and not re.fullmatch(
-        r"https://leetcode\.com/problems/[a-z0-9]+(?:-[a-z0-9]+)*/", problem.source
-    ):
+    has_public_url = bool(_LEETCODE_PROBLEM_URL.fullmatch(problem.source))
+    if problem.source != LEGACY_PROBLEM_SOURCE and not has_public_url:
         raise CatalogValidationError(f"Problem {problem.problem_id}: unexpected source")
+    if problem.concepts and not problem.tags:
+        raise CatalogValidationError(
+            f"Problem {problem.problem_id}: mapped problems need tags"
+        )
+    if not problem.concepts and (problem.tags or not has_public_url):
+        raise CatalogValidationError(
+            f"Problem {problem.problem_id}: metadata-only problems require a public URL and empty tags"
+        )
 
 
 def validate_catalog(
@@ -87,11 +103,18 @@ def validate_catalog(
 ) -> tuple[Problem, ...]:
     result = tuple(problems)
     seen: set[int] = set()
+    slugs: set[str] = set()
     for problem in result:
         validate_problem(problem, taxonomy_ids)
         if problem.problem_id in seen:
             raise CatalogValidationError(f"Duplicate problem_id: {problem.problem_id}")
+        slug = problem_slug(problem)
+        if not slug or slug in slugs:
+            raise CatalogValidationError(
+                f"Missing or duplicate problem slug for ID {problem.problem_id}"
+            )
         seen.add(problem.problem_id)
+        slugs.add(slug)
     if not result:
         raise CatalogValidationError("Catalog is empty")
     return tuple(sorted(result, key=lambda problem: problem.problem_id))

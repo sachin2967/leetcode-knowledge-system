@@ -99,6 +99,47 @@ def test_practice_excludes_already_solved_problems(local_root: Path) -> None:
         assert 1 not in ids
 
 
+def test_metadata_only_discovery_and_solved_exclusion(local_root: Path) -> None:
+    def fetch(username, catalog):
+        return SolvedList(username, (4,), "mock public accepts", "2026-12-02", 1)
+
+    with TestClient(create_app(local_root, public_fetcher=fetch)) as client:
+        ready = client.get("/ready").json()
+        assert ready["catalog_size"] == 677
+        assert ready["catalog_version"] == SERVING_CATALOG_VERSION
+        query = "Median of Two Sorted Arrays"
+        choice = {"query": query, "target_problem_id": 4}
+        demo = client.post("/practice", json=choice)
+        assert demo.status_code == 200
+        report = demo.json()
+        assert 4 in {row["problem_id"] for row in report["recommendations"]}
+        assert report["diagnosis"]["readiness"] == "Unavailable"
+        assert report["diagnosis"]["practice_path"] == []
+        hint = client.post(
+            "/mentor",
+            json={"problem_id": 4, "question": "How should I start?", "level": 1},
+        )
+        assert hint.status_code == 422
+        assert "curated" in hint.json()["detail"]
+
+        concepts = client.post(
+            "/practice", json={"query": query, "concepts": ["binary_search"]}
+        ).json()
+        assert concepts["recommendations"]
+        assert 4 not in {row["problem_id"] for row in concepts["recommendations"]}
+
+        public = client.post(
+            "/practice",
+            json={**choice, "source": {"mode": "public", "username": "fixture"}},
+        ).json()
+        profile = public["profile"]
+        assert profile["mapped_solves"] == 0
+        assert profile["unknown_problem_ids"] == []
+        assert profile["solved_without_concepts"] == [4]
+        assert all(row["status"] == "unobserved" for row in profile["concepts"])
+        assert 4 not in {row["problem_id"] for row in public["recommendations"]}
+
+
 def test_public_profile_preserves_sparse_and_unmapped_evidence(
     local_root: Path,
 ) -> None:

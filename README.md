@@ -57,7 +57,7 @@ There is no FAISS or other vector index.
 ```mermaid
 flowchart LR
     S[Solved history<br/>demo fixture or public accepts] --> P[Concept profile<br/>weighted evidence]
-    C[(Catalog + taxonomy<br/>127 problems, 28 concepts)] --> P
+    C[(Catalog + taxonomy<br/>677 problems, 28 concepts)] --> P
     P --> D[Prerequisite diagnosis<br/>DAG expansion]
     D --> R[Ranker<br/>concept-aware]
     C --> R
@@ -98,20 +98,39 @@ python -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000
 python -m streamlit run streamlit_app/app.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-The rebuild combines the [original seed](data/sample/problems_seed.psv) and the
-[curated additions](data/sample/problems_additions_mvp-1.1.psv), validates them
-against the locked taxonomy, and writes the serving catalog's
-[JSON export](data/sample/catalog_mvp-1.1.json) and
-[SQLite store](data/sample/catalog_mvp-1.1.sqlite3). The 16 additions focus on
-underrepresented concepts and record public problem URLs with mapping reasons.
-The existing ranking evaluations still use their original 111-problem catalog.
-The rebuild is offline and needs no LeetCode credentials. Catalog acceptance
-rates are null and tags are curated labels. The UI defaults to the loopback API; set `LKS_API_URL` to
+The rebuild combines the [original seed](data/sample/problems_seed.psv),
+[16 curated additions](data/sample/problems_additions_mvp-1.1.psv), and
+[550 metadata-only entries](data/sample/problems_metadata_mvp-1.2.psv).
+It writes the serving catalog `mvp-1.2` as a
+[JSON export](data/sample/catalog_mvp-1.2.json) and
+[SQLite store](data/sample/catalog_mvp-1.2.sqlite3). The catalog contains 677
+problems. Each of the 127 curated problems has concept mappings. The other 550
+are searchable by title and show that their concept mappings are pending.
+The rebuild runs offline. Acceptance rates are null. The UI defaults to the loopback API; set `LKS_API_URL` to
 override. In the UI, choose **demo**, target **76: Minimum Window Substring**, and submit
 to see evidence, missing prerequisites and the Easy-to-Hard path. Difficulty is a ranking
 preference, not a hard filter, and scores are ordering signals, not probabilities.
 **public** mode fetches bounded recent public accepts once per plan and shows source,
 collection date, unmapped IDs and incomplete-history uncertainty; nothing is persisted.
+
+## Catalog intake
+
+The offline import examined 637 rows from an owner-provided practice export.
+It kept 635 distinct Accepted problems, found 85 already in the curated catalog,
+and added 550 metadata-only rows. The two other statuses were excluded and there
+were no duplicate Accepted IDs. Only the problem ID, title, difficulty, public
+URL and intake date are published in the metadata seed.
+
+To audit another export, put the CSV under ignored `data/raw/` and run the command
+with the date you consulted it. It writes a fresh sanitized seed and prints counts.
+
+```powershell
+python -m scripts.prepare_catalog_metadata --source practice_history.csv --collected-at 2026-12-02 --output data/raw/catalog_metadata_check.psv
+```
+
+The 111-problem ranking benchmark and its archived popularity comparator stay
+pinned to `mvp-1.0`. The expanded serving catalog has no full-pool evaluation
+or popularity snapshot yet.
 
 ## API
 

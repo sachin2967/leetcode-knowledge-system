@@ -19,6 +19,8 @@ from .models import (
 from .validation import CatalogValidationError, validate_catalog
 
 FIELDS = frozenset(Problem.__dataclass_fields__)
+METADATA_FIELDS = ("problem_id", "title", "difficulty", "source", "collected_at")
+UNMAPPED_NOTES = "Concept mapping pending."
 
 
 def _problem_from_dict(data: dict) -> Problem:
@@ -38,27 +40,35 @@ def _problem_from_dict(data: dict) -> Problem:
 
 
 def load_seed(path: Path, taxonomy_ids: frozenset[str]) -> tuple[Problem, ...]:
-    """Read a manually curated pipe-delimited seed; no network access."""
+    """Read a curated or metadata-only pipe-delimited seed offline."""
     problems = []
     with path.open(encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle, delimiter="|")
         required = {"problem_id", "title", "difficulty", "tags", "concepts", "notes"}
         fields = set(reader.fieldnames or ())
-        if fields not in (required, required | {"source", "collected_at"}):
+        metadata_only = fields == set(METADATA_FIELDS)
+        if len(fields) != len(reader.fieldnames or ()) or (
+            not metadata_only
+            and fields not in (required, required | {"source", "collected_at"})
+        ):
             raise CatalogValidationError("Seed columns mismatch")
         for line, row in enumerate(reader, start=2):
+            if None in row or None in row.values():
+                raise CatalogValidationError(f"Invalid seed row {line}")
             try:
                 problems.append(
                     Problem(
                         problem_id=int(row["problem_id"]),
                         title=row["title"],
                         difficulty=row["difficulty"],
-                        tags=tuple(row["tags"].split(";")),
-                        concepts=tuple(row["concepts"].split(";")),
+                        tags=() if metadata_only else tuple(row["tags"].split(";")),
+                        concepts=()
+                        if metadata_only
+                        else tuple(row["concepts"].split(";")),
                         acceptance_rate=None,
                         source=row.get("source", LEGACY_PROBLEM_SOURCE),
                         collected_at=row.get("collected_at", "2026-10-14"),
-                        notes=row["notes"],
+                        notes=UNMAPPED_NOTES if metadata_only else row["notes"],
                     )
                 )
             except (TypeError, ValueError, AttributeError) as exc:

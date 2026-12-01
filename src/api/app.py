@@ -119,6 +119,7 @@ def create_app(
             "status": "ready",
             "serving_mode": serving_mode,
             "catalog_size": len(catalog),
+            "catalog_version": SERVING_CATALOG_VERSION,
             "graph_version": GRAPH_VERSION,
         }
 
@@ -209,14 +210,18 @@ def create_app(
             if target
             else None
         )
+        candidates = application.state.catalog
+        if request.concepts:
+            candidates = tuple(problem for problem in candidates if problem.concepts)
         recommendations = rank_problems(
-            application.state.catalog,
+            candidates,
             request.query,
             concepts=tuple(request.concepts),
             difficulty=request.difficulty,
             profile=learner,
             # Practice suggestions should be new problems, not ones already solved.
-            exclude_problem_ids=solved_problem_ids(learner),
+            exclude_problem_ids=solved_problem_ids(learner)
+            | frozenset(learner.solved_without_concepts),
             limit=request.limit,
         )
         return PracticeResponse(

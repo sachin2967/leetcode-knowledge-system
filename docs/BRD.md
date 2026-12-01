@@ -97,3 +97,12 @@ submission statuses, dates, counts and code stay out of the catalog and reposito
 The serving catalog advances to `mvp-1.1`. Existing evaluations retain their
 111-problem `mvp-1.0` snapshot and frozen judgments. Evaluating the expanded
 catalog requires its own frozen pool and matching baseline coverage.
+
+## Scope amendment — full catalog metadata import (2 December 2026)
+
+The owner approved importing all 635 distinct problems marked Accepted in the
+practice export. This expands the serving catalog to 677 public problems in
+`mvp-1.2`. Catalog rows without curated concepts support title-based discovery.
+Concept-based recommendations, prerequisite diagnosis, grounded hints and learner
+evidence continue to require curated mappings. The original benchmark remains
+pinned to its own version and pool.

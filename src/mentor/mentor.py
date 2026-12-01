@@ -285,6 +285,8 @@ def retrieve_hint(
         raise ValueError("Hint level must be between 1 and 4")
     if set(_PATTERNS) != set(taxonomy_ids) or set(problem.concepts) - taxonomy_ids:
         raise ValueError("Mentor knowledge does not match the locked taxonomy")
+    if not problem.concepts:
+        raise ValueError("Target problem has no curated concept mapping")
     query_terms = set(_TOKEN.findall(question.casefold().replace("don't", "dont")))
     content = " ".join(
         (
@@ -351,8 +353,6 @@ def retrieve_hint(
         scores[concept_id] = (
             3 + len(query_terms & terms) + 0.25 * len(ancestors(concept_id))
         )
-    if not scores:
-        raise ValueError("Target problem has no concept mapping")
     concept = max(sorted(scores), key=scores.get)
     intuition, structure, invariant, edge = _PATTERNS[concept]
     hint_text = {1: intuition, 2: structure, 3: invariant, 4: edge}[level]

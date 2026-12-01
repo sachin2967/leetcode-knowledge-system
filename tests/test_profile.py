@@ -111,12 +111,14 @@ def test_profile_confidence_uses_difficulty_recent_order_and_frequency() -> None
         CATALOG,
         TAXONOMY,
     )
+
     def get_score(profile):
         return next(
             item.confidence
             for item in profile.concepts
             if item.concept_id == "arrays_hashing"
         )
+
     assert get_score(medium) > get_score(easy)
     assert get_score(medium) > get_score(older)
     frequent = build_profile(
@@ -144,3 +146,30 @@ def test_profile_confidence_uses_difficulty_recent_order_and_frequency() -> None
 def test_public_fetch_rejects_unavailable_or_partial_data(response: dict) -> None:
     with pytest.raises(SolvedListError):
         fetch_public_solved("learner", CATALOG, post=lambda _: response)
+
+
+def test_public_fetch_uses_recorded_slug_for_metadata_only_title() -> None:
+    problem = replace(
+        CATALOG[0],
+        problem_id=50,
+        title="Pow(x, n)",
+        source="https://leetcode.com/problems/powx-n/",
+        tags=(),
+        concepts=(),
+    )
+
+    def post(payload):
+        return {
+            "data": {
+                "matchedUser": {
+                    "submitStats": {
+                        "acSubmissionNum": [{"difficulty": "All", "count": 1}]
+                    }
+                },
+                "recentAcSubmissionList": [{"titleSlug": "powx-n"}],
+            }
+        }
+
+    solved = fetch_public_solved("fixture", (problem,), post=post)
+    assert solved.problem_ids == (50,)
+    assert solved.unmapped_ids == ()

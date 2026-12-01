@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from src.data.catalog import load_seed, read_json, read_sqlite, write_json, write_sqlite
-from src.data.models import SERVING_CATALOG_VERSION
+from src.data.models import CURATED_CATALOG_VERSION, SERVING_CATALOG_VERSION
 from src.data.validation import (
     CatalogValidationError,
     load_taxonomy_ids,
@@ -89,11 +89,28 @@ def test_committed_catalog_exports_match_seed(problems) -> None:
 def test_serving_catalog_extends_frozen_seed_in_both_formats(problems) -> None:
     sample = ROOT / "data/sample"
     version = SERVING_CATALOG_VERSION
-    additions = load_seed(sample / f"problems_additions_{version}.psv", TAXONOMY)
-    expected = validate_catalog((*problems, *additions), TAXONOMY)
+    additions = load_seed(
+        sample / f"problems_additions_{CURATED_CATALOG_VERSION}.psv", TAXONOMY
+    )
+    metadata = load_seed(sample / f"problems_metadata_{version}.psv", TAXONOMY)
+    expected = validate_catalog((*problems, *additions, *metadata), TAXONOMY)
+    assert len(metadata) == 550
+    assert all(
+        not row.tags and not row.concepts and row.acceptance_rate is None
+        for row in metadata
+    )
+    curated = validate_catalog((*problems, *additions), TAXONOMY)
+    assert (
+        read_sqlite(
+            sample / f"catalog_{CURATED_CATALOG_VERSION}.sqlite3",
+            TAXONOMY,
+            version=CURATED_CATALOG_VERSION,
+        )
+        == curated
+    )
     json_path = sample / f"catalog_{version}.json"
     sqlite_path = sample / f"catalog_{version}.sqlite3"
-    assert len(expected) == 127
+    assert len(expected) == 677
     assert read_json(json_path, TAXONOMY, version=version) == expected
     assert read_sqlite(sqlite_path, TAXONOMY, version=version) == expected
     with pytest.raises(CatalogValidationError, match="version"):

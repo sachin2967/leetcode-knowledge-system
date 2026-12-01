@@ -27,6 +27,7 @@ class KnowledgeProfile:
     unmapped_problem_identifiers: tuple[str, ...]
     concepts: tuple[ConceptEvidence, ...]
     uncertainty: tuple[str, ...]
+    solved_without_concepts: tuple[int, ...] = ()
 
 
 def build_profile(
@@ -49,12 +50,15 @@ def build_profile(
         concept: [] for concept in taxonomy_ids
     }
     unknown: list[int] = []
+    metadata_only: list[int] = []
     ranks = solved.recency_ranks or tuple(range(len(solved.problem_ids)))
     difficulty_weight = {"Easy": 0.40, "Medium": 0.50, "Hard": 0.60}
     for problem_id, rank in zip(solved.problem_ids, ranks, strict=True):
         problem = by_id.get(problem_id)
         if problem is None:
             unknown.append(problem_id)
+        elif not problem.concepts:
+            metadata_only.append(problem_id)
         else:
             for concept in problem.concepts:
                 evidence[concept].append((problem_id, rank))
@@ -84,7 +88,7 @@ def build_profile(
         "Confidence is a heuristic weighted by difficulty, recent-list order, and mapped solve count; it is not calibrated mastery.",
         "No observed solve is not evidence that a concept is unknown.",
     ]
-    if unknown or solved.unmapped_ids:
+    if unknown or metadata_only or solved.unmapped_ids:
         uncertainty.append("Some solved problems have no mapped catalog concepts.")
     if len(solved.problem_ids) + len(solved.unmapped_ids) < solved.total_reported:
         uncertainty.append(
@@ -96,11 +100,12 @@ def build_profile(
         solved.collected_at,
         TAXONOMY_VERSION,
         solved.total_reported,
-        len(solved.problem_ids) - len(unknown),
+        len(solved.problem_ids) - len(unknown) - len(metadata_only),
         tuple(sorted(unknown)),
         solved.unmapped_ids,
         concepts,
         tuple(uncertainty),
+        solved_without_concepts=tuple(sorted(metadata_only)),
     )
 
 

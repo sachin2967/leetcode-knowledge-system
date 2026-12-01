@@ -98,9 +98,26 @@ and account history are excluded from the catalog. Acceptance rates remain null.
 
 The rebuild joins the original and supplemental seeds, validates duplicate IDs
 and taxonomy membership, and writes a versioned JSON/SQLite pair. The API and
-profile CLI use the new snapshot. The original JSON/SQLite and all existing
+profile CLI first used this expanded snapshot in `mvp-1.1`. The original JSON/SQLite and all existing
 evaluation inputs remain pinned to `mvp-1.0`. The archived submission-count
 baseline covers that original pool.
+
+### Serving catalog mvp-1.2
+
+The catalog merges the 127 curated problems with 550 metadata records. The intake
+selects Accepted rows and validates stable IDs, canonical LeetCode links, titles
+and difficulty. Identical accepted duplicates can be collapsed. Conflicting
+identities fail intake, and matching IDs retain the curated records. The raw CSV
+and account data stay local. The versioned seed contains only the problem ID,
+title, difficulty, public source URL and date of intake. Acceptance rates are
+unavailable.
+
+Empty tags and concepts indicate a metadata-only record. These entries can match
+text queries by title. Explicit concept requests and gap paths use curated
+records. Profiles disclose observed solves without concept mappings and omit
+them from evidence. Practice still excludes those known solves. Diagnosis
+reports unavailable when concepts are missing. The archived popularity baseline
+and existing evaluation results cover the 111-problem `mvp-1.0` pool.
 
 ## Milestones 4–5 diagnosis and personal retrieval
 
