@@ -19,6 +19,8 @@ trusted local use. Public hosting with personal-code access is deliberately not 
 
 *The local API and Streamlit app are running in fixture-only mode (`LKS_SERVING_MODE=demo_only`).*
 
+Author: Sachin Yadav · LeetCode profile: [sachin2967](https://leetcode.com/u/sachin2967/)
+
 ## Highlights
 
 - **31-concept prerequisite DAG** with transitive diagnosis and an ordered Easy-to-Hard
@@ -42,7 +44,8 @@ Frozen offline checks (see `data/sample/*_report_*.json`):
 | Concept-aware ranking, 3-query test split | NDCG@10 0.9564, Recall@5 0.8571, MAP 0.9045 |
 | Tag-overlap baseline, same split | NDCG@10 0.8302, Recall@5 0.6905, MAP 0.7917 |
 | Guardrail challenge set (authored) | 16/16 input decisions, 11/11 output decisions |
-| Test suite | API, UI, ranking, and evaluation tests |
+| Test suite | 98 pytest tests (API, UI, ranking, evaluation) and ruff lint |
+| Human-graded ranking review | **Ungraded.** Protocol and worksheet frozen; no reviewed metrics exist yet |
 
 **Read these honestly.** The ranking benchmark has six hand-judged queries (three held
 out for testing). The concept-aware ranker is *given* each query's concept IDs, and the
@@ -116,7 +119,10 @@ collection date, unmapped IDs and incomplete-history uncertainty; nothing is per
 
 The local practice export contributed 635 distinct Accepted IDs. The metadata
 intake matched 85 already in the curated catalog and added 550 public problem
-records in `mvp-1.2`. The raw export and account activity stay local.
+records in `mvp-1.2`. Only public problem metadata (ID, title, difficulty, link,
+collection date) is committed. The set of IDs reflects which problems the owner
+has solved; accepted code, submission timestamps, cookies and account activity
+stay in ignored `data/raw/`.
 
 For `mvp-1.3`, a pinned public topic archive matched 543 of those 550 entries
 by slug, problem ID, title and difficulty. The remaining seven use tags and
@@ -188,7 +194,7 @@ and is refused in production mode. See the BRD scope amendment for the boundary.
 
 ```powershell
 python -m scripts.build_profile --demo
-python -m scripts.build_profile --username lee215
+python -m scripts.build_profile --username sachin2967   # any public LeetCode username
 ```
 
 Demo mode reads the [synthetic solved fixture](data/sample/demo_solved_mvp-1.json) and requires no network. Username mode makes one public GraphQL request and prints a profile without storing the learner's history. The public endpoint currently exposes recent accepted submissions and a total count, not a full solved-problem list or solve timestamps. Recent list order is used as a recency proxy. Concept evidence combines difficulty-weighted solves with a recency decay and noisy-OR frequency aggregation; `covered` also requires two distinct solves. Confidence is a heuristic score, not a mastery or solve probability. Supporting problem IDs and uncertainty are returned with every profile. See [profile decisions](docs/ARCHITECTURE.md) for limitations.
@@ -231,7 +237,9 @@ See the [audit report](data/sample/ranking_input_audit_v1.json) for per-query re
 The [worksheet](data/sample/ranking_review_v1.csv) contains 20 authored queries
 (6 development and 14 test) and 387 candidate pairs. The
 [review manifest](data/sample/ranking_review_manifest_v1.json) records the frozen
-identities and rubric. Human-reviewed scores are pending.
+identities and rubric. **The worksheet is ungraded:** all 387 grade cells are blank,
+so no reviewed-ranking metrics are reported, and `evaluate_reviewed_ranking` refuses
+to score until every pair has a 0, 1 or 2.
 
 ```powershell
 python -m scripts.grade_ranking_review
@@ -363,7 +371,11 @@ of this establishes cloud availability or model safety.
   own safety review.
 - Both services are for a trusted local machine. Owner acknowledgement is not
   authentication for hosted multi-user use.
-- The project has no active-user, production-hosting or reviewed popularity-baseline results.
+- The blinded human-ranking worksheet and the familiar-problem review are ungraded,
+  so the TF-IDF/synonym rankers and the popularity baseline have no reviewed results.
+- The 641-problem serving catalog (`mvp-1.3`) has no ranking evaluation of its own,
+  and its tag-to-concept mapping accuracy has not been independently measured.
+- The project has no active-user or production-hosting results.
 
 ## Project status
 
@@ -372,6 +384,7 @@ of this establishes cloud availability or model safety.
 | 641-problem DSA catalog and 31-concept taxonomy | Complete coverage |
 | Profiles from public history and demo fixture | Complete |
 | Frozen ranking and guardrail evaluations | Complete (small, scoped) |
+| Blinded human ranking review | Protocol frozen; ungraded |
 | Prerequisite diagnosis and practice paths | Complete |
 | Opt-in local accepted-code retrieval | Complete, local only |
 | FastAPI and Streamlit | Complete, local only |
