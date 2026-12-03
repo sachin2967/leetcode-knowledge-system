@@ -11,6 +11,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from .models import Problem
+from .validation import problem_slug
 
 ENDPOINT = "https://leetcode.com/graphql/"
 QUERY = """query publicSolved($username: String!, $limit: Int!) {
@@ -117,10 +118,6 @@ def _http_post(payload: dict[str, Any]) -> dict[str, Any]:
         raise SolvedListError("Public solved list is unavailable") from exc
 
 
-def _slug(title: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
-
-
 def fetch_public_solved(
     username: str,
     catalog: tuple[Problem, ...],
@@ -140,7 +137,7 @@ def fetch_public_solved(
         raise SolvedListError("Invalid public username")
     if not 1 <= limit <= 20:
         raise SolvedListError("limit must be between 1 and 20")
-    slug_to_id = {_slug(problem.title): problem.problem_id for problem in catalog}
+    slug_to_id = {problem_slug(problem): problem.problem_id for problem in catalog}
     if len(slug_to_id) != len(catalog):
         raise SolvedListError("Catalog titles have ambiguous slugs")
     payload = post(

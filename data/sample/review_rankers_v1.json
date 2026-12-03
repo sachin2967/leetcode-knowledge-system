@@ -1,0 +1,201 @@
+{
+  "version": "review-rankers-v1",
+  "frozen_on": "2026-12-02",
+  "provenance": {
+    "taxonomy_tfidf": "Fit exclusively on the locked taxonomy names and definitions. Fixed one-concept mapping uses word-level raw counts, smoothed IDF and cosine similarity, and abstains on zero overlap.",
+    "curated_synonyms": "Assistant-curated common algorithm names and aliases for the locked taxonomy. Whole phrases match case-insensitively after punctuation normalization.",
+    "selection": "Both configurations registered before any human relevance grades. No empirical tuning. Rankers receive query text and catalog metadata, never worksheet, oracle input or judgments.",
+    "determinism": "Both rankers are deterministic. Taxonomy score ties use concept ID. The shared ranker resolves candidate score ties by ascending problem ID."
+  },
+  "input_sha256": {
+    "data/sample/ranking_review_manifest_v1.json": "fc488f6626246c608f0470d9d5b443696d89c6765a228f7223177bad67df003f",
+    "data/sample/review_oracle_concepts_v1.json": "b9aa2f649cf91d0d4dbb2de62b24c8035cd121012cdc8795110ae2cdd0241f37",
+    "docs/CONCEPT_TAXONOMY.md": "1e8abd24a058d02ca476e05b6e0561319e0a55d33533e899e05a7a7ec3d21cc0",
+    "src/ranking/query_concepts.py": "082163abd073f5767c2e667c5e21f92ce5e1deb915e5365026e42c04d5fe382b",
+    "src/ranking/ranker.py": "542ed6bd11e2d1a09a6c5ccbe3bbbfe0092f75e70343c83757629b91a6161a7b"
+  },
+  "rankers": {
+    "taxonomy_tfidf": {
+      "configuration": {
+        "top_k": 1,
+        "stop_words": [
+          "a",
+          "an",
+          "and",
+          "are",
+          "as",
+          "at",
+          "be",
+          "by",
+          "for",
+          "from",
+          "in",
+          "into",
+          "is",
+          "it",
+          "of",
+          "on",
+          "or",
+          "so",
+          "than",
+          "that",
+          "the",
+          "their",
+          "to",
+          "use",
+          "using",
+          "with"
+        ]
+      },
+      "configuration_sha256": "c27f48941822f0c482a390dc214b6f19ed4014f2890f568bd763f27c58332683"
+    },
+    "curated_synonyms": {
+      "configuration": {
+        "phrases": {
+          "arrays_hashing": [
+            "hash map",
+            "hash table",
+            "dictionary",
+            "frequency map"
+          ],
+          "two_pointers": [
+            "two pointers",
+            "two pointer",
+            "opposing pointers",
+            "fast and slow pointers"
+          ],
+          "sliding_window": [
+            "sliding window",
+            "moving window",
+            "rolling window"
+          ],
+          "prefix_sums": [
+            "prefix sum",
+            "prefix sums",
+            "cumulative sum",
+            "running sum"
+          ],
+          "binary_search": [
+            "binary search",
+            "bisection"
+          ],
+          "sorting": [
+            "sorting",
+            "sort by"
+          ],
+          "linked_lists": [
+            "linked list",
+            "linked lists"
+          ],
+          "stack": [
+            "lifo",
+            "last in first out"
+          ],
+          "monotonic_stack": [
+            "monotonic stack",
+            "next greater element",
+            "next smaller element"
+          ],
+          "heap_priority_queue": [
+            "heap",
+            "priority queue",
+            "min heap",
+            "max heap"
+          ],
+          "intervals": [
+            "intervals",
+            "merge intervals",
+            "range overlap"
+          ],
+          "greedy": [
+            "greedy",
+            "exchange argument"
+          ],
+          "backtracking": [
+            "backtracking",
+            "backtrack",
+            "depth first enumeration"
+          ],
+          "tree_traversal": [
+            "tree traversal",
+            "preorder",
+            "inorder",
+            "postorder",
+            "level order"
+          ],
+          "binary_search_tree": [
+            "binary search tree",
+            "bst"
+          ],
+          "graph_traversal": [
+            "graph traversal",
+            "flood fill",
+            "connected components"
+          ],
+          "topological_sort": [
+            "topological ordering",
+            "topological sort",
+            "kahn algorithm"
+          ],
+          "union_find": [
+            "union find",
+            "disjoint set",
+            "dsu"
+          ],
+          "shortest_paths": [
+            "shortest path",
+            "shortest paths",
+            "dijkstra",
+            "bellman ford"
+          ],
+          "dynamic_programming": [
+            "dynamic programming",
+            "memoization",
+            "tabulation"
+          ],
+          "knapsack_dp": [
+            "knapsack",
+            "subset sum"
+          ],
+          "interval_dp": [
+            "interval dp",
+            "range dp",
+            "interval dynamic programming"
+          ],
+          "digit_dp": [
+            "digit dp",
+            "digit dynamic programming"
+          ],
+          "trie": [
+            "trie",
+            "prefix tree"
+          ],
+          "segment_tree": [
+            "segment tree",
+            "range minimum query"
+          ],
+          "lazy_propagation": [
+            "lazy propagation",
+            "lazy segment tree"
+          ],
+          "bit_manipulation": [
+            "bit manipulation",
+            "bitmask",
+            "bit mask"
+          ],
+          "math_number_theory": [
+            "number theory",
+            "modular arithmetic",
+            "greatest common divisor"
+          ]
+        }
+      },
+      "configuration_sha256": "ba9e984c622627875bd05b70236b29b613450209a97ad498bfd1ab261d0f2963"
+    }
+  },
+  "popularity": {
+    "status": "available",
+    "file": "review_popularity_v1.json",
+    "sha256": "e7e68224974d0fb77eda7cb07aab70e81d96fbef5361df3047a3eff86b09160b"
+  }
+}

@@ -1,0 +1,551 @@
+problem_id|title|difficulty|source|collected_at
+4|Median of Two Sorted Arrays|Hard|https://leetcode.com/problems/median-of-two-sorted-arrays/|2026-12-02
+5|Longest Palindromic Substring|Medium|https://leetcode.com/problems/longest-palindromic-substring/|2026-12-02
+6|Zigzag Conversion|Medium|https://leetcode.com/problems/zigzag-conversion/|2026-12-02
+7|Reverse Integer|Medium|https://leetcode.com/problems/reverse-integer/|2026-12-02
+9|Palindrome Number|Easy|https://leetcode.com/problems/palindrome-number/|2026-12-02
+10|Regular Expression Matching|Hard|https://leetcode.com/problems/regular-expression-matching/|2026-12-02
+13|Roman to Integer|Easy|https://leetcode.com/problems/roman-to-integer/|2026-12-02
+14|Longest Common Prefix|Easy|https://leetcode.com/problems/longest-common-prefix/|2026-12-02
+18|4Sum|Medium|https://leetcode.com/problems/4sum/|2026-12-02
+26|Remove Duplicates from Sorted Array|Easy|https://leetcode.com/problems/remove-duplicates-from-sorted-array/|2026-12-02
+27|Remove Element|Easy|https://leetcode.com/problems/remove-element/|2026-12-02
+28|Find the Index of the First Occurrence in a String|Easy|https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/|2026-12-02
+29|Divide Two Integers|Medium|https://leetcode.com/problems/divide-two-integers/|2026-12-02
+31|Next Permutation|Medium|https://leetcode.com/problems/next-permutation/|2026-12-02
+34|Find First and Last Position of Element in Sorted Array|Medium|https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/|2026-12-02
+35|Search Insert Position|Easy|https://leetcode.com/problems/search-insert-position/|2026-12-02
+36|Valid Sudoku|Medium|https://leetcode.com/problems/valid-sudoku/|2026-12-02
+37|Sudoku Solver|Hard|https://leetcode.com/problems/sudoku-solver/|2026-12-02
+43|Multiply Strings|Medium|https://leetcode.com/problems/multiply-strings/|2026-12-02
+45|Jump Game II|Medium|https://leetcode.com/problems/jump-game-ii/|2026-12-02
+48|Rotate Image|Medium|https://leetcode.com/problems/rotate-image/|2026-12-02
+50|Pow(x, n)|Medium|https://leetcode.com/problems/powx-n/|2026-12-02
+51|N-Queens|Hard|https://leetcode.com/problems/n-queens/|2026-12-02
+52|N-Queens II|Hard|https://leetcode.com/problems/n-queens-ii/|2026-12-02
+54|Spiral Matrix|Medium|https://leetcode.com/problems/spiral-matrix/|2026-12-02
+55|Jump Game|Medium|https://leetcode.com/problems/jump-game/|2026-12-02
+58|Length of Last Word|Easy|https://leetcode.com/problems/length-of-last-word/|2026-12-02
+63|Unique Paths II|Medium|https://leetcode.com/problems/unique-paths-ii/|2026-12-02
+64|Minimum Path Sum|Medium|https://leetcode.com/problems/minimum-path-sum/|2026-12-02
+66|Plus One|Easy|https://leetcode.com/problems/plus-one/|2026-12-02
+67|Add Binary|Easy|https://leetcode.com/problems/add-binary/|2026-12-02
+69|Sqrt(x)|Easy|https://leetcode.com/problems/sqrtx/|2026-12-02
+73|Set Matrix Zeroes|Medium|https://leetcode.com/problems/set-matrix-zeroes/|2026-12-02
+74|Search a 2D Matrix|Medium|https://leetcode.com/problems/search-a-2d-matrix/|2026-12-02
+75|Sort Colors|Medium|https://leetcode.com/problems/sort-colors/|2026-12-02
+77|Combinations|Medium|https://leetcode.com/problems/combinations/|2026-12-02
+81|Search in Rotated Sorted Array II|Medium|https://leetcode.com/problems/search-in-rotated-sorted-array-ii/|2026-12-02
+85|Maximal Rectangle|Hard|https://leetcode.com/problems/maximal-rectangle/|2026-12-02
+88|Merge Sorted Array|Easy|https://leetcode.com/problems/merge-sorted-array/|2026-12-02
+90|Subsets II|Medium|https://leetcode.com/problems/subsets-ii/|2026-12-02
+103|Binary Tree Zigzag Level Order Traversal|Medium|https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/|2026-12-02
+107|Binary Tree Level Order Traversal II|Medium|https://leetcode.com/problems/binary-tree-level-order-traversal-ii/|2026-12-02
+110|Balanced Binary Tree|Easy|https://leetcode.com/problems/balanced-binary-tree/|2026-12-02
+113|Path Sum II|Medium|https://leetcode.com/problems/path-sum-ii/|2026-12-02
+115|Distinct Subsequences|Hard|https://leetcode.com/problems/distinct-subsequences/|2026-12-02
+118|Pascal's Triangle|Easy|https://leetcode.com/problems/pascals-triangle/|2026-12-02
+119|Pascal's Triangle II|Easy|https://leetcode.com/problems/pascals-triangle-ii/|2026-12-02
+120|Triangle|Medium|https://leetcode.com/problems/triangle/|2026-12-02
+125|Valid Palindrome|Easy|https://leetcode.com/problems/valid-palindrome/|2026-12-02
+127|Word Ladder|Hard|https://leetcode.com/problems/word-ladder/|2026-12-02
+129|Sum Root to Leaf Numbers|Medium|https://leetcode.com/problems/sum-root-to-leaf-numbers/|2026-12-02
+130|Surrounded Regions|Medium|https://leetcode.com/problems/surrounded-regions/|2026-12-02
+131|Palindrome Partitioning|Medium|https://leetcode.com/problems/palindrome-partitioning/|2026-12-02
+134|Gas Station|Medium|https://leetcode.com/problems/gas-station/|2026-12-02
+135|Candy|Hard|https://leetcode.com/problems/candy/|2026-12-02
+144|Binary Tree Preorder Traversal|Easy|https://leetcode.com/problems/binary-tree-preorder-traversal/|2026-12-02
+151|Reverse Words in a String|Medium|https://leetcode.com/problems/reverse-words-in-a-string/|2026-12-02
+154|Find Minimum in Rotated Sorted Array II|Hard|https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/|2026-12-02
+162|Find Peak Element|Medium|https://leetcode.com/problems/find-peak-element/|2026-12-02
+165|Compare Version Numbers|Medium|https://leetcode.com/problems/compare-version-numbers/|2026-12-02
+166|Fraction to Recurring Decimal|Medium|https://leetcode.com/problems/fraction-to-recurring-decimal/|2026-12-02
+168|Excel Sheet Column Title|Easy|https://leetcode.com/problems/excel-sheet-column-title/|2026-12-02
+169|Majority Element|Easy|https://leetcode.com/problems/majority-element/|2026-12-02
+175|Combine Two Tables|Easy|https://leetcode.com/problems/combine-two-tables/|2026-12-02
+180|Consecutive Numbers|Medium|https://leetcode.com/problems/consecutive-numbers/|2026-12-02
+189|Rotate Array|Medium|https://leetcode.com/problems/rotate-array/|2026-12-02
+190|Reverse Bits|Easy|https://leetcode.com/problems/reverse-bits/|2026-12-02
+191|Number of 1 Bits|Easy|https://leetcode.com/problems/number-of-1-bits/|2026-12-02
+197|Rising Temperature|Easy|https://leetcode.com/problems/rising-temperature/|2026-12-02
+202|Happy Number|Easy|https://leetcode.com/problems/happy-number/|2026-12-02
+213|House Robber II|Medium|https://leetcode.com/problems/house-robber-ii/|2026-12-02
+218|The Skyline Problem|Hard|https://leetcode.com/problems/the-skyline-problem/|2026-12-02
+228|Summary Ranges|Easy|https://leetcode.com/problems/summary-ranges/|2026-12-02
+229|Majority Element II|Medium|https://leetcode.com/problems/majority-element-ii/|2026-12-02
+231|Power of Two|Easy|https://leetcode.com/problems/power-of-two/|2026-12-02
+240|Search a 2D Matrix II|Medium|https://leetcode.com/problems/search-a-2d-matrix-ii/|2026-12-02
+242|Valid Anagram|Easy|https://leetcode.com/problems/valid-anagram/|2026-12-02
+283|Move Zeroes|Easy|https://leetcode.com/problems/move-zeroes/|2026-12-02
+287|Find the Duplicate Number|Medium|https://leetcode.com/problems/find-the-duplicate-number/|2026-12-02
+329|Longest Increasing Path in a Matrix|Hard|https://leetcode.com/problems/longest-increasing-path-in-a-matrix/|2026-12-02
+332|Reconstruct Itinerary|Hard|https://leetcode.com/problems/reconstruct-itinerary/|2026-12-02
+338|Counting Bits|Easy|https://leetcode.com/problems/counting-bits/|2026-12-02
+342|Power of Four|Easy|https://leetcode.com/problems/power-of-four/|2026-12-02
+343|Integer Break|Medium|https://leetcode.com/problems/integer-break/|2026-12-02
+372|Super Pow|Medium|https://leetcode.com/problems/super-pow/|2026-12-02
+387|First Unique Character in a String|Easy|https://leetcode.com/problems/first-unique-character-in-a-string/|2026-12-02
+401|Binary Watch|Easy|https://leetcode.com/problems/binary-watch/|2026-12-02
+402|Remove K Digits|Medium|https://leetcode.com/problems/remove-k-digits/|2026-12-02
+407|Trapping Rain Water II|Hard|https://leetcode.com/problems/trapping-rain-water-ii/|2026-12-02
+410|Split Array Largest Sum|Hard|https://leetcode.com/problems/split-array-largest-sum/|2026-12-02
+448|Find All Numbers Disappeared in an Array|Easy|https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/|2026-12-02
+455|Assign Cookies|Easy|https://leetcode.com/problems/assign-cookies/|2026-12-02
+462|Minimum Moves to Equal Array Elements II|Medium|https://leetcode.com/problems/minimum-moves-to-equal-array-elements-ii/|2026-12-02
+485|Max Consecutive Ones|Easy|https://leetcode.com/problems/max-consecutive-ones/|2026-12-02
+493|Reverse Pairs|Hard|https://leetcode.com/problems/reverse-pairs/|2026-12-02
+503|Next Greater Element II|Medium|https://leetcode.com/problems/next-greater-element-ii/|2026-12-02
+509|Fibonacci Number|Easy|https://leetcode.com/problems/fibonacci-number/|2026-12-02
+528|Random Pick with Weight|Medium|https://leetcode.com/problems/random-pick-with-weight/|2026-12-02
+540|Single Element in a Sorted Array|Medium|https://leetcode.com/problems/single-element-in-a-sorted-array/|2026-12-02
+542|01 Matrix|Medium|https://leetcode.com/problems/01-matrix/|2026-12-02
+550|Game Play Analysis IV|Medium|https://leetcode.com/problems/game-play-analysis-iv/|2026-12-02
+570|Managers with at Least 5 Direct Reports|Medium|https://leetcode.com/problems/managers-with-at-least-5-direct-reports/|2026-12-02
+577|Employee Bonus|Easy|https://leetcode.com/problems/employee-bonus/|2026-12-02
+584|Find Customer Referee|Easy|https://leetcode.com/problems/find-customer-referee/|2026-12-02
+587|Erect the Fence|Hard|https://leetcode.com/problems/erect-the-fence/|2026-12-02
+595|Big Countries|Easy|https://leetcode.com/problems/big-countries/|2026-12-02
+596|Classes With at Least 5 Students|Easy|https://leetcode.com/problems/classes-with-at-least-5-students/|2026-12-02
+610|Triangle Judgement|Easy|https://leetcode.com/problems/triangle-judgement/|2026-12-02
+611|Valid Triangle Number|Medium|https://leetcode.com/problems/valid-triangle-number/|2026-12-02
+619|Biggest Single Number|Easy|https://leetcode.com/problems/biggest-single-number/|2026-12-02
+620|Not Boring Movies|Easy|https://leetcode.com/problems/not-boring-movies/|2026-12-02
+645|Set Mismatch|Easy|https://leetcode.com/problems/set-mismatch/|2026-12-02
+647|Palindromic Substrings|Medium|https://leetcode.com/problems/palindromic-substrings/|2026-12-02
+678|Valid Parenthesis String|Medium|https://leetcode.com/problems/valid-parenthesis-string/|2026-12-02
+693|Binary Number with Alternating Bits|Easy|https://leetcode.com/problems/binary-number-with-alternating-bits/|2026-12-02
+696|Count Binary Substrings|Easy|https://leetcode.com/problems/count-binary-substrings/|2026-12-02
+712|Minimum ASCII Delete Sum for Two Strings|Medium|https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/|2026-12-02
+729|My Calendar I|Medium|https://leetcode.com/problems/my-calendar-i/|2026-12-02
+733|Flood Fill|Easy|https://leetcode.com/problems/flood-fill/|2026-12-02
+735|Asteroid Collision|Medium|https://leetcode.com/problems/asteroid-collision/|2026-12-02
+744|Find Smallest Letter Greater Than Target|Easy|https://leetcode.com/problems/find-smallest-letter-greater-than-target/|2026-12-02
+752|Open the Lock|Medium|https://leetcode.com/problems/open-the-lock/|2026-12-02
+754|Reach a Number|Medium|https://leetcode.com/problems/reach-a-number/|2026-12-02
+756|Pyramid Transition Matrix|Medium|https://leetcode.com/problems/pyramid-transition-matrix/|2026-12-02
+761|Special Binary String|Hard|https://leetcode.com/problems/special-binary-string/|2026-12-02
+762|Prime Number of Set Bits in Binary Representation|Easy|https://leetcode.com/problems/prime-number-of-set-bits-in-binary-representation/|2026-12-02
+778|Swim in Rising Water|Hard|https://leetcode.com/problems/swim-in-rising-water/|2026-12-02
+779|K-th Symbol in Grammar|Medium|https://leetcode.com/problems/k-th-symbol-in-grammar/|2026-12-02
+796|Rotate String|Easy|https://leetcode.com/problems/rotate-string/|2026-12-02
+799|Champagne Tower|Medium|https://leetcode.com/problems/champagne-tower/|2026-12-02
+812|Largest Triangle Area|Easy|https://leetcode.com/problems/largest-triangle-area/|2026-12-02
+840|Magic Squares In Grid|Medium|https://leetcode.com/problems/magic-squares-in-grid/|2026-12-02
+841|Keys and Rooms|Medium|https://leetcode.com/problems/keys-and-rooms/|2026-12-02
+846|Hand of Straights|Medium|https://leetcode.com/problems/hand-of-straights/|2026-12-02
+850|Rectangle Area II|Hard|https://leetcode.com/problems/rectangle-area-ii/|2026-12-02
+860|Lemonade Change|Easy|https://leetcode.com/problems/lemonade-change/|2026-12-02
+865|Smallest Subtree with all the Deepest Nodes|Medium|https://leetcode.com/problems/smallest-subtree-with-all-the-deepest-nodes/|2026-12-02
+868|Binary Gap|Easy|https://leetcode.com/problems/binary-gap/|2026-12-02
+869|Reordered Power of 2|Medium|https://leetcode.com/problems/reordered-power-of-2/|2026-12-02
+877|Stone Game|Medium|https://leetcode.com/problems/stone-game/|2026-12-02
+881|Boats to Save People|Medium|https://leetcode.com/problems/boats-to-save-people/|2026-12-02
+883|Projection Area of 3D Shapes|Easy|https://leetcode.com/problems/projection-area-of-3d-shapes/|2026-12-02
+892|Surface Area of 3D Shapes|Easy|https://leetcode.com/problems/surface-area-of-3d-shapes/|2026-12-02
+904|Fruit Into Baskets|Medium|https://leetcode.com/problems/fruit-into-baskets/|2026-12-02
+914|X of a Kind in a Deck of Cards|Easy|https://leetcode.com/problems/x-of-a-kind-in-a-deck-of-cards/|2026-12-02
+931|Minimum Falling Path Sum|Medium|https://leetcode.com/problems/minimum-falling-path-sum/|2026-12-02
+939|Minimum Area Rectangle|Medium|https://leetcode.com/problems/minimum-area-rectangle/|2026-12-02
+944|Delete Columns to Make Sorted|Easy|https://leetcode.com/problems/delete-columns-to-make-sorted/|2026-12-02
+955|Delete Columns to Make Sorted II|Medium|https://leetcode.com/problems/delete-columns-to-make-sorted-ii/|2026-12-02
+960|Delete Columns to Make Sorted III|Hard|https://leetcode.com/problems/delete-columns-to-make-sorted-iii/|2026-12-02
+961|N-Repeated Element in Size 2N Array|Easy|https://leetcode.com/problems/n-repeated-element-in-size-2n-array/|2026-12-02
+963|Minimum Area Rectangle II|Medium|https://leetcode.com/problems/minimum-area-rectangle-ii/|2026-12-02
+966|Vowel Spellchecker|Medium|https://leetcode.com/problems/vowel-spellchecker/|2026-12-02
+976|Largest Perimeter Triangle|Easy|https://leetcode.com/problems/largest-perimeter-triangle/|2026-12-02
+977|Squares of a Sorted Array|Easy|https://leetcode.com/problems/squares-of-a-sorted-array/|2026-12-02
+992|Subarrays with K Different Integers|Hard|https://leetcode.com/problems/subarrays-with-k-different-integers/|2026-12-02
+995|Minimum Number of K Consecutive Bit Flips|Hard|https://leetcode.com/problems/minimum-number-of-k-consecutive-bit-flips/|2026-12-02
+1011|Capacity To Ship Packages Within D Days|Medium|https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/|2026-12-02
+1015|Smallest Integer Divisible by K|Medium|https://leetcode.com/problems/smallest-integer-divisible-by-k/|2026-12-02
+1018|Binary Prefix Divisible By 5|Easy|https://leetcode.com/problems/binary-prefix-divisible-by-5/|2026-12-02
+1020|Number of Enclaves|Medium|https://leetcode.com/problems/number-of-enclaves/|2026-12-02
+1022|Sum of Root To Leaf Binary Numbers|Easy|https://leetcode.com/problems/sum-of-root-to-leaf-binary-numbers/|2026-12-02
+1025|Divisor Game|Easy|https://leetcode.com/problems/divisor-game/|2026-12-02
+1045|Customers Who Bought All Products|Medium|https://leetcode.com/problems/customers-who-bought-all-products/|2026-12-02
+1047|Remove All Adjacent Duplicates In String|Easy|https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/|2026-12-02
+1068|Product Sales Analysis I|Easy|https://leetcode.com/problems/product-sales-analysis-i/|2026-12-02
+1070|Product Sales Analysis III|Medium|https://leetcode.com/problems/product-sales-analysis-iii/|2026-12-02
+1075|Project Employees I|Easy|https://leetcode.com/problems/project-employees-i/|2026-12-02
+1094|Car Pooling|Medium|https://leetcode.com/problems/car-pooling/|2026-12-02
+1141|User Activity for the Past 30 Days I|Easy|https://leetcode.com/problems/user-activity-for-the-past-30-days-i/|2026-12-02
+1148|Article Views I|Easy|https://leetcode.com/problems/article-views-i/|2026-12-02
+1161|Maximum Level Sum of a Binary Tree|Medium|https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/|2026-12-02
+1164|Product Price at a Given Date|Medium|https://leetcode.com/problems/product-price-at-a-given-date/|2026-12-02
+1174|Immediate Food Delivery II|Medium|https://leetcode.com/problems/immediate-food-delivery-ii/|2026-12-02
+1193|Monthly Transactions I|Medium|https://leetcode.com/problems/monthly-transactions-i/|2026-12-02
+1200|Minimum Absolute Difference|Easy|https://leetcode.com/problems/minimum-absolute-difference/|2026-12-02
+1204|Last Person to Fit in the Bus|Medium|https://leetcode.com/problems/last-person-to-fit-in-the-bus/|2026-12-02
+1211|Queries Quality and Percentage|Easy|https://leetcode.com/problems/queries-quality-and-percentage/|2026-12-02
+1227|Airplane Seat Assignment Probability|Medium|https://leetcode.com/problems/airplane-seat-assignment-probability/|2026-12-02
+1251|Average Selling Price|Easy|https://leetcode.com/problems/average-selling-price/|2026-12-02
+1262|Greatest Sum Divisible by Three|Medium|https://leetcode.com/problems/greatest-sum-divisible-by-three/|2026-12-02
+1266|Minimum Time Visiting All Points|Easy|https://leetcode.com/problems/minimum-time-visiting-all-points/|2026-12-02
+1275|Find Winner on a Tic Tac Toe Game|Easy|https://leetcode.com/problems/find-winner-on-a-tic-tac-toe-game/|2026-12-02
+1277|Count Square Submatrices with All Ones|Medium|https://leetcode.com/problems/count-square-submatrices-with-all-ones/|2026-12-02
+1280|Students and Examinations|Easy|https://leetcode.com/problems/students-and-examinations/|2026-12-02
+1281|Subtract the Product and Sum of Digits of an Integer|Easy|https://leetcode.com/problems/subtract-the-product-and-sum-of-digits-of-an-integer/|2026-12-02
+1283|Find the Smallest Divisor Given a Threshold|Medium|https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/|2026-12-02
+1288|Remove Covered Intervals|Medium|https://leetcode.com/problems/remove-covered-intervals/|2026-12-02
+1291|Sequential Digits|Medium|https://leetcode.com/problems/sequential-digits/|2026-12-02
+1292|Maximum Side Length of a Square with Sum Less than or Equal to Threshold|Medium|https://leetcode.com/problems/maximum-side-length-of-a-square-with-sum-less-than-or-equal-to-threshold/|2026-12-02
+1304|Find N Unique Integers Sum up to Zero|Easy|https://leetcode.com/problems/find-n-unique-integers-sum-up-to-zero/|2026-12-02
+1306|Jump Game III|Medium|https://leetcode.com/problems/jump-game-iii/|2026-12-02
+1317|Convert Integer to the Sum of Two No-Zero Integers|Easy|https://leetcode.com/problems/convert-integer-to-the-sum-of-two-no-zero-integers/|2026-12-02
+1331|Rank Transform of an Array|Easy|https://leetcode.com/problems/rank-transform-of-an-array/|2026-12-02
+1339|Maximum Product of Splitted Binary Tree|Medium|https://leetcode.com/problems/maximum-product-of-splitted-binary-tree/|2026-12-02
+1340|Jump Game V|Hard|https://leetcode.com/problems/jump-game-v/|2026-12-02
+1345|Jump Game IV|Hard|https://leetcode.com/problems/jump-game-iv/|2026-12-02
+1351|Count Negative Numbers in a Sorted Matrix|Easy|https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix/|2026-12-02
+1356|Sort Integers by The Number of 1 Bits|Easy|https://leetcode.com/problems/sort-integers-by-the-number-of-1-bits/|2026-12-02
+1365|How Many Numbers Are Smaller Than the Current Number|Easy|https://leetcode.com/problems/how-many-numbers-are-smaller-than-the-current-number/|2026-12-02
+1378|Replace Employee ID With The Unique Identifier|Easy|https://leetcode.com/problems/replace-employee-id-with-the-unique-identifier/|2026-12-02
+1390|Four Divisors|Medium|https://leetcode.com/problems/four-divisors/|2026-12-02
+1401|Circle and Rectangle Overlapping|Medium|https://leetcode.com/problems/circle-and-rectangle-overlapping/|2026-12-02
+1404|Number of Steps to Reduce a Number in Binary Representation to One|Medium|https://leetcode.com/problems/number-of-steps-to-reduce-a-number-in-binary-representation-to-one/|2026-12-02
+1411|Number of Ways to Paint N × 3 Grid|Hard|https://leetcode.com/problems/number-of-ways-to-paint-n-3-grid/|2026-12-02
+1458|Max Dot Product of Two Subsequences|Hard|https://leetcode.com/problems/max-dot-product-of-two-subsequences/|2026-12-02
+1461|Check If a String Contains All Binary Codes of Size K|Medium|https://leetcode.com/problems/check-if-a-string-contains-all-binary-codes-of-size-k/|2026-12-02
+1464|Maximum Product of Two Elements in an Array|Easy|https://leetcode.com/problems/maximum-product-of-two-elements-in-an-array/|2026-12-02
+1470|Shuffle the Array|Easy|https://leetcode.com/problems/shuffle-the-array/|2026-12-02
+1482|Minimum Number of Days to Make m Bouquets|Medium|https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/|2026-12-02
+1488|Avoid Flood in The City|Medium|https://leetcode.com/problems/avoid-flood-in-the-city/|2026-12-02
+1518|Water Bottles|Easy|https://leetcode.com/problems/water-bottles/|2026-12-02
+1526|Minimum Number of Increments on Subarrays to Form a Target Array|Hard|https://leetcode.com/problems/minimum-number-of-increments-on-subarrays-to-form-a-target-array/|2026-12-02
+1536|Minimum Swaps to Arrange a Binary Grid|Medium|https://leetcode.com/problems/minimum-swaps-to-arrange-a-binary-grid/|2026-12-02
+1539|Kth Missing Positive Number|Easy|https://leetcode.com/problems/kth-missing-positive-number/|2026-12-02
+1545|Find Kth Bit in Nth Binary String|Medium|https://leetcode.com/problems/find-kth-bit-in-nth-binary-string/|2026-12-02
+1578|Minimum Time to Make Rope Colorful|Medium|https://leetcode.com/problems/minimum-time-to-make-rope-colorful/|2026-12-02
+1581|Customer Who Visited but Did Not Make Any Transactions|Easy|https://leetcode.com/problems/customer-who-visited-but-did-not-make-any-transactions/|2026-12-02
+1582|Special Positions in a Binary Matrix|Easy|https://leetcode.com/problems/special-positions-in-a-binary-matrix/|2026-12-02
+1584|Min Cost to Connect All Points|Medium|https://leetcode.com/problems/min-cost-to-connect-all-points/|2026-12-02
+1588|Sum of All Odd Length Subarrays|Easy|https://leetcode.com/problems/sum-of-all-odd-length-subarrays/|2026-12-02
+1594|Maximum Non Negative Product in a Matrix|Medium|https://leetcode.com/problems/maximum-non-negative-product-in-a-matrix/|2026-12-02
+1611|Minimum One Bit Operations to Make Integers Zero|Hard|https://leetcode.com/problems/minimum-one-bit-operations-to-make-integers-zero/|2026-12-02
+1621|Number of Sets of K Non-Overlapping Line Segments|Medium|https://leetcode.com/problems/number-of-sets-of-k-non-overlapping-line-segments/|2026-12-02
+1625|Lexicographically Smallest String After Applying Operations|Medium|https://leetcode.com/problems/lexicographically-smallest-string-after-applying-operations/|2026-12-02
+1633|Percentage of Users Attended a Contest|Easy|https://leetcode.com/problems/percentage-of-users-attended-a-contest/|2026-12-02
+1643|Kth Smallest Instructions|Hard|https://leetcode.com/problems/kth-smallest-instructions/|2026-12-02
+1653|Minimum Deletions to Make String Balanced|Medium|https://leetcode.com/problems/minimum-deletions-to-make-string-balanced/|2026-12-02
+1661|Average Time of Process per Machine|Easy|https://leetcode.com/problems/average-time-of-process-per-machine/|2026-12-02
+1680|Concatenation of Consecutive Binary Numbers|Medium|https://leetcode.com/problems/concatenation-of-consecutive-binary-numbers/|2026-12-02
+1683|Invalid Tweets|Easy|https://leetcode.com/problems/invalid-tweets/|2026-12-02
+1684|Count the Number of Consistent Strings|Easy|https://leetcode.com/problems/count-the-number-of-consistent-strings/|2026-12-02
+1685|Sum of Absolute Differences in a Sorted Array|Medium|https://leetcode.com/problems/sum-of-absolute-differences-in-a-sorted-array/|2026-12-02
+1689|Partitioning Into Minimum Number Of Deci-Binary Numbers|Medium|https://leetcode.com/problems/partitioning-into-minimum-number-of-deci-binary-numbers/|2026-12-02
+1716|Calculate Money in Leetcode Bank|Easy|https://leetcode.com/problems/calculate-money-in-leetcode-bank/|2026-12-02
+1727|Largest Submatrix With Rearrangements|Medium|https://leetcode.com/problems/largest-submatrix-with-rearrangements/|2026-12-02
+1729|Find Followers Count|Easy|https://leetcode.com/problems/find-followers-count/|2026-12-02
+1731|The Number of Employees Which Report to Each Employee|Easy|https://leetcode.com/problems/the-number-of-employees-which-report-to-each-employee/|2026-12-02
+1733|Minimum Number of People to Teach|Medium|https://leetcode.com/problems/minimum-number-of-people-to-teach/|2026-12-02
+1735|Count Ways to Make Array With Product|Hard|https://leetcode.com/problems/count-ways-to-make-array-with-product/|2026-12-02
+1752|Check if Array Is Sorted and Rotated|Easy|https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/|2026-12-02
+1757|Recyclable and Low Fat Products|Easy|https://leetcode.com/problems/recyclable-and-low-fat-products/|2026-12-02
+1758|Minimum Changes To Make Alternating Binary String|Easy|https://leetcode.com/problems/minimum-changes-to-make-alternating-binary-string/|2026-12-02
+1784|Check if Binary String Has at Most One Segment of Ones|Easy|https://leetcode.com/problems/check-if-binary-string-has-at-most-one-segment-of-ones/|2026-12-02
+1789|Primary Department for Each Employee|Easy|https://leetcode.com/problems/primary-department-for-each-employee/|2026-12-02
+1792|Maximum Average Pass Ratio|Medium|https://leetcode.com/problems/maximum-average-pass-ratio/|2026-12-02
+1808|Maximize Number of Nice Divisors|Hard|https://leetcode.com/problems/maximize-number-of-nice-divisors/|2026-12-02
+1823|Find the Winner of the Circular Game|Medium|https://leetcode.com/problems/find-the-winner-of-the-circular-game/|2026-12-02
+1827|Minimum Operations to Make the Array Increasing|Easy|https://leetcode.com/problems/minimum-operations-to-make-the-array-increasing/|2026-12-02
+1828|Queries on Number of Points Inside a Circle|Medium|https://leetcode.com/problems/queries-on-number-of-points-inside-a-circle/|2026-12-02
+1838|Frequency of the Most Frequent Element|Medium|https://leetcode.com/problems/frequency-of-the-most-frequent-element/|2026-12-02
+1846|Maximum Element After Decreasing and Rearranging|Medium|https://leetcode.com/problems/maximum-element-after-decreasing-and-rearranging/|2026-12-02
+1848|Minimum Distance to the Target Element|Easy|https://leetcode.com/problems/minimum-distance-to-the-target-element/|2026-12-02
+1851|Minimum Interval to Include Each Query|Hard|https://leetcode.com/problems/minimum-interval-to-include-each-query/|2026-12-02
+1854|Maximum Population Year|Easy|https://leetcode.com/problems/maximum-population-year/|2026-12-02
+1871|Jump Game VII|Medium|https://leetcode.com/problems/jump-game-vii/|2026-12-02
+1877|Minimize Maximum Pair Sum in Array|Medium|https://leetcode.com/problems/minimize-maximum-pair-sum-in-array/|2026-12-02
+1878|Get Biggest Three Rhombus Sums in a Grid|Medium|https://leetcode.com/problems/get-biggest-three-rhombus-sums-in-a-grid/|2026-12-02
+1879|Minimum XOR Sum of Two Arrays|Hard|https://leetcode.com/problems/minimum-xor-sum-of-two-arrays/|2026-12-02
+1886|Determine Whether Matrix Can Be Obtained By Rotation|Easy|https://leetcode.com/problems/determine-whether-matrix-can-be-obtained-by-rotation/|2026-12-02
+1888|Minimum Number of Flips to Make the Binary String Alternating|Medium|https://leetcode.com/problems/minimum-number-of-flips-to-make-the-binary-string-alternating/|2026-12-02
+1895|Largest Magic Square|Medium|https://leetcode.com/problems/largest-magic-square/|2026-12-02
+1912|Design Movie Rental System|Hard|https://leetcode.com/problems/design-movie-rental-system/|2026-12-02
+1929|Concatenation of Array|Easy|https://leetcode.com/problems/concatenation-of-array/|2026-12-02
+1930|Unique Length-3 Palindromic Subsequences|Medium|https://leetcode.com/problems/unique-length-3-palindromic-subsequences/|2026-12-02
+1934|Confirmation Rate|Medium|https://leetcode.com/problems/confirmation-rate/|2026-12-02
+1935|Maximum Number of Words You Can Type|Easy|https://leetcode.com/problems/maximum-number-of-words-you-can-type/|2026-12-02
+1970|Last Day Where You Can Still Cross|Hard|https://leetcode.com/problems/last-day-where-you-can-still-cross/|2026-12-02
+1975|Maximum Matrix Sum|Medium|https://leetcode.com/problems/maximum-matrix-sum/|2026-12-02
+1979|Find Greatest Common Divisor of Array|Easy|https://leetcode.com/problems/find-greatest-common-divisor-of-array/|2026-12-02
+1980|Find Unique Binary String|Medium|https://leetcode.com/problems/find-unique-binary-string/|2026-12-02
+1984|Minimum Difference Between Highest and Lowest of K Scores|Easy|https://leetcode.com/problems/minimum-difference-between-highest-and-lowest-of-k-scores/|2026-12-02
+2011|Final Value of Variable After Performing Operations|Easy|https://leetcode.com/problems/final-value-of-variable-after-performing-operations/|2026-12-02
+2013|Detect Squares|Medium|https://leetcode.com/problems/detect-squares/|2026-12-02
+2027|Minimum Moves to Convert String|Easy|https://leetcode.com/problems/minimum-moves-to-convert-string/|2026-12-02
+2035|Partition Array Into Two Arrays to Minimize Sum Difference|Hard|https://leetcode.com/problems/partition-array-into-two-arrays-to-minimize-sum-difference/|2026-12-02
+2043|Simple Bank System|Medium|https://leetcode.com/problems/simple-bank-system/|2026-12-02
+2044|Count Number of Maximum Bitwise-OR Subsets|Medium|https://leetcode.com/problems/count-number-of-maximum-bitwise-or-subsets/|2026-12-02
+2048|Next Greater Numerically Balanced Number|Medium|https://leetcode.com/problems/next-greater-numerically-balanced-number/|2026-12-02
+2054|Two Best Non-Overlapping Events|Medium|https://leetcode.com/problems/two-best-non-overlapping-events/|2026-12-02
+2073|Time Needed to Buy Tickets|Easy|https://leetcode.com/problems/time-needed-to-buy-tickets/|2026-12-02
+2092|Find All People With Secret|Hard|https://leetcode.com/problems/find-all-people-with-secret/|2026-12-02
+2110|Number of Smooth Descent Periods of a Stock|Medium|https://leetcode.com/problems/number-of-smooth-descent-periods-of-a-stock/|2026-12-02
+2125|Number of Laser Beams in a Bank|Medium|https://leetcode.com/problems/number-of-laser-beams-in-a-bank/|2026-12-02
+2147|Number of Ways to Divide a Long Corridor|Hard|https://leetcode.com/problems/number-of-ways-to-divide-a-long-corridor/|2026-12-02
+2149|Rearrange Array Elements by Sign|Medium|https://leetcode.com/problems/rearrange-array-elements-by-sign/|2026-12-02
+2169|Count Operations to Obtain Zero|Easy|https://leetcode.com/problems/count-operations-to-obtain-zero/|2026-12-02
+2197|Replace Non-Coprime Numbers in Array|Hard|https://leetcode.com/problems/replace-non-coprime-numbers-in-array/|2026-12-02
+2210|Count Hills and Valleys in an Array|Easy|https://leetcode.com/problems/count-hills-and-valleys-in-an-array/|2026-12-02
+2216|Minimum Deletions to Make Array Beautiful|Medium|https://leetcode.com/problems/minimum-deletions-to-make-array-beautiful/|2026-12-02
+2220|Minimum Bit Flips to Convert Number|Easy|https://leetcode.com/problems/minimum-bit-flips-to-convert-number/|2026-12-02
+2221|Find Triangular Sum of an Array|Medium|https://leetcode.com/problems/find-triangular-sum-of-an-array/|2026-12-02
+2226|Maximum Candies Allocated to K Children|Medium|https://leetcode.com/problems/maximum-candies-allocated-to-k-children/|2026-12-02
+2239|Find Closest Number to Zero|Easy|https://leetcode.com/problems/find-closest-number-to-zero/|2026-12-02
+2249|Count Lattice Points Inside a Circle|Medium|https://leetcode.com/problems/count-lattice-points-inside-a-circle/|2026-12-02
+2251|Number of Flowers in Full Bloom|Hard|https://leetcode.com/problems/number-of-flowers-in-full-bloom/|2026-12-02
+2257|Count Unguarded Cells in the Grid|Medium|https://leetcode.com/problems/count-unguarded-cells-in-the-grid/|2026-12-02
+2273|Find Resultant Array After Removing Anagrams|Easy|https://leetcode.com/problems/find-resultant-array-after-removing-anagrams/|2026-12-02
+2300|Successful Pairs of Spells and Potions|Medium|https://leetcode.com/problems/successful-pairs-of-spells-and-potions/|2026-12-02
+2327|Number of People Aware of a Secret|Medium|https://leetcode.com/problems/number-of-people-aware-of-a-secret/|2026-12-02
+2353|Design a Food Rating System|Medium|https://leetcode.com/problems/design-a-food-rating-system/|2026-12-02
+2356|Number of Unique Subjects Taught by Each Teacher|Easy|https://leetcode.com/problems/number-of-unique-subjects-taught-by-each-teacher/|2026-12-02
+2381|Shifting Letters II|Medium|https://leetcode.com/problems/shifting-letters-ii/|2026-12-02
+2402|Meeting Rooms III|Hard|https://leetcode.com/problems/meeting-rooms-iii/|2026-12-02
+2407|Longest Increasing Subsequence II|Hard|https://leetcode.com/problems/longest-increasing-subsequence-ii/|2026-12-02
+2419|Longest Subarray With Maximum Bitwise AND|Medium|https://leetcode.com/problems/longest-subarray-with-maximum-bitwise-and/|2026-12-02
+2435|Paths in Matrix Whose Sum Is Divisible by K|Hard|https://leetcode.com/problems/paths-in-matrix-whose-sum-is-divisible-by-k/|2026-12-02
+2447|Number of Subarrays With GCD Equal to K|Medium|https://leetcode.com/problems/number-of-subarrays-with-gcd-equal-to-k/|2026-12-02
+2483|Minimum Penalty for a Shop|Medium|https://leetcode.com/problems/minimum-penalty-for-a-shop/|2026-12-02
+2528|Maximize the Minimum Powered City|Hard|https://leetcode.com/problems/maximize-the-minimum-powered-city/|2026-12-02
+2529|Maximum Count of Positive Integer and Negative Integer|Easy|https://leetcode.com/problems/maximum-count-of-positive-integer-and-negative-integer/|2026-12-02
+2540|Minimum Common Value|Easy|https://leetcode.com/problems/minimum-common-value/|2026-12-02
+2550|Count Collisions of Monkeys on a Polygon|Medium|https://leetcode.com/problems/count-collisions-of-monkeys-on-a-polygon/|2026-12-02
+2598|Smallest Missing Non-negative Integer After Operations|Medium|https://leetcode.com/problems/smallest-missing-non-negative-integer-after-operations/|2026-12-02
+2601|Prime Subtraction Operation|Medium|https://leetcode.com/problems/prime-subtraction-operation/|2026-12-02
+2657|Find the Prefix Common Array of Two Arrays|Medium|https://leetcode.com/problems/find-the-prefix-common-array-of-two-arrays/|2026-12-02
+2749|Minimum Operations to Make the Integer Zero|Medium|https://leetcode.com/problems/minimum-operations-to-make-the-integer-zero/|2026-12-02
+2785|Sort Vowels in a String|Medium|https://leetcode.com/problems/sort-vowels-in-a-string/|2026-12-02
+2801|Count Stepping Numbers in Range|Hard|https://leetcode.com/problems/count-stepping-numbers-in-range/|2026-12-02
+2812|Find the Safest Path in a Grid|Medium|https://leetcode.com/problems/find-the-safest-path-in-a-grid/|2026-12-02
+2827|Number of Beautiful Integers in the Range|Hard|https://leetcode.com/problems/number-of-beautiful-integers-in-the-range/|2026-12-02
+2833|Furthest Point From Origin|Easy|https://leetcode.com/problems/furthest-point-from-origin/|2026-12-02
+2839|Check if Strings Can be Made Equal With Operations I|Easy|https://leetcode.com/problems/check-if-strings-can-be-made-equal-with-operations-i/|2026-12-02
+2875|Minimum Size Subarray in Infinite Array|Medium|https://leetcode.com/problems/minimum-size-subarray-in-infinite-array/|2026-12-02
+2905|Find Indices With Index and Value Difference II|Medium|https://leetcode.com/problems/find-indices-with-index-and-value-difference-ii/|2026-12-02
+2906|Construct Product Matrix|Medium|https://leetcode.com/problems/construct-product-matrix/|2026-12-02
+2913|Subarrays Distinct Element Sum of Squares I|Easy|https://leetcode.com/problems/subarrays-distinct-element-sum-of-squares-i/|2026-12-02
+2928|Distribute Candies Among Children I|Easy|https://leetcode.com/problems/distribute-candies-among-children-i/|2026-12-02
+2929|Distribute Candies Among Children II|Medium|https://leetcode.com/problems/distribute-candies-among-children-ii/|2026-12-02
+2939|Maximum Xor Product|Medium|https://leetcode.com/problems/maximum-xor-product/|2026-12-02
+2943|Maximize Area of Square Hole in Grid|Medium|https://leetcode.com/problems/maximize-area-of-square-hole-in-grid/|2026-12-02
+2975|Maximum Square Area by Removing Fences From a Field|Medium|https://leetcode.com/problems/maximum-square-area-by-removing-fences-from-a-field/|2026-12-02
+2977|Minimum Cost to Convert String II|Hard|https://leetcode.com/problems/minimum-cost-to-convert-string-ii/|2026-12-02
+3003|Maximize the Number of Partitions After Operations|Hard|https://leetcode.com/problems/maximize-the-number-of-partitions-after-operations/|2026-12-02
+3005|Count Elements With Maximum Frequency|Easy|https://leetcode.com/problems/count-elements-with-maximum-frequency/|2026-12-02
+3010|Divide an Array Into Subarrays With Minimum Cost I|Easy|https://leetcode.com/problems/divide-an-array-into-subarrays-with-minimum-cost-i/|2026-12-02
+3013|Divide an Array Into Subarrays With Minimum Cost II|Hard|https://leetcode.com/problems/divide-an-array-into-subarrays-with-minimum-cost-ii/|2026-12-02
+3025|Find the Number of Ways to Place People I|Medium|https://leetcode.com/problems/find-the-number-of-ways-to-place-people-i/|2026-12-02
+3027|Find the Number of Ways to Place People II|Hard|https://leetcode.com/problems/find-the-number-of-ways-to-place-people-ii/|2026-12-02
+3043|Find the Length of the Longest Common Prefix|Medium|https://leetcode.com/problems/find-the-length-of-the-longest-common-prefix/|2026-12-02
+3047|Find the Largest Area of Square Inside Two Rectangles|Medium|https://leetcode.com/problems/find-the-largest-area-of-square-inside-two-rectangles/|2026-12-02
+3070|Count Submatrices with Top-Left Element and Sum Less Than k|Medium|https://leetcode.com/problems/count-submatrices-with-top-left-element-and-sum-less-than-k/|2026-12-02
+3074|Apple Redistribution into Boxes|Easy|https://leetcode.com/problems/apple-redistribution-into-boxes/|2026-12-02
+3075|Maximize Happiness of Selected Children|Medium|https://leetcode.com/problems/maximize-happiness-of-selected-children/|2026-12-02
+3100|Water Bottles II|Medium|https://leetcode.com/problems/water-bottles-ii/|2026-12-02
+3120|Count the Number of Special Characters I|Easy|https://leetcode.com/problems/count-the-number-of-special-characters-i/|2026-12-02
+3129|Find All Possible Stable Binary Arrays I|Medium|https://leetcode.com/problems/find-all-possible-stable-binary-arrays-i/|2026-12-02
+3130|Find All Possible Stable Binary Arrays II|Hard|https://leetcode.com/problems/find-all-possible-stable-binary-arrays-ii/|2026-12-02
+3147|Taking Maximum Energy From the Mystic Dungeon|Medium|https://leetcode.com/problems/taking-maximum-energy-from-the-mystic-dungeon/|2026-12-02
+3186|Maximum Total Damage With Spell Casting|Medium|https://leetcode.com/problems/maximum-total-damage-with-spell-casting/|2026-12-02
+3190|Find Minimum Operations to Make All Elements Divisible by Three|Easy|https://leetcode.com/problems/find-minimum-operations-to-make-all-elements-divisible-by-three/|2026-12-02
+3191|Minimum Operations to Make Binary Array Elements Equal to One I|Medium|https://leetcode.com/problems/minimum-operations-to-make-binary-array-elements-equal-to-one-i/|2026-12-02
+3192|Minimum Operations to Make Binary Array Elements Equal to One II|Medium|https://leetcode.com/problems/minimum-operations-to-make-binary-array-elements-equal-to-one-ii/|2026-12-02
+3212|Count Submatrices With Equal Frequency of X and Y|Medium|https://leetcode.com/problems/count-submatrices-with-equal-frequency-of-x-and-y/|2026-12-02
+3217|Delete Nodes From Linked List Present in Array|Medium|https://leetcode.com/problems/delete-nodes-from-linked-list-present-in-array/|2026-12-02
+3227|Vowels Game in a String|Medium|https://leetcode.com/problems/vowels-game-in-a-string/|2026-12-02
+3286|Find a Safe Walk Through a Grid|Medium|https://leetcode.com/problems/find-a-safe-walk-through-a-grid/|2026-12-02
+3289|The Two Sneaky Numbers of Digitville|Easy|https://leetcode.com/problems/the-two-sneaky-numbers-of-digitville/|2026-12-02
+3310|Remove Methods From Project|Medium|https://leetcode.com/problems/remove-methods-from-project/|2026-12-02
+3314|Construct the Minimum Bitwise Array I|Easy|https://leetcode.com/problems/construct-the-minimum-bitwise-array-i/|2026-12-02
+3315|Construct the Minimum Bitwise Array II|Medium|https://leetcode.com/problems/construct-the-minimum-bitwise-array-ii/|2026-12-02
+3318|Find X-Sum of All K-Long Subarrays I|Easy|https://leetcode.com/problems/find-x-sum-of-all-k-long-subarrays-i/|2026-12-02
+3321|Find X-Sum of All K-Long Subarrays II|Hard|https://leetcode.com/problems/find-x-sum-of-all-k-long-subarrays-ii/|2026-12-02
+3345|Smallest Divisible Digit Product I|Easy|https://leetcode.com/problems/smallest-divisible-digit-product-i/|2026-12-02
+3346|Maximum Frequency of an Element After Performing Operations I|Medium|https://leetcode.com/problems/maximum-frequency-of-an-element-after-performing-operations-i/|2026-12-02
+3347|Maximum Frequency of an Element After Performing Operations II|Hard|https://leetcode.com/problems/maximum-frequency-of-an-element-after-performing-operations-ii/|2026-12-02
+3349|Adjacent Increasing Subarrays Detection I|Easy|https://leetcode.com/problems/adjacent-increasing-subarrays-detection-i/|2026-12-02
+3350|Adjacent Increasing Subarrays Detection II|Medium|https://leetcode.com/problems/adjacent-increasing-subarrays-detection-ii/|2026-12-02
+3354|Make Array Elements Equal to Zero|Easy|https://leetcode.com/problems/make-array-elements-equal-to-zero/|2026-12-02
+3356|Zero Array Transformation II|Medium|https://leetcode.com/problems/zero-array-transformation-ii/|2026-12-02
+3370|Smallest Number With All Set Bits|Easy|https://leetcode.com/problems/smallest-number-with-all-set-bits/|2026-12-02
+3379|Transformed Array|Easy|https://leetcode.com/problems/transformed-array/|2026-12-02
+3381|Maximum Subarray Sum With Length Divisible by K|Medium|https://leetcode.com/problems/maximum-subarray-sum-with-length-divisible-by-k/|2026-12-02
+3397|Maximum Number of Distinct Elements After Operations|Medium|https://leetcode.com/problems/maximum-number-of-distinct-elements-after-operations/|2026-12-02
+3408|Design Task Manager|Medium|https://leetcode.com/problems/design-task-manager/|2026-12-02
+3418|Maximum Amount of Money Robot Can Earn|Medium|https://leetcode.com/problems/maximum-amount-of-money-robot-can-earn/|2026-12-02
+3443|Maximum Manhattan Distance After K Changes|Medium|https://leetcode.com/problems/maximum-manhattan-distance-after-k-changes/|2026-12-02
+3453|Separate Squares I|Medium|https://leetcode.com/problems/separate-squares-i/|2026-12-02
+3454|Separate Squares II|Hard|https://leetcode.com/problems/separate-squares-ii/|2026-12-02
+3461|Check If Digits Are Equal in String After Operations I|Easy|https://leetcode.com/problems/check-if-digits-are-equal-in-string-after-operations-i/|2026-12-02
+3477|Fruits Into Baskets II|Easy|https://leetcode.com/problems/fruits-into-baskets-ii/|2026-12-02
+3484|Design Spreadsheet|Medium|https://leetcode.com/problems/design-spreadsheet/|2026-12-02
+3488|Closest Equal Element Queries|Medium|https://leetcode.com/problems/closest-equal-element-queries/|2026-12-02
+3494|Find the Minimum Amount of Time to Brew Potions|Medium|https://leetcode.com/problems/find-the-minimum-amount-of-time-to-brew-potions/|2026-12-02
+3495|Minimum Operations to Make Array Elements Zero|Hard|https://leetcode.com/problems/minimum-operations-to-make-array-elements-zero/|2026-12-02
+3507|Minimum Pair Removal to Sort Array I|Easy|https://leetcode.com/problems/minimum-pair-removal-to-sort-array-i/|2026-12-02
+3508|Implement Router|Medium|https://leetcode.com/problems/implement-router/|2026-12-02
+3510|Minimum Pair Removal to Sort Array II|Hard|https://leetcode.com/problems/minimum-pair-removal-to-sort-array-ii/|2026-12-02
+3512|Minimum Operations to Make Array Sum Divisible by K|Easy|https://leetcode.com/problems/minimum-operations-to-make-array-sum-divisible-by-k/|2026-12-02
+3514|Number of Unique XOR Triplets II|Medium|https://leetcode.com/problems/number-of-unique-xor-triplets-ii/|2026-12-02
+3516|Find Closest Person|Easy|https://leetcode.com/problems/find-closest-person/|2026-12-02
+3517|Smallest Palindromic Rearrangement I|Medium|https://leetcode.com/problems/smallest-palindromic-rearrangement-i/|2026-12-02
+3532|Path Existence Queries in a Graph I|Medium|https://leetcode.com/problems/path-existence-queries-in-a-graph-i/|2026-12-02
+3539|Find Sum of Array Product of Magical Sequences|Hard|https://leetcode.com/problems/find-sum-of-array-product-of-magical-sequences/|2026-12-02
+3541|Find Most Frequent Vowel and Consonant|Easy|https://leetcode.com/problems/find-most-frequent-vowel-and-consonant/|2026-12-02
+3542|Minimum Operations to Convert All Elements to Zero|Medium|https://leetcode.com/problems/minimum-operations-to-convert-all-elements-to-zero/|2026-12-02
+3546|Equal Sum Grid Partition I|Medium|https://leetcode.com/problems/equal-sum-grid-partition-i/|2026-12-02
+3548|Equal Sum Grid Partition II|Hard|https://leetcode.com/problems/equal-sum-grid-partition-ii/|2026-12-02
+3550|Smallest Index With Digit Sum Equal to Index|Easy|https://leetcode.com/problems/smallest-index-with-digit-sum-equal-to-index/|2026-12-02
+3562|Maximum Profit from Trading Stocks with Discounts|Hard|https://leetcode.com/problems/maximum-profit-from-trading-stocks-with-discounts/|2026-12-02
+3566|Partition Array into Two Equal Product Subsets|Medium|https://leetcode.com/problems/partition-array-into-two-equal-product-subsets/|2026-12-02
+3567|Minimum Absolute Difference in Sliding Submatrix|Medium|https://leetcode.com/problems/minimum-absolute-difference-in-sliding-submatrix/|2026-12-02
+3573|Best Time to Buy and Sell Stock V|Medium|https://leetcode.com/problems/best-time-to-buy-and-sell-stock-v/|2026-12-02
+3578|Count Partitions With Max-Min Difference at Most K|Medium|https://leetcode.com/problems/count-partitions-with-max-min-difference-at-most-k/|2026-12-02
+3607|Power Grid Maintenance|Medium|https://leetcode.com/problems/power-grid-maintenance/|2026-12-02
+3634|Minimum Removals to Balance Array|Medium|https://leetcode.com/problems/minimum-removals-to-balance-array/|2026-12-02
+3637|Trionic Array I|Easy|https://leetcode.com/problems/trionic-array-i/|2026-12-02
+3640|Trionic Array II|Hard|https://leetcode.com/problems/trionic-array-ii/|2026-12-02
+3643|Flip Square Submatrix Vertically|Easy|https://leetcode.com/problems/flip-square-submatrix-vertically/|2026-12-02
+3650|Minimum Cost Path with Edge Reversals|Medium|https://leetcode.com/problems/minimum-cost-path-with-edge-reversals/|2026-12-02
+3651|Minimum Cost Path with Teleportations|Hard|https://leetcode.com/problems/minimum-cost-path-with-teleportations/|2026-12-02
+3652|Best Time to Buy and Sell Stock using Strategy|Medium|https://leetcode.com/problems/best-time-to-buy-and-sell-stock-using-strategy/|2026-12-02
+3658|GCD of Odd and Even Sums|Easy|https://leetcode.com/problems/gcd-of-odd-and-even-sums/|2026-12-02
+3666|Minimum Operations to Equalize Binary String|Hard|https://leetcode.com/problems/minimum-operations-to-equalize-binary-string/|2026-12-02
+3668|Restore Finishing Order|Easy|https://leetcode.com/problems/restore-finishing-order/|2026-12-02
+3669|Balanced K-Factor Decomposition|Medium|https://leetcode.com/problems/balanced-k-factor-decomposition/|2026-12-02
+3674|Minimum Operations to Equalize Array|Easy|https://leetcode.com/problems/minimum-operations-to-equalize-array/|2026-12-02
+3675|Minimum Operations to Transform String|Medium|https://leetcode.com/problems/minimum-operations-to-transform-string/|2026-12-02
+3676|Count Bowl Subarrays|Medium|https://leetcode.com/problems/count-bowl-subarrays/|2026-12-02
+3683|Earliest Time to Finish One Task|Easy|https://leetcode.com/problems/earliest-time-to-finish-one-task/|2026-12-02
+3684|Maximize Sum of At Most K Distinct Elements|Easy|https://leetcode.com/problems/maximize-sum-of-at-most-k-distinct-elements/|2026-12-02
+3686|Number of Stable Subsequences|Hard|https://leetcode.com/problems/number-of-stable-subsequences/|2026-12-02
+3688|Bitwise OR of Even Numbers in an Array|Easy|https://leetcode.com/problems/bitwise-or-of-even-numbers-in-an-array/|2026-12-02
+3689|Maximum Total Subarray Value I|Medium|https://leetcode.com/problems/maximum-total-subarray-value-i/|2026-12-02
+3692|Majority Frequency Characters|Easy|https://leetcode.com/problems/majority-frequency-characters/|2026-12-02
+3693|Climbing Stairs II|Medium|https://leetcode.com/problems/climbing-stairs-ii/|2026-12-02
+3694|Distinct Points Reachable After Substring Removal|Medium|https://leetcode.com/problems/distinct-points-reachable-after-substring-removal/|2026-12-02
+3697|Compute Decimal Representation|Easy|https://leetcode.com/problems/compute-decimal-representation/|2026-12-02
+3698|Split Array With Minimum Difference|Medium|https://leetcode.com/problems/split-array-with-minimum-difference/|2026-12-02
+3701|Compute Alternating Sum|Easy|https://leetcode.com/problems/compute-alternating-sum/|2026-12-02
+3702|Longest Subsequence With Non-Zero Bitwise XOR|Medium|https://leetcode.com/problems/longest-subsequence-with-non-zero-bitwise-xor/|2026-12-02
+3707|Equal Score Substrings|Easy|https://leetcode.com/problems/equal-score-substrings/|2026-12-02
+3708|Longest Fibonacci Subarray|Medium|https://leetcode.com/problems/longest-fibonacci-subarray/|2026-12-02
+3709|Design Exam Scores Tracker|Medium|https://leetcode.com/problems/design-exam-scores-tracker/|2026-12-02
+3710|Maximum Partition Factor|Hard|https://leetcode.com/problems/maximum-partition-factor/|2026-12-02
+3712|Sum of Elements With Frequency Divisible by K|Easy|https://leetcode.com/problems/sum-of-elements-with-frequency-divisible-by-k/|2026-12-02
+3713|Longest Balanced Substring I|Medium|https://leetcode.com/problems/longest-balanced-substring-i/|2026-12-02
+3714|Longest Balanced Substring II|Medium|https://leetcode.com/problems/longest-balanced-substring-ii/|2026-12-02
+3718|Smallest Missing Multiple of K|Easy|https://leetcode.com/problems/smallest-missing-multiple-of-k/|2026-12-02
+3719|Longest Balanced Subarray I|Medium|https://leetcode.com/problems/longest-balanced-subarray-i/|2026-12-02
+3721|Longest Balanced Subarray II|Hard|https://leetcode.com/problems/longest-balanced-subarray-ii/|2026-12-02
+3722|Lexicographically Smallest String After Reverse|Medium|https://leetcode.com/problems/lexicographically-smallest-string-after-reverse/|2026-12-02
+3723|Maximize Sum of Squares of Digits|Medium|https://leetcode.com/problems/maximize-sum-of-squares-of-digits/|2026-12-02
+3724|Minimum Operations to Transform Array|Medium|https://leetcode.com/problems/minimum-operations-to-transform-array/|2026-12-02
+3725|Count Ways to Choose Coprime Integers from Rows|Hard|https://leetcode.com/problems/count-ways-to-choose-coprime-integers-from-rows/|2026-12-02
+3726|Remove Zeros in Decimal Representation|Easy|https://leetcode.com/problems/remove-zeros-in-decimal-representation/|2026-12-02
+3727|Maximum Alternating Sum of Squares|Medium|https://leetcode.com/problems/maximum-alternating-sum-of-squares/|2026-12-02
+3728|Stable Subarrays With Equal Boundary and Interior Sum|Medium|https://leetcode.com/problems/stable-subarrays-with-equal-boundary-and-interior-sum/|2026-12-02
+3731|Find Missing Elements|Easy|https://leetcode.com/problems/find-missing-elements/|2026-12-02
+3732|Maximum Product of Three Elements After One Replacement|Medium|https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/|2026-12-02
+3733|Minimum Time to Complete All Deliveries|Medium|https://leetcode.com/problems/minimum-time-to-complete-all-deliveries/|2026-12-02
+3734|Lexicographically Smallest Palindromic Permutation Greater Than Target|Hard|https://leetcode.com/problems/lexicographically-smallest-palindromic-permutation-greater-than-target/|2026-12-02
+3741|Minimum Distance Between Three Equal Elements II|Medium|https://leetcode.com/problems/minimum-distance-between-three-equal-elements-ii/|2026-12-02
+3750|Minimum Number of Flips to Reverse Binary String|Easy|https://leetcode.com/problems/minimum-number-of-flips-to-reverse-binary-string/|2026-12-02
+3751|Total Waviness of Numbers in Range I|Medium|https://leetcode.com/problems/total-waviness-of-numbers-in-range-i/|2026-12-02
+3752|Lexicographically Smallest Negated Permutation that Sums to Target|Medium|https://leetcode.com/problems/lexicographically-smallest-negated-permutation-that-sums-to-target/|2026-12-02
+3753|Total Waviness of Numbers in Range II|Hard|https://leetcode.com/problems/total-waviness-of-numbers-in-range-ii/|2026-12-02
+3754|Concatenate Non-Zero Digits and Multiply by Sum I|Easy|https://leetcode.com/problems/concatenate-non-zero-digits-and-multiply-by-sum-i/|2026-12-02
+3756|Concatenate Non-Zero Digits and Multiply by Sum II|Medium|https://leetcode.com/problems/concatenate-non-zero-digits-and-multiply-by-sum-ii/|2026-12-02
+3779|Minimum Number of Operations to Have Distinct Elements|Medium|https://leetcode.com/problems/minimum-number-of-operations-to-have-distinct-elements/|2026-12-02
+3780|Maximum Sum of Three Numbers Divisible by Three|Medium|https://leetcode.com/problems/maximum-sum-of-three-numbers-divisible-by-three/|2026-12-02
+3782|Last Remaining Integer After Alternating Deletion Operations|Hard|https://leetcode.com/problems/last-remaining-integer-after-alternating-deletion-operations/|2026-12-02
+3783|Mirror Distance of an Integer|Easy|https://leetcode.com/problems/mirror-distance-of-an-integer/|2026-12-02
+3784|Minimum Deletion Cost to Make All Characters Equal|Medium|https://leetcode.com/problems/minimum-deletion-cost-to-make-all-characters-equal/|2026-12-02
+3785|Minimum Swaps to Avoid Forbidden Values|Hard|https://leetcode.com/problems/minimum-swaps-to-avoid-forbidden-values/|2026-12-02
+3788|Maximum Score of a Split|Medium|https://leetcode.com/problems/maximum-score-of-a-split/|2026-12-02
+3789|Minimum Cost to Acquire Required Items|Medium|https://leetcode.com/problems/minimum-cost-to-acquire-required-items/|2026-12-02
+3790|Smallest All-Ones Multiple|Medium|https://leetcode.com/problems/smallest-all-ones-multiple/|2026-12-02
+3794|Reverse String Prefix|Easy|https://leetcode.com/problems/reverse-string-prefix/|2026-12-02
+3795|Minimum Subarray Length With Distinct Sum At Least K|Medium|https://leetcode.com/problems/minimum-subarray-length-with-distinct-sum-at-least-k/|2026-12-02
+3796|Find Maximum Value in a Constrained Sequence|Medium|https://leetcode.com/problems/find-maximum-value-in-a-constrained-sequence/|2026-12-02
+3797|Count Routes to Climb a Rectangular Grid|Hard|https://leetcode.com/problems/count-routes-to-climb-a-rectangular-grid/|2026-12-02
+3798|Largest Even Number|Easy|https://leetcode.com/problems/largest-even-number/|2026-12-02
+3799|Word Squares II|Medium|https://leetcode.com/problems/word-squares-ii/|2026-12-02
+3800|Minimum Cost to Make Two Binary Strings Equal|Medium|https://leetcode.com/problems/minimum-cost-to-make-two-binary-strings-equal/|2026-12-02
+3803|Count Residue Prefixes|Easy|https://leetcode.com/problems/count-residue-prefixes/|2026-12-02
+3804|Number of Centered Subarrays|Medium|https://leetcode.com/problems/number-of-centered-subarrays/|2026-12-02
+3805|Count Caesar Cipher Pairs|Medium|https://leetcode.com/problems/count-caesar-cipher-pairs/|2026-12-02
+3806|Maximum Bitwise AND After Increment Operations|Hard|https://leetcode.com/problems/maximum-bitwise-and-after-increment-operations/|2026-12-02
+3809|Best Reachable Tower|Medium|https://leetcode.com/problems/best-reachable-tower/|2026-12-02
+3810|Minimum Operations to Reach Target Array|Medium|https://leetcode.com/problems/minimum-operations-to-reach-target-array/|2026-12-02
+3813|Vowel-Consonant Score|Easy|https://leetcode.com/problems/vowel-consonant-score/|2026-12-02
+3814|Maximum Capacity Within Budget|Medium|https://leetcode.com/problems/maximum-capacity-within-budget/|2026-12-02
+3815|Design Auction System|Medium|https://leetcode.com/problems/design-auction-system/|2026-12-02
+3818|Minimum Prefix Removal to Make Array Strictly Increasing|Medium|https://leetcode.com/problems/minimum-prefix-removal-to-make-array-strictly-increasing/|2026-12-02
+3819|Rotate Non Negative Elements|Medium|https://leetcode.com/problems/rotate-non-negative-elements/|2026-12-02
+3820|Pythagorean Distance Nodes in a Tree|Medium|https://leetcode.com/problems/pythagorean-distance-nodes-in-a-tree/|2026-12-02
+3823|Reverse Letters Then Special Characters in a String|Easy|https://leetcode.com/problems/reverse-letters-then-special-characters-in-a-string/|2026-12-02
+3824|Minimum K to Reduce Array Within Limit|Medium|https://leetcode.com/problems/minimum-k-to-reduce-array-within-limit/|2026-12-02
+3825|Longest Strictly Increasing Subsequence With Non-Zero Bitwise AND|Medium|https://leetcode.com/problems/longest-strictly-increasing-subsequence-with-non-zero-bitwise-and/|2026-12-02
+3852|Smallest Pair With Different Frequencies|Easy|https://leetcode.com/problems/smallest-pair-with-different-frequencies/|2026-12-02
+3853|Merge Close Characters|Medium|https://leetcode.com/problems/merge-close-characters/|2026-12-02
+3854|Minimum Operations to Make Array Parity Alternating|Medium|https://leetcode.com/problems/minimum-operations-to-make-array-parity-alternating/|2026-12-02
+3855|Sum of K-Digit Numbers in a Range|Hard|https://leetcode.com/problems/sum-of-k-digit-numbers-in-a-range/|2026-12-02
+3866|First Unique Even Element|Easy|https://leetcode.com/problems/first-unique-even-element/|2026-12-02
+3867|Sum of GCD of Formed Pairs|Medium|https://leetcode.com/problems/sum-of-gcd-of-formed-pairs/|2026-12-02
+3868|Minimum Cost to Equalize Arrays Using Swaps|Medium|https://leetcode.com/problems/minimum-cost-to-equalize-arrays-using-swaps/|2026-12-02
+3869|Count Fancy Numbers in a Range|Hard|https://leetcode.com/problems/count-fancy-numbers-in-a-range/|2026-12-02
+3870|Count Commas in Range|Easy|https://leetcode.com/problems/count-commas-in-range/|2026-12-02
+3871|Count Commas in Range II|Medium|https://leetcode.com/problems/count-commas-in-range-ii/|2026-12-02
+3873|Maximum Points Activated with One Addition|Hard|https://leetcode.com/problems/maximum-points-activated-with-one-addition/|2026-12-02
+3880|Minimum Absolute Difference Between Two Values|Easy|https://leetcode.com/problems/minimum-absolute-difference-between-two-values/|2026-12-02
+3881|Direction Assignments with Exactly K Visible People|Medium|https://leetcode.com/problems/direction-assignments-with-exactly-k-visible-people/|2026-12-02
+3882|Minimum XOR Path in a Grid|Medium|https://leetcode.com/problems/minimum-xor-path-in-a-grid/|2026-12-02
+3883|Count Non Decreasing Arrays With Given Digit Sums|Hard|https://leetcode.com/problems/count-non-decreasing-arrays-with-given-digit-sums/|2026-12-02
+3889|Mirror Frequency Distance|Medium|https://leetcode.com/problems/mirror-frequency-distance/|2026-12-02
+3890|Integers With Multiple Sum of Two Cubes|Medium|https://leetcode.com/problems/integers-with-multiple-sum-of-two-cubes/|2026-12-02
+3986|Number of Elapsed Seconds Between Two Times|Easy|https://leetcode.com/problems/number-of-elapsed-seconds-between-two-times/|2026-12-02
+3987|Minimum Total Cost to Process All Elements|Medium|https://leetcode.com/problems/minimum-total-cost-to-process-all-elements/|2026-12-02
+3988|Create Grid With Exactly K Paths I|Medium|https://leetcode.com/problems/create-grid-with-exactly-k-paths-i/|2026-12-02
+3989|Maximum Consistent Columns in a Grid|Hard|https://leetcode.com/problems/maximum-consistent-columns-in-a-grid/|2026-12-02
+3992|Rearrange String to Avoid Character Pair|Easy|https://leetcode.com/problems/rearrange-string-to-avoid-character-pair/|2026-12-02
+3993|Maximum Value of an Alternating Sequence|Medium|https://leetcode.com/problems/maximum-value-of-an-alternating-sequence/|2026-12-02
+3994|Minimum Adjacent Swaps to Partition Array|Medium|https://leetcode.com/problems/minimum-adjacent-swaps-to-partition-array/|2026-12-02
+3995|Minimum Cost to Convert String III|Hard|https://leetcode.com/problems/minimum-cost-to-convert-string-iii/|2026-12-02
+4000|Largest Integer With Given Digit Sum|Easy|https://leetcode.com/problems/largest-integer-with-given-digit-sum/|2026-12-02
+4001|Aggregate Two Time Series|Medium|https://leetcode.com/problems/aggregate-two-time-series/|2026-12-02
+4002|Count Valid Sequences|Medium|https://leetcode.com/problems/count-valid-sequences/|2026-12-02
+4003|Minimum Cost Path with Alternating Directions III|Hard|https://leetcode.com/problems/minimum-cost-path-with-alternating-directions-iii/|2026-12-02
+4006|Count Valid Prefixes|Easy|https://leetcode.com/problems/count-valid-prefixes/|2026-12-02
+4010|Maximize Pair Strength Using GCD|Easy|https://leetcode.com/problems/maximize-pair-strength-using-gcd/|2026-12-02
+4011|Count Subarrays With Even Odd Ratio I|Medium|https://leetcode.com/problems/count-subarrays-with-even-odd-ratio-i/|2026-12-02
+4012|Count of Unfinished Tasks After Each Shift|Medium|https://leetcode.com/problems/count-of-unfinished-tasks-after-each-shift/|2026-12-02
+4013|Count Subarrays With Even Odd Ratio II|Hard|https://leetcode.com/problems/count-subarrays-with-even-odd-ratio-ii/|2026-12-02
+4020|Elevator Requests I|Easy|https://leetcode.com/problems/elevator-requests-i/|2026-12-02
+4021|Minimum Operations to Make a Rotated Palindrome I|Medium|https://leetcode.com/problems/minimum-operations-to-make-a-rotated-palindrome-i/|2026-12-02
+4024|Nearest Available Drone|Easy|https://leetcode.com/problems/nearest-available-drone/|2026-12-02
+4025|Minimize the Maximum Waiting Time at Synchronized Traffic Lights|Medium|https://leetcode.com/problems/minimize-the-maximum-waiting-time-at-synchronized-traffic-lights/|2026-12-02
+4026|Maximum Gap Between Stations|Medium|https://leetcode.com/problems/maximum-gap-between-stations/|2026-12-02
+4032|Longest Subarray With at Most K Distinct Prime Factors|Medium|https://leetcode.com/problems/longest-subarray-with-at-most-k-distinct-prime-factors/|2026-12-02
+4034|Minimum Bishop Moves to Reach Target|Medium|https://leetcode.com/problems/minimum-bishop-moves-to-reach-target/|2026-12-02
+4035|Maximum Valid Split Positions I|Medium|https://leetcode.com/problems/maximum-valid-split-positions-i/|2026-12-02
+4036|Lexicographically Largest String After Pair Transformations|Medium|https://leetcode.com/problems/lexicographically-largest-string-after-pair-transformations/|2026-12-02
+4037|Maximum Valid Split Positions II|Hard|https://leetcode.com/problems/maximum-valid-split-positions-ii/|2026-12-02
+4048|Count Values With Equally Spaced Occurrences I|Easy|https://leetcode.com/problems/count-values-with-equally-spaced-occurrences-i/|2026-12-02
+4049|Count Values With Equally Spaced Occurrences II|Medium|https://leetcode.com/problems/count-values-with-equally-spaced-occurrences-ii/|2026-12-02
+4050|Minimum Days to Score Exactly N Points|Medium|https://leetcode.com/problems/minimum-days-to-score-exactly-n-points/|2026-12-02
+4051|Count Subarrays with Distant Sums|Hard|https://leetcode.com/problems/count-subarrays-with-distant-sums/|2026-12-02
+4052|Cyclically Shift Rows and Columns|Easy|https://leetcode.com/problems/cyclically-shift-rows-and-columns/|2026-12-02
+4053|Minimum Operations to Make Every Element Palindromic|Medium|https://leetcode.com/problems/minimum-operations-to-make-every-element-palindromic/|2026-12-02
+4054|Count Shadow Pairs I|Medium|https://leetcode.com/problems/count-shadow-pairs-i/|2026-12-02
+4058|Maximum Pulse Value After One Subarray Rotation|Medium|https://leetcode.com/problems/maximum-pulse-value-after-one-subarray-rotation/|2026-12-02
+4061|Minimum Queen Moves to Reach Target|Easy|https://leetcode.com/problems/minimum-queen-moves-to-reach-target/|2026-12-02
+4078|Three Fibonacci Sum|Easy|https://leetcode.com/problems/three-fibonacci-sum/|2026-12-02
+4079|Prime Subset Selection I|Medium|https://leetcode.com/problems/prime-subset-selection-i/|2026-12-02
+4080|Design Bus Seat Booking System|Medium|https://leetcode.com/problems/design-bus-seat-booking-system/|2026-12-02
+4081|Prime Subset Selection II|Hard|https://leetcode.com/problems/prime-subset-selection-ii/|2026-12-02
+4088|Difference Between Peaks and Valleys|Easy|https://leetcode.com/problems/difference-between-peaks-and-valleys/|2026-12-02
+4089|Count Subarrays With Loose Bounds|Medium|https://leetcode.com/problems/count-subarrays-with-loose-bounds/|2026-12-02
+4090|Count Magical Substring Pairs I|Medium|https://leetcode.com/problems/count-magical-substring-pairs-i/|2026-12-02

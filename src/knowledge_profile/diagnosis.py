@@ -58,6 +58,20 @@ def diagnose_target(
     Only `covered` evidence counts toward Ready. Emerging evidence is shown but
     remains a gap; absent evidence means unobserved, never inability.
     """
+    if target.problem_id not in {problem.problem_id for problem in catalog}:
+        raise ValueError("Target must belong to the supplied catalog")
+    if not target.concepts:
+        return Diagnosis(
+            target_problem_id=target.problem_id,
+            target_title=target.title,
+            readiness="Unavailable",
+            taxonomy_version=profile.taxonomy_version,
+            concepts=(),
+            missing_concepts=(),
+            explanation="Prerequisite diagnosis is unavailable until this problem has a curated concept mapping.",
+            practice_path=(),
+            uncertainty=profile.uncertainty,
+        )
     base_required = PREREQUISITES.get(target.problem_id, target.concepts)
     required_set = set(base_required)
     for concept in base_required:
@@ -67,8 +81,6 @@ def diagnose_target(
         raise ValueError(
             f"No valid prerequisite mapping for target {target.problem_id}"
         )
-    if target.problem_id not in {problem.problem_id for problem in catalog}:
-        raise ValueError("Target must belong to the supplied catalog")
     evidence = {item.concept_id: item for item in profile.concepts}
     if set(required) - taxonomy_ids or set(evidence) - taxonomy_ids:
         raise ValueError("Profile or prerequisite mapping contains unknown concepts")

@@ -28,7 +28,6 @@ def api(method: str, path: str, payload: dict | None = None):
     return response.json()
 
 
-
 def main() -> None:
     st.set_page_config(page_title="Knowledge-aware practice", layout="wide")
     st.title("Knowledge-aware LeetCode practice")
@@ -55,7 +54,13 @@ def main() -> None:
         difficulty = st.selectbox(
             "Preferred difficulty", ["Any", "Easy", "Medium", "Hard"]
         )
-        targets = {p["problem_id"]: f"{p['problem_id']}: {p['title']}" for p in catalog}
+        targets = {
+            p["problem_id"]: (
+                f"{p['problem_id']}: {p['title']}"
+                + ("" if p["concepts"] else " (concept mapping pending)")
+            )
+            for p in catalog
+        }
         target = st.selectbox(
             "Target to diagnose",
             [None, *targets],
@@ -103,6 +108,7 @@ def main() -> None:
         if diagnosis:
             st.subheader(f"{diagnosis['target_title']}: {diagnosis['readiness']}")
             st.write(diagnosis["explanation"])
+        if diagnosis and diagnosis["readiness"] != "Unavailable":
             st.dataframe(diagnosis["concepts"], hide_index=True)
             st.write("Gap practice path (Easy to Hard)")
             if diagnosis["practice_path"]:

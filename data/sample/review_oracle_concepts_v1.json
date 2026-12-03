@@ -1,0 +1,67 @@
+{
+  "version": "review-oracle-concepts-v1",
+  "provenance": "Assistant-authored query-intent concept inputs from the frozen natural-language query text and locked taxonomy. Prepared before relevance grades, without consulting candidate retrieval or pair judgments. Evaluation-only diagnostic with supplied intent.",
+  "concept_ids": {
+    "r01": [
+      "two_pointers"
+    ],
+    "r02": [
+      "sliding_window",
+      "arrays_hashing"
+    ],
+    "r03": [
+      "dynamic_programming"
+    ],
+    "r04": [
+      "graph_traversal"
+    ],
+    "r05": [
+      "intervals"
+    ],
+    "r06": [
+      "binary_search"
+    ],
+    "r07": [
+      "sliding_window"
+    ],
+    "r08": [
+      "topological_sort"
+    ],
+    "r09": [
+      "two_pointers"
+    ],
+    "r10": [
+      "heap_priority_queue"
+    ],
+    "r11": [
+      "backtracking"
+    ],
+    "r12": [
+      "union_find"
+    ],
+    "r13": [
+      "prefix_sums"
+    ],
+    "r14": [
+      "monotonic_stack"
+    ],
+    "r15": [
+      "trie"
+    ],
+    "r16": [
+      "segment_tree"
+    ],
+    "r17": [
+      "knapsack_dp"
+    ],
+    "r18": [
+      "digit_dp"
+    ],
+    "r19": [
+      "tree_traversal"
+    ],
+    "r20": [
+      "shortest_paths"
+    ]
+  }
+}

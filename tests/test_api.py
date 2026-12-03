@@ -8,6 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from src.api.app import create_app
+from src.data.models import SERVING_CATALOG_VERSION, SERVING_TAXONOMY_VERSION
 from src.data.solved import SolvedList, SolvedListError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 @pytest.fixture
 def local_root(tmp_path: Path) -> Path:
     for relative in (
-        "docs/CONCEPT_TAXONOMY.md",
-        "data/sample/catalog_mvp-1.0.sqlite3",
+        "docs/CONCEPT_TAXONOMY_V2.md",
+        f"data/sample/catalog_{SERVING_CATALOG_VERSION}.sqlite3",
         "data/sample/demo_solved_mvp-1.json",
     ):
         destination = tmp_path / relative
@@ -32,12 +33,15 @@ def test_demo_journey_and_openapi(local_root: Path) -> None:
 
     with TestClient(create_app(local_root, public_fetcher=no_network)) as client:
         assert client.get("/health").json() == {"status": "ok"}
-        assert len(client.get("/concepts").json()) == 28
+        assert len(client.get("/concepts").json()) == 31
         graph = client.get("/concept-graph").json()
-        assert len(graph["prerequisites"]) == 28
-        assert graph["version"] == "concept-dag-1"
+        assert len(graph["prerequisites"]) == 31
+        assert graph["version"] == "concept-dag-2"
         catalog = client.get("/catalog").json()
-        assert any(p["problem_id"] == 76 for p in catalog)
+        assert {76, 732, 902} <= {p["problem_id"] for p in catalog}
+        added_target = client.post("/practice", json={"target_problem_id": 732})
+        assert added_target.status_code == 200
+        assert added_target.json()["diagnosis"]["target_problem_id"] == 732
         result = client.post(
             "/practice",
             json={
@@ -93,6 +97,52 @@ def test_practice_excludes_already_solved_problems(local_root: Path) -> None:
         assert result.status_code == 200
         ids = {r["problem_id"] for r in result.json()["recommendations"]}
         assert 1 not in ids
+
+
+def test_expanded_catalog_supports_diagnosis_hints_and_solved_exclusion(
+    local_root: Path,
+) -> None:
+    def fetch(username, catalog):
+        return SolvedList(username, (6, 175), "mock public accepts", "2026-12-02", 2)
+
+    with TestClient(create_app(local_root, public_fetcher=fetch)) as client:
+        ready = client.get("/ready").json()
+        assert ready["catalog_size"] == 641
+        assert ready["catalog_version"] == SERVING_CATALOG_VERSION
+        assert ready["taxonomy_version"] == SERVING_TAXONOMY_VERSION
+        choice = {
+            "query": "Zigzag Conversion",
+            "target_problem_id": 6,
+            "concepts": ["string_processing"],
+        }
+        demo = client.post("/practice", json=choice)
+        assert demo.status_code == 200
+        report = demo.json()
+        assert 6 in {row["problem_id"] for row in report["recommendations"]}
+        assert report["diagnosis"]["target_problem_id"] == 6
+        assert report["diagnosis"]["missing_concepts"] == ["string_processing"]
+        assert report["diagnosis"]["practice_path"]
+        hint = client.post(
+            "/mentor",
+            json={"problem_id": 6, "question": "How should I start?", "level": 1},
+        )
+        assert hint.status_code == 200
+        assert hint.json()["retrieved_concepts"] == ["string_processing"]
+        assert hint.json()["retrieved_evidence"][0].startswith("Catalog mapping:")
+
+        sql = client.post("/practice", json={"target_problem_id": 175})
+        assert sql.status_code == 404
+
+        public = client.post(
+            "/practice",
+            json={**choice, "source": {"mode": "public", "username": "fixture"}},
+        ).json()
+        profile = public["profile"]
+        assert profile["taxonomy_version"] == SERVING_TAXONOMY_VERSION
+        assert profile["mapped_solves"] == 1
+        assert profile["unknown_problem_ids"] == [175]
+        assert profile["solved_without_concepts"] == []
+        assert 6 not in {row["problem_id"] for row in public["recommendations"]}
 
 
 def test_public_profile_preserves_sparse_and_unmapped_evidence(

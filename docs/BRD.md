@@ -85,3 +85,44 @@ the dedicated Compose profile mounts no raw/personal data. Request bodies are
 bounded and the image runs as a non-root user. This is not authenticated multi-user
 hosting: TLS, external access controls, and per-client rate limits remain deployment
 requirements. Trusted local behavior and the frozen evaluation set are preserved.
+
+## Scope amendment — catalog coverage expansion (2 December 2026)
+
+The owner approved a first catalog expansion guided by an owner-supplied practice
+export. Select problems marked Accepted whose public metadata and standard
+solutions support underrepresented concepts in the existing taxonomy. The catalog
+ships public problem metadata and curated mappings. Account identifiers,
+submission statuses, dates, counts and code stay out of the catalog and repository.
+
+The serving catalog advances to `mvp-1.1`. Existing evaluations retain their
+111-problem `mvp-1.0` snapshot and frozen judgments. Evaluating the expanded
+catalog requires its own frozen pool and matching baseline coverage.
+
+## Scope amendment — full catalog metadata import (2 December 2026)
+
+The owner approved importing all 635 distinct problems marked Accepted in the
+practice export. This expands the serving catalog to 677 public problems in
+`mvp-1.2`. Catalog rows without curated concepts support title-based discovery.
+Concept-based recommendations, prerequisite diagnosis, grounded hints and learner
+evidence continue to require curated mappings. The original benchmark remains
+pinned to its own version and pool.
+
+## Scope amendment — complete serving catalog metadata (2 December 2026)
+
+The owner requested topic tags and concept mappings for the DSA problems and
+excluded SQL. The 641-problem serving catalog uses `mvp-2`, which preserves the
+existing 28 concept IDs and definitions and adds string processing, state
+simulation and computational geometry. The serving catalog, graph, profile and mentor use the new
+version. The frozen benchmark retains its original taxonomy and inputs. Imported
+topic-to-concept mappings record their evidence and need independent review before
+claims about mapping accuracy or ranking quality.
+
+## Scope amendment — familiar-problem ranking review (2 December 2026)
+
+The owner approved a separate mapping audit and blinded evaluation for the
+`mvp-1.3` DSA catalog. Eligible candidates are accepted problems in the
+owner's local practice export that belong to that catalog. Existing query
+wording and split assignments may be reused, while the new candidate pools,
+method rankings and rubric are frozen before human labels. The original
+benchmark keeps its input hashes. Mapping audit answers, relevance grades,
+eligibility and candidate artifacts derived from the owner export stay local.

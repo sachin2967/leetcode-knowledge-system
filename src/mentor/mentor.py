@@ -8,6 +8,7 @@ from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
+from src.data.catalog_topics import MAPPING_NOTE_PREFIX
 from src.data.models import Problem
 from src.knowledge_profile.prerequisite_graph import ancestors
 from src.mentor.guardrails import (
@@ -199,6 +200,24 @@ _PATTERNS: dict[str, tuple[str, str, str, str]] = {
         "The transformation must preserve the quantity the problem asks you to compute.",
         "Check zero, negative values, overflow assumptions, and modulus boundaries.",
     ),
+    "string_processing": (
+        "Which character relationships matter as you scan the string?",
+        "Track the current position and any unresolved character or group.",
+        "After each step, the state should describe exactly the prefix already processed.",
+        "Check repeated characters, the first and last positions, and a final group without a delimiter.",
+    ),
+    "simulation": (
+        "Which facts about the current state are needed to apply the next event?",
+        "Keep the event state and any aggregate that must stay synchronized with it.",
+        "Apply each event in order and update every affected part of the state exactly once.",
+        "Check empty initial state, repeated events, and events that reverse earlier changes.",
+    ),
+    "computational_geometry": (
+        "Which geometric relationship characterizes a valid candidate?",
+        "Use relative coordinates, squared distance, or orientation to compare candidates.",
+        "Use a consistent coordinate and boundary convention throughout.",
+        "Check collinear points, duplicate points, and candidates exactly on a boundary.",
+    ),
 }
 
 _TOKEN = re.compile(r"[a-z0-9_]+")
@@ -283,8 +302,10 @@ def retrieve_hint(
     validate_mentor_request(question)
     if level not in _LEVELS:
         raise ValueError("Hint level must be between 1 and 4")
-    if set(_PATTERNS) != set(taxonomy_ids) or set(problem.concepts) - taxonomy_ids:
+    if taxonomy_ids - _PATTERNS.keys() or set(problem.concepts) - taxonomy_ids:
         raise ValueError("Mentor knowledge does not match the locked taxonomy")
+    if not problem.concepts:
+        raise ValueError("Target problem has no curated concept mapping")
     query_terms = set(_TOKEN.findall(question.casefold().replace("don't", "dont")))
     content = " ".join(
         (
@@ -351,12 +372,15 @@ def retrieve_hint(
         scores[concept_id] = (
             3 + len(query_terms & terms) + 0.25 * len(ancestors(concept_id))
         )
-    if not scores:
-        raise ValueError("Target problem has no concept mapping")
     concept = max(sorted(scores), key=scores.get)
     intuition, structure, invariant, edge = _PATTERNS[concept]
     hint_text = {1: intuition, 2: structure, 3: invariant, 4: edge}[level]
-    evidence = [f"Catalog invariant: {problem.notes}"]
+    if problem.notes.startswith(MAPPING_NOTE_PREFIX):
+        evidence = [
+            "Catalog mapping: " + problem.notes.removeprefix(MAPPING_NOTE_PREFIX)
+        ]
+    else:
+        evidence = [f"Catalog invariant: {problem.notes}"]
     related = [item for item in ancestors(concept) if item in problem.concepts]
     if related:
         evidence.append("Prerequisite concepts: " + ", ".join(related))

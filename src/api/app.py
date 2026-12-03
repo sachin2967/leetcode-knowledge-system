@@ -24,7 +24,7 @@ from src.api.models import (
     TemplateRequest,
 )
 from src.data.catalog import read_sqlite
-from src.data.models import Problem
+from src.data.models import SERVING_CATALOG_VERSION, SERVING_TAXONOMY_VERSION, Problem
 from src.data.personal_code import (
     PersonalCodeError,
     TemplateSearch,
@@ -37,11 +37,11 @@ from src.data.solved import (
     fetch_public_solved,
     read_solved_fixture,
 )
-from src.data.validation import load_taxonomy_ids
+from src.data.validation import load_serving_taxonomy
 from src.knowledge_profile.diagnosis import diagnose_target
 from src.knowledge_profile.prerequisite_graph import (
-    DEPENDENCIES,
-    GRAPH_VERSION,
+    SERVING_DEPENDENCIES,
+    SERVING_GRAPH_VERSION,
     validate_dag,
 )
 from src.knowledge_profile.profile import KnowledgeProfile, build_profile
@@ -65,12 +65,13 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(application: FastAPI):
-        application.state.taxonomy = load_taxonomy_ids(
-            root / "docs/CONCEPT_TAXONOMY.md"
-        )
-        validate_dag(application.state.taxonomy)
+        application.state.taxonomy = load_serving_taxonomy(root)
+        validate_dag(application.state.taxonomy, SERVING_DEPENDENCIES)
         application.state.catalog = read_sqlite(
-            root / "data/sample/catalog_mvp-1.0.sqlite3", application.state.taxonomy
+            root / f"data/sample/catalog_{SERVING_CATALOG_VERSION}.sqlite3",
+            application.state.taxonomy,
+            version=SERVING_CATALOG_VERSION,
+            taxonomy_version=SERVING_TAXONOMY_VERSION,
         )
         yield
 
@@ -97,7 +98,10 @@ def create_app(
                 503, "Solved history unavailable; try demo mode or retry later."
             ) from exc
         return build_profile(
-            solved, application.state.catalog, application.state.taxonomy
+            solved,
+            application.state.catalog,
+            application.state.taxonomy,
+            taxonomy_version=SERVING_TAXONOMY_VERSION,
         )
 
     @application.get("/health")
@@ -117,7 +121,9 @@ def create_app(
             "status": "ready",
             "serving_mode": serving_mode,
             "catalog_size": len(catalog),
-            "graph_version": GRAPH_VERSION,
+            "catalog_version": SERVING_CATALOG_VERSION,
+            "graph_version": SERVING_GRAPH_VERSION,
+            "taxonomy_version": SERVING_TAXONOMY_VERSION,
         }
 
     @application.get("/catalog", response_model=tuple[Problem, ...])
@@ -130,7 +136,9 @@ def create_app(
 
     @application.get("/concept-graph", response_model=GraphResponse)
     def concept_graph() -> GraphResponse:
-        return GraphResponse(version=GRAPH_VERSION, prerequisites=DEPENDENCIES)
+        return GraphResponse(
+            version=SERVING_GRAPH_VERSION, prerequisites=SERVING_DEPENDENCIES
+        )
 
     @application.post("/mentor", response_model=MentorResponse)
     def mentor(request: MentorRequest) -> MentorResponse:
@@ -207,14 +215,18 @@ def create_app(
             if target
             else None
         )
+        candidates = application.state.catalog
+        if request.concepts:
+            candidates = tuple(problem for problem in candidates if problem.concepts)
         recommendations = rank_problems(
-            application.state.catalog,
+            candidates,
             request.query,
             concepts=tuple(request.concepts),
             difficulty=request.difficulty,
             profile=learner,
             # Practice suggestions should be new problems, not ones already solved.
-            exclude_problem_ids=solved_problem_ids(learner),
+            exclude_problem_ids=solved_problem_ids(learner)
+            | frozenset(learner.solved_without_concepts),
             limit=request.limit,
         )
         return PracticeResponse(
