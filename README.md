@@ -204,6 +204,18 @@ are blank, so human-reviewed ranking has no results. The scorer rejects blanks
 and changes to frozen candidate identities. Review provenance is recorded in the
 [manifest](data/sample/ranking_review_manifest_v1.json).
 
+Give a copy of the blank CSV and the rubric in the manifest to an independent
+reviewer. Ask them to complete only the grade and notes columns and return the
+copy. Score it locally without replacing the original worksheet:
+
+```bash
+python -m scripts.evaluate_reviewed_ranking --worksheet reviewed.csv --output ranking-report.json
+```
+
+The report lists individual queries and mean metrics separately for development
+and held-out queries. Keep held-out judgments out of ranking changes.
+
+
 ```bash
 python -m scripts.audit_ranking_inputs
 ```

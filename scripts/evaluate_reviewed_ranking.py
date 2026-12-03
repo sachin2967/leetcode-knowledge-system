@@ -1,10 +1,12 @@
 """Score human judgments only after every frozen pooled pair is explicitly graded."""
 
+import argparse
 import csv
 import hashlib
 import io
 import json
 from pathlib import Path
+from statistics import mean
 
 from src.data.catalog import read_json
 from src.data.validation import load_taxonomy_ids
@@ -51,6 +53,14 @@ def load_review(path: Path, expected_blank_sha256: str) -> list[dict]:
 
 def main():
     directory = ROOT / "data/sample"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--worksheet", type=Path, default=directory / "ranking_review_v1.csv"
+    )
+    parser.add_argument(
+        "--output", type=Path, default=directory / "reviewed_ranking_report_v1.json"
+    )
+    args = parser.parse_args()
     manifest = json.loads(
         (directory / "ranking_review_manifest_v1.json").read_text(encoding="utf-8")
     )
@@ -60,9 +70,7 @@ def main():
     ):
         if text_sha256(directory / filename) != manifest[key]:
             raise ValueError("Frozen review input checksum changed.")
-    rows = load_review(
-        directory / "ranking_review_v1.csv", manifest["worksheet_sha256_before_review"]
-    )
+    rows = load_review(args.worksheet, manifest["worksheet_sha256_before_review"])
     taxonomy = load_taxonomy_ids(ROOT / "docs/CONCEPT_TAXONOMY.md")
     problems = read_json(directory / "catalog_mvp-1.0.json", taxonomy)
     grouped = {}
@@ -92,18 +100,30 @@ def main():
                 "methods": methods,
             }
         )
+    split_summary = {}
+    for split in sorted({row["split"] for row in output}):
+        queries = [row["methods"] for row in output if row["split"] == split]
+        split_summary[split] = {
+            "queries": len(queries),
+            "methods": {
+                name: {
+                    metric: mean(methods[name][metric] for methods in queries)
+                    for metric in metrics
+                }
+                for name, metrics in queries[0].items()
+            },
+        }
     report = {
         "protocol": "human-pooled-review-v1",
         "queries": output,
+        "summary_by_split": split_summary,
         "limitations": [
             "Conditional ranking within an incomplete pooled candidate set; not full-catalog recall.",
             "Human judgments are not real-user outcome data. No popularity baseline is available.",
             "No tuning or significance claim is performed by this evaluator.",
         ],
     }
-    (directory / "reviewed_ranking_report_v1.json").write_text(
-        json.dumps(report, indent=2) + "\n", encoding="utf-8"
-    )
+    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
 
 
