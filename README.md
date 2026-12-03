@@ -8,6 +8,15 @@ A local-first practice mentor that turns a learner's solved history into concept
 coverage, diagnoses missing prerequisites for a target problem, ranks what to practice
 next, and gives progressive Socratic hints without handing over full solutions.
 
+**At a glance**
+
+| | |
+| --- | --- |
+| **Problem** | Turn a learner's solved-problem history into a diagnosis of missing prerequisites and a ranked plan of what to practise next |
+| **Result** | A **28-concept prerequisite graph** over a **641-problem** catalog. On the held-out ranking set, the text-only ranker matches the tag-overlap baseline (NDCG@10 0.830); a blinded 20-query human review protocol is frozen and awaiting grades. 98 automated tests |
+| **Engineering** | Evidence-based learner profiles, prerequisite diagnosis, frozen and checksummed ranking evaluation with paired bootstrap intervals, guarded progressive hints that withhold full solutions, FastAPI and Streamlit, optional local LLM via Ollama |
+| **Stack** | Python · FastAPI · Streamlit · Ollama (optional) |
+
 **Status:** complete local portfolio application (FastAPI + Streamlit), packaged for
 trusted local use. Public hosting with personal-code access is deliberately not enabled.
 
