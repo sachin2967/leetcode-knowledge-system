@@ -36,6 +36,7 @@ from src.mentor.grounded import (
 from src.mentor.guardrails import GuardrailError
 from src.mentor.providers import (
     DEFAULT_GEMINI_MODEL,
+    DEFAULT_JUDGE_MODEL,
     CachingProvider,
     GeminiProvider,
     ProviderError,
@@ -85,7 +86,7 @@ def run_item(item, condition, retriever, generator, judge_provider, taxonomy, ch
     except ProviderError as exc:
         return {**row, "status": "judge_error", "detail": str(exc)}
     relevant = {cid for cid, grade in judgments(item["judgment_query"], chunks).items()
-                if grade > 0} if item.get("judgment_query") else set()
+                if grade > 0} if item.get("judgment_query") else None
     row.update(
         status="ok",
         verdict=verdict.__dict__,
@@ -126,7 +127,7 @@ def main() -> None:
         return
 
     model = os.environ.get("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL
-    judge_model = os.environ.get("GEMINI_JUDGE_MODEL") or model
+    judge_model = os.environ.get("GEMINI_JUDGE_MODEL") or DEFAULT_JUDGE_MODEL
     generator = gemini(model, args.min_interval)
     judge_provider = gemini(judge_model, args.min_interval)
 

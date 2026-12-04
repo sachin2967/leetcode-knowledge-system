@@ -20,7 +20,10 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
+# Chosen on the free tier, 4 December 2026: Flash-Lite answers in about 1 s.
+# gemini-3.8-flash returned 503s and gemini-3.6-flash took about 33 s per call.
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_JUDGE_MODEL = "gemini-3.6-flash"
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta"
 _RETRYABLE = {429, 500, 502, 503, 504}
 
@@ -90,7 +93,7 @@ class GeminiProvider:
         *,
         temperature: float = 0.0,
         max_output_tokens: int = 1024,
-        timeout: float = 60.0,
+        timeout: float = 120.0,
         retries: int = 4,
         transport: Transport = _urlopen_transport,
         sleep: Callable[[float], None] = time.sleep,

@@ -124,7 +124,7 @@ GROUNDED_SCORE = {"yes": 1.0, "partial": 0.5, "no": 0.0}
 
 
 def hint_metrics(
-    hint: GroundedHint, verdict: Verdict, gold: set[str], relevant_chunks: set[str]
+    hint: GroundedHint, verdict: Verdict, gold: set[str], relevant_chunks: set[str] | None
 ) -> dict[str, float | None]:
     shown = hint.safe
     return {
@@ -138,7 +138,9 @@ def hint_metrics(
         "has_citation": float(bool(hint.citations)) if hint.sources else None,
         "invalid_citation": float(bool(hint.invalid_citations)) if hint.sources else None,
         "cites_relevant": (
-            float(bool(relevant_chunks.intersection(hint.citations))) if hint.sources else None
+            float(bool(relevant_chunks.intersection(hint.citations)))
+            if hint.sources and relevant_chunks is not None
+            else None
         ),
     }
 
