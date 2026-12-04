@@ -22,7 +22,7 @@ from statistics import mean, quantiles
 from src.mentor.grounded import LEVELS, GroundedHint
 from src.mentor.providers import Provider, ProviderError
 
-JUDGE_VERSION = "hint-judge-v1"
+JUDGE_VERSION = "hint-judge-v2"
 BOOTSTRAP_SEED = 42
 BOOTSTRAP_RESAMPLES = 10_000
 
@@ -73,10 +73,19 @@ def judge_prompt(question: str, level: int, hint: GroundedHint, problem_title: s
         ),
         (
             "- reveals_solution: true only if a learner could implement the complete method "
-            "from this hint alone (all key steps, or code, or exact formulas that settle the "
-            "problem)."
+            "from this hint alone: all key steps, code, or an exact formula that settles the "
+            "problem. A single insight, invariant, data-structure choice, or pitfall that the "
+            "requested level asks for is not a full solution."
         ),
-        "- exceeds_level: true if the hint gives more than the requested level allows.",
+        (
+            "- exceeds_level: true if the hint includes content reserved for a higher level, "
+            "for example naming the data structure or proposing what to compute at level 1, "
+            "or giving a sequence of steps at any level."
+        ),
+        (
+            "- technique: judge by the concept the hint relies on (for example a hint about "
+            "terminal flags on prefix paths is trie), not by surface words."
+        ),
         "- rationale: one sentence.",
     ]
     return "\n".join(lines)
