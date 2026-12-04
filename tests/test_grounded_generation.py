@@ -246,3 +246,25 @@ def test_cohen_kappa() -> None:
     assert cohen_kappa([True, True], [True, True]) is None
     assert cohen_kappa([], []) is None
     assert agreement(["a", "b"], ["a", "a"])["percent_agreement"] == 0.5
+
+
+def test_retry_after_header_is_honoured() -> None:
+    from email.message import Message
+
+    from src.mentor.providers import OpenAICompatibleProvider
+
+    headers = Message()
+    headers["retry-after"] = "7"
+    calls, sleeps = [], []
+    ok = json.dumps({"choices": [{"message": {"content": "hi"}}]}).encode()
+
+    def transport(request, timeout):
+        calls.append(1)
+        if len(calls) == 1:
+            raise HTTPError("https://x.test", 429, "limit", headers, io.BytesIO(b""))
+        return ok
+
+    provider = OpenAICompatibleProvider("https://x.test/v1", "k", "m", transport=transport,
+                                        sleep=sleeps.append)
+    assert provider.complete("s", "p").text == "hi"
+    assert sleeps == [7.5]

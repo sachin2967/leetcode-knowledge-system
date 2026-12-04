@@ -152,7 +152,8 @@ def main() -> None:
         )
     else:
         generator = gemini(model, args.min_interval)
-    judge_provider = groq(judge_model, 2.5)
+    # Groq free tier: 8k tokens/min on gpt-oss-120b; a judge call uses 2-4k tokens.
+    judge_provider = groq(judge_model, 15.0)
 
     taxonomy = load_serving_taxonomy(ROOT)
     problems = {p.problem_id: p for p in load_problems()}

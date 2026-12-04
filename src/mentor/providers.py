@@ -59,6 +59,17 @@ def _urlopen_transport(request: Request, timeout: float) -> bytes:
         return response.read()
 
 
+def _retry_delay(exc: HTTPError, attempt: int) -> float:
+    """Honour Retry-After (seconds) when the server sends it; else exponential backoff."""
+    header = exc.headers.get("retry-after") if exc.headers else None
+    try:
+        hinted = float(header) if header is not None else None
+    except ValueError:
+        hinted = None
+    backoff = min(60.0, 2.0 * 2**attempt)
+    return min(120.0, max(hinted + 0.5, backoff)) if hinted is not None else backoff
+
+
 def _error_detail(exc: HTTPError) -> str:
     """Status and message from a Google API error body (it never echoes the key)."""
     try:
@@ -145,7 +156,7 @@ class GeminiProvider:
                 break
             except HTTPError as exc:
                 if exc.code in _RETRYABLE and attempt < self._retries:
-                    self._sleep(min(60.0, 2.0 * 2**attempt))
+                    self._sleep(_retry_delay(exc, attempt))
                     continue
                 raise ProviderError(
                     f"Gemini request failed with HTTP {exc.code}{_error_detail(exc)}"
@@ -188,7 +199,7 @@ class OpenAICompatibleProvider:
         temperature: float = 0.0,
         max_tokens: int = 2048,
         timeout: float = 120.0,
-        retries: int = 4,
+        retries: int = 8,
         transport: Transport = _urlopen_transport,
         sleep: Callable[[float], None] = time.sleep,
     ):
@@ -241,7 +252,7 @@ class OpenAICompatibleProvider:
                 break
             except HTTPError as exc:
                 if exc.code in _RETRYABLE and attempt < self._retries:
-                    self._sleep(min(60.0, 2.0 * 2**attempt))
+                    self._sleep(_retry_delay(exc, attempt))
                     continue
                 raise ProviderError(
                     f"{self.name} request failed with HTTP {exc.code}{_error_detail(exc)}"
