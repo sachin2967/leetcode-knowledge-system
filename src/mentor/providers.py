@@ -26,6 +26,8 @@ DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_JUDGE_MODEL = "gemini-3.6-flash"
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta"
 _RETRYABLE = {429, 500, 502, 503, 504}
+# Some APIs sit behind Cloudflare, which rejects urllib's default agent (error 1010).
+USER_AGENT = "leetcode-knowledge-system/1.0 (+https://github.com/sachin2967/leetcode-knowledge-system)"
 
 
 class ProviderError(RuntimeError):
@@ -130,7 +132,11 @@ class GeminiProvider:
             f"{GEMINI_ENDPOINT}/models/{self.model}:generateContent",
             data=body,
             # Key goes in a header, never in the URL, so it cannot leak into logs.
-            headers={"Content-Type": "application/json", "x-goog-api-key": self._api_key},
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": self._api_key,
+                "User-Agent": USER_AGENT,
+            },
             method="POST",
         )
         for attempt in range(self._retries + 1):
@@ -225,6 +231,7 @@ class OpenAICompatibleProvider:
             headers={
                 "Content-Type": "application/json",
                 "Authorization": f"Bearer {self._api_key}",
+                "User-Agent": USER_AGENT,
             },
             method="POST",
         )

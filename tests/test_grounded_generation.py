@@ -230,6 +230,7 @@ def test_openai_compatible_provider_sends_bearer_and_json_mode() -> None:
     body = json.loads(seen[0].data)
     assert seen[0].full_url == "https://api.example.test/v1/chat/completions"
     assert seen[0].get_header("Authorization") == "Bearer k"
+    assert seen[0].get_header("User-agent").startswith("leetcode-knowledge-system/")
     assert body["response_format"] == {"type": "json_object"}
     assert "JSON Schema" in body["messages"][0]["content"]
     with pytest.raises(ValueError):
