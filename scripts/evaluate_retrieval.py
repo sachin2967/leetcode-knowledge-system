@@ -128,6 +128,8 @@ def main() -> None:
         "results": {
             "test": summarize(test, BASELINE),
             "dev": summarize(subset(split="dev"), BASELINE),
+            "test_vs_hybrid_rrf_rerank": summarize(test, "hybrid_rrf_rerank"),
+            "test_vs_routed_separation_only": summarize(test, "routed_separation_only"),
             "test_by_type": {
                 kind: summarize(subset(split="test", type=kind), BASELINE)
                 for kind in dataset["query_types"]
