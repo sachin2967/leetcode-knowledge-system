@@ -1,0 +1,302 @@
+"""LLM providers behind one small interface: Gemini (cloud) and Ollama (local).
+
+The application stays offline by default. A cloud provider is used only when
+``LKS_GENERATOR=gemini`` and ``GEMINI_API_KEY`` are set by the owner. What is
+sent: the learner's question (after input guardrails) and the retrieved concept
+notes or problem metadata. Personal accepted code is never part of a prompt.
+
+Both providers use plain HTTP (``urllib``) so no vendor SDK is required.
+"""
+
+import hashlib
+import json
+import os
+import time
+from collections.abc import Callable
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Protocol
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
+
+DEFAULT_GEMINI_MODEL = "gemini-3.6-flash"
+GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta"
+_RETRYABLE = {429, 500, 502, 503, 504}
+
+
+class ProviderError(RuntimeError):
+    """The configured provider is unavailable or returned an unusable response."""
+
+
+@dataclass(frozen=True)
+class Completion:
+    text: str
+    provider: str
+    model: str
+    cached: bool = False
+
+
+class Provider(Protocol):
+    name: str
+    model: str
+
+    def complete(
+        self, system: str, prompt: str, *, json_schema: dict | None = None
+    ) -> Completion: ...
+
+
+Transport = Callable[[Request, float], bytes]
+
+
+def _urlopen_transport(request: Request, timeout: float) -> bytes:
+    with urlopen(request, timeout=timeout) as response:
+        return response.read()
+
+
+def to_gemini_schema(schema: dict) -> dict:
+    """Gemini's responseSchema uses upper-case OpenAPI type names."""
+    converted = dict(schema)
+    if isinstance(schema.get("type"), str):
+        converted["type"] = schema["type"].upper()
+    if "properties" in schema:
+        converted["properties"] = {
+            name: to_gemini_schema(sub) for name, sub in schema["properties"].items()
+        }
+    if "items" in schema:
+        converted["items"] = to_gemini_schema(schema["items"])
+    return converted
+
+
+class GeminiProvider:
+    """Gemini ``generateContent`` over REST, with retries for rate limits."""
+
+    name = "gemini"
+
+    def __init__(
+        self,
+        api_key: str,
+        model: str = DEFAULT_GEMINI_MODEL,
+        *,
+        temperature: float = 0.0,
+        max_output_tokens: int = 1024,
+        timeout: float = 60.0,
+        retries: int = 4,
+        transport: Transport = _urlopen_transport,
+        sleep: Callable[[float], None] = time.sleep,
+    ):
+        if not api_key.strip():
+            raise ProviderError("GEMINI_API_KEY is empty")
+        self.model = model
+        self._api_key = api_key.strip()
+        self._temperature = temperature
+        self._max_tokens = max_output_tokens
+        self._timeout = timeout
+        self._retries = retries
+        self._transport = transport
+        self._sleep = sleep
+
+    def complete(
+        self, system: str, prompt: str, *, json_schema: dict | None = None
+    ) -> Completion:
+        config: dict = {
+            "temperature": self._temperature,
+            "maxOutputTokens": self._max_tokens,
+        }
+        if json_schema is not None:
+            config["responseMimeType"] = "application/json"
+            config["responseSchema"] = to_gemini_schema(json_schema)
+        body = json.dumps(
+            {
+                "systemInstruction": {"parts": [{"text": system}]},
+                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                "generationConfig": config,
+            }
+        ).encode("utf-8")
+        request = Request(
+            f"{GEMINI_ENDPOINT}/models/{self.model}:generateContent",
+            data=body,
+            # Key goes in a header, never in the URL, so it cannot leak into logs.
+            headers={"Content-Type": "application/json", "x-goog-api-key": self._api_key},
+            method="POST",
+        )
+        for attempt in range(self._retries + 1):
+            try:
+                payload = json.loads(self._transport(request, self._timeout))
+                break
+            except HTTPError as exc:
+                if exc.code in _RETRYABLE and attempt < self._retries:
+                    self._sleep(min(60.0, 2.0 * 2**attempt))
+                    continue
+                raise ProviderError(f"Gemini request failed with HTTP {exc.code}") from exc
+            except (URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+                if attempt < self._retries:
+                    self._sleep(min(60.0, 2.0 * 2**attempt))
+                    continue
+                raise ProviderError("Gemini is unreachable") from exc
+        try:
+            candidate = payload["candidates"][0]
+            text = "".join(part.get("text", "") for part in candidate["content"]["parts"])
+        except (KeyError, IndexError, TypeError) as exc:
+            reason = payload.get("promptFeedback", {}).get("blockReason", "no candidates")
+            raise ProviderError(f"Gemini returned no text ({reason})") from exc
+        if not text.strip():
+            raise ProviderError("Gemini returned empty text")
+        return Completion(text.strip(), self.name, self.model)
+
+
+class OllamaProvider:
+    """Local Ollama chat model; the URL must point at this machine."""
+
+    name = "ollama"
+
+    def __init__(
+        self,
+        base_url: str,
+        model: str,
+        *,
+        timeout: float = 60.0,
+        transport: Transport = _urlopen_transport,
+    ):
+        parsed = urlsplit(base_url)
+        if parsed.scheme not in {"http", "https"} or parsed.hostname not in {
+            "localhost",
+            "127.0.0.1",
+            "::1",
+            "host.docker.internal",
+        }:
+            raise ValueError("Ollama must be reachable on this machine")
+        if not model.strip():
+            raise ValueError("Ollama model name is required")
+        self.model = model
+        self._endpoint = base_url.rstrip("/") + "/api/chat"
+        self._timeout = timeout
+        self._transport = transport
+
+    def complete(
+        self, system: str, prompt: str, *, json_schema: dict | None = None
+    ) -> Completion:
+        body: dict = {
+            "model": self.model,
+            "stream": False,
+            "options": {"temperature": 0},
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": prompt},
+            ],
+        }
+        if json_schema is not None:
+            body["format"] = json_schema
+        request = Request(
+            self._endpoint,
+            data=json.dumps(body).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            payload = json.loads(self._transport(request, self._timeout))
+            text = payload.get("message", {}).get("content")
+        except (OSError, URLError, TimeoutError, json.JSONDecodeError) as exc:
+            raise ProviderError("Local Ollama model is unavailable") from exc
+        if not isinstance(text, str) or not text.strip():
+            raise ProviderError("Ollama returned empty text")
+        return Completion(text.strip(), self.name, self.model)
+
+
+class ThrottledProvider:
+    """Keep at least ``min_interval`` seconds between calls (free-tier rate limits)."""
+
+    def __init__(
+        self,
+        inner: Provider,
+        min_interval: float,
+        *,
+        clock: Callable[[], float] = time.monotonic,
+        sleep: Callable[[float], None] = time.sleep,
+    ):
+        self.inner = inner
+        self.name = inner.name
+        self.model = inner.model
+        self._min_interval = min_interval
+        self._clock = clock
+        self._sleep = sleep
+        self._last: float | None = None
+
+    def complete(
+        self, system: str, prompt: str, *, json_schema: dict | None = None
+    ) -> Completion:
+        if self._last is not None:
+            wait = self._min_interval - (self._clock() - self._last)
+            if wait > 0:
+                self._sleep(wait)
+        try:
+            return self.inner.complete(system, prompt, json_schema=json_schema)
+        finally:
+            self._last = self._clock()
+
+
+def list_gemini_models(api_key: str, transport: Transport = _urlopen_transport) -> list[str]:
+    """Model IDs this key can call with generateContent."""
+    request = Request(f"{GEMINI_ENDPOINT}/models?pageSize=200", headers={"x-goog-api-key": api_key})
+    try:
+        payload = json.loads(transport(request, 30.0))
+    except (HTTPError, URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+        raise ProviderError("Could not list Gemini models") from exc
+    return sorted(
+        m["name"].removeprefix("models/")
+        for m in payload.get("models", [])
+        if "generateContent" in m.get("supportedGenerationMethods", [])
+    )
+
+
+class CachingProvider:
+    """Disk cache keyed by model, system, prompt, and schema, for repeatable evals."""
+
+    def __init__(self, inner: Provider, directory: Path):
+        self.inner = inner
+        self.name = inner.name
+        self.model = inner.model
+        self._directory = directory
+        directory.mkdir(parents=True, exist_ok=True)
+
+    def complete(
+        self, system: str, prompt: str, *, json_schema: dict | None = None
+    ) -> Completion:
+        key = hashlib.sha256(
+            json.dumps([self.name, self.model, system, prompt, json_schema]).encode("utf-8")
+        ).hexdigest()
+        path = self._directory / f"{key}.json"
+        if path.exists():
+            return Completion(json.loads(path.read_text(encoding="utf-8"))["text"],
+                              self.name, self.model, cached=True)
+        completion = self.inner.complete(system, prompt, json_schema=json_schema)
+        path.write_text(json.dumps({"text": completion.text}), encoding="utf-8")
+        return completion
+
+
+def provider_from_env(environ: dict[str, str] | None = None) -> Provider | None:
+    """Build the provider named by LKS_GENERATOR; None means deterministic hints."""
+    env = os.environ if environ is None else environ
+    choice = env.get("LKS_GENERATOR", "").strip().casefold()
+    if choice in {"", "none", "deterministic"}:
+        return None
+    if choice == "gemini":
+        return GeminiProvider(
+            env.get("GEMINI_API_KEY", ""), env.get("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL
+        )
+    if choice == "ollama":
+        return OllamaProvider(
+            env.get("LKS_OLLAMA_URL", "http://127.0.0.1:11434"), env.get("LKS_OLLAMA_MODEL", "")
+        )
+    raise ValueError("LKS_GENERATOR must be gemini, ollama, or empty")
+
+
+def load_dotenv(path: Path) -> None:
+    """Minimal KEY=VALUE loader; existing environment variables win."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))

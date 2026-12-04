@@ -19,3 +19,4 @@ data/raw/*
 *.db
 data/index/
 data/models/
+data/cache/
