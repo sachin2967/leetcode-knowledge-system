@@ -3,7 +3,7 @@
     python -m scripts.evaluate_retrieval
 
 Uses the frozen query set ``data/sample/retrieval_queries_v1.json`` and writes
-``data/sample/retrieval_report_v1.json``. Dev and test splits are reported
+``data/sample/retrieval_report_v2.json`` (v1 is the step-2 report). Dev and test splits are reported
 separately; only test numbers should be quoted. Needs requirements-rag.txt.
 """
 
@@ -13,7 +13,12 @@ from pathlib import Path
 
 import fastembed
 
-from scripts.build_knowledge_index import INDEX_DIR, MODEL_CACHE, load_chunks
+from scripts.build_knowledge_index import (
+    INDEX_DIR,
+    MODEL_CACHE,
+    load_chunks,
+    load_problems,
+)
 from src.evaluation.provenance import text_sha256
 from src.evaluation.retrieval_eval import judgments, score_ranking, summarize
 from src.retrieval.corpus import CORPUS_VERSION, corpus_checksum
@@ -22,15 +27,22 @@ from src.retrieval.hybrid import (
     FUSION_DEPTH,
     RERANK_DEPTH,
     RRF_K,
+    CachingReranker,
     FastEmbedReranker,
     search_hybrid,
     search_hybrid_reranked,
 )
 from src.retrieval.index import KnowledgeIndex, SearchFilter, StaleIndexError
+from src.retrieval.routing import (
+    FROZEN_ROUTING_CONFIG,
+    SEPARATION_ONLY_CONFIG,
+    TitleLinker,
+    search_routed,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 QUERIES = ROOT / "data/sample/retrieval_queries_v1.json"
-REPORT = ROOT / "data/sample/retrieval_report_v1.json"
+REPORT = ROOT / "data/sample/retrieval_report_v2.json"
 BASELINE = "bm25"
 K = 10
 
@@ -50,7 +62,8 @@ def main() -> None:
         raise SystemExit("Query set targets a different corpus version")
     chunks = load_chunks()
     embedder = FastEmbedEmbedder(DEFAULT_EMBEDDING_MODEL, cache_dir=str(MODEL_CACHE))
-    reranker = FastEmbedReranker(cache_dir=str(MODEL_CACHE))
+    reranker = CachingReranker(FastEmbedReranker(cache_dir=str(MODEL_CACHE)))
+    linker = TitleLinker(load_problems())
     index = load_index(chunks, embedder)
 
     methods = {
@@ -58,6 +71,12 @@ def main() -> None:
         "dense": lambda q, f: index.search_dense(q, K, f),
         "hybrid_rrf": lambda q, f: search_hybrid(index, q, K, f),
         "hybrid_rrf_rerank": lambda q, f: search_hybrid_reranked(index, q, reranker, K, f),
+        "routed_separation_only": lambda q, f: search_routed(
+            index, q, reranker, linker, f.max_hint_level, K, SEPARATION_ONLY_CONFIG
+        ),
+        "concept_routed": lambda q, f: search_routed(
+            index, q, reranker, linker, f.max_hint_level, K, FROZEN_ROUTING_CONFIG
+        ),
     }
 
     rows = []
@@ -97,8 +116,10 @@ def main() -> None:
             "rrf_k": RRF_K,
             "fusion_depth_per_retriever": FUSION_DEPTH,
             "rerank_depth": RERANK_DEPTH,
+            "concept_routed": vars(FROZEN_ROUTING_CONFIG),
+            "routed_separation_only": vars(SEPARATION_ONLY_CONFIG),
             "hint_level_filter": "max_hint_level = query level for every method",
-            "tuning": "none; all settings fixed before the first run",
+            "tuning": "step-2 methods: none. Routing settings chosen on dev only (routing_dev_grid_v1.json) and frozen before the single test run.",
             "bootstrap": "10,000 query resamples, seed 42, percentile 95% interval",
         },
         "rubric": dataset["rubric"],

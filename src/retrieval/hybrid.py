@@ -69,6 +69,22 @@ class FastEmbedReranker:
         return np.fromiter(self._model.rerank(query, list(documents)), dtype=float)
 
 
+class CachingReranker:
+    """Memoise (query, document) scores; used when one query is scored many times."""
+
+    def __init__(self, inner: Reranker):
+        self.inner = inner
+        self.name = inner.name
+        self._cache: dict[tuple[str, str], float] = {}
+
+    def score(self, query: str, documents: Sequence[str]) -> np.ndarray:
+        missing = [d for d in dict.fromkeys(documents) if (query, d) not in self._cache]
+        if missing:
+            for doc, value in zip(missing, self.inner.score(query, missing), strict=True):
+                self._cache[(query, doc)] = float(value)
+        return np.array([self._cache[(query, d)] for d in documents])
+
+
 def rerank(
     query: str,
     candidates: Sequence[SearchHit],

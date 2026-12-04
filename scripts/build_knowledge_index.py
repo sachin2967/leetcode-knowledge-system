@@ -29,15 +29,17 @@ INDEX_DIR = ROOT / "data/index/knowledge-v1"
 MODEL_CACHE = ROOT / "data/models"
 
 
-def load_chunks():
-    taxonomy = load_serving_taxonomy(ROOT)
-    problems = read_json(
+def load_problems():
+    return read_json(
         ROOT / f"data/sample/catalog_{SERVING_CATALOG_VERSION}.json",
-        taxonomy,
+        load_serving_taxonomy(ROOT),
         version=SERVING_CATALOG_VERSION,
         taxonomy_version=SERVING_TAXONOMY_VERSION,
     )
-    return build_corpus(NOTES_DIR, problems, taxonomy)
+
+
+def load_chunks():
+    return build_corpus(NOTES_DIR, load_problems(), load_serving_taxonomy(ROOT))
 
 
 def main() -> None:
