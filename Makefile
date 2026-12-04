@@ -1,9 +1,12 @@
-.PHONY: catalog api ui test lint eval docker
+.PHONY: catalog index api ui test lint eval docker
 
 PYTHON ?= python
 
 catalog:
 	$(PYTHON) -m scripts.rebuild_catalog
+
+index:
+	$(PYTHON) -m scripts.build_knowledge_index
 
 api:
 	$(PYTHON) -m uvicorn src.api.app:app --host 127.0.0.1 --port 8000

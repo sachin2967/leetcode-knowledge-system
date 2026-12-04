@@ -17,3 +17,5 @@ data/raw/*
 !data/sample/catalog_mvp-1.2.sqlite3
 !data/sample/catalog_mvp-1.3.sqlite3
 *.db
+data/index/
+data/models/
