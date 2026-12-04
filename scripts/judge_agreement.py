@@ -3,11 +3,11 @@ and measure agreement with the primary judge.
 
     python -m scripts.judge_agreement --split dev
 
-Reads data/sample/generation_report_{split}_v1.json, so no hint is
+Reads data/sample/generation_report_{split}_{version}.json, so no hint is
 regenerated. The primary judge is Groq gpt-oss-120b. The default second judge is
 Qwen 3.8 on Groq, a third model family that is fast and free; --second gemini uses
 gemini-3.6-flash instead (about 30 s per call on the free tier). Writes
-data/sample/judge_agreement_{split}_v1.json.
+data/sample/judge_agreement_{split}_{version}.json.
 """
 
 import argparse
@@ -54,6 +54,7 @@ def main() -> None:
     parser.add_argument("--min-interval", type=float, default=2.5,
                         help="Seconds between uncached calls (Groq free tier: 30 RPM)")
     parser.add_argument("--second", choices=("qwen", "gemini", "groq"), default="qwen")
+    parser.add_argument("--version", default="v2", help="Generation report version")
     args = parser.parse_args()
     load_dotenv(ROOT / ".env")
     if args.second == "gemini":
@@ -70,7 +71,7 @@ def main() -> None:
         interval = args.min_interval
     second = CachingProvider(ThrottledProvider(inner, interval), CACHE)
 
-    report_path = ROOT / f"data/sample/generation_report_{args.split}_v1.json"
+    report_path = ROOT / f"data/sample/generation_report_{args.split}_{args.version}.json"
     report = json.loads(report_path.read_text(encoding="utf-8"))
     queries = {q["query_id"]: q for q in json.loads(
         (ROOT / "data/sample/retrieval_queries_v1.json").read_text("utf-8"))["queries"]}
@@ -132,7 +133,7 @@ def main() -> None:
         },
         "pairs": pairs,
     }
-    out = ROOT / f"data/sample/judge_agreement_{args.split}_v1.json"
+    out = ROOT / f"data/sample/judge_agreement_{args.split}_{args.version}.json"
     out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(f"\nWrote {out.relative_to(ROOT)}")
     print(json.dumps({k: result[k] for k in ("agreement", "second_judge_means")}, indent=2))

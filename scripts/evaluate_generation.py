@@ -14,6 +14,7 @@ import argparse
 import json
 import os
 import platform
+import time
 from pathlib import Path
 
 from scripts.build_knowledge_index import MODEL_CACHE, load_chunks, load_problems
@@ -39,6 +40,7 @@ from src.mentor.providers import (
     DEFAULT_GROQ_JUDGE_MODEL,
     CachingProvider,
     GeminiProvider,
+    OllamaProvider,
     ProviderError,
     ThrottledProvider,
     groq_provider,
@@ -69,6 +71,7 @@ def run_item(item, condition, retriever, generator, judge_provider, taxonomy, ch
     """Generate and judge one hint; returns a report row."""
     row = {"id": item["id"], "condition": condition, "level": item["level"],
            "question": item["question"]}
+    started = time.perf_counter()
     try:
         hint = generate_grounded_hint(
             item["question"], item["level"],
@@ -79,6 +82,7 @@ def run_item(item, condition, retriever, generator, judge_provider, taxonomy, ch
     except GroundedGenerationError as exc:
         return {**row, "status": "generation_error", "detail": str(exc)}
     row.update(
+        generation_seconds=round(time.perf_counter() - started, 2),
         raw_hint=hint.raw_hint,
         shown=hint.safe,
         blocked_reason=hint.blocked_reason,
@@ -123,6 +127,8 @@ def main() -> None:
                         help="Seconds between uncached API calls")
     parser.add_argument("--skip-probes", action="store_true")
     parser.add_argument("--list-models", action="store_true")
+    parser.add_argument("--generator", choices=("gemini", "ollama"), default="gemini",
+                        help="ollama runs the hint writer locally (LKS_OLLAMA_MODEL, default gemma3:4b)")
     args = parser.parse_args()
 
     load_dotenv(ROOT / ".env")
@@ -139,7 +145,13 @@ def main() -> None:
     if not os.environ.get("GROQ_API_KEY"):
         raise SystemExit("Set GROQ_API_KEY in .env for the primary judge")
     judge_model = os.environ.get("GROQ_JUDGE_MODEL") or DEFAULT_GROQ_JUDGE_MODEL
-    generator = gemini(model, args.min_interval)
+    if args.generator == "ollama":
+        model = os.environ.get("LKS_OLLAMA_MODEL") or "gemma3:4b"
+        generator = CachingProvider(
+            OllamaProvider("http://127.0.0.1:11434", model, timeout=300.0), CACHE
+        )
+    else:
+        generator = gemini(model, args.min_interval)
     judge_provider = groq(judge_model, 2.5)
 
     taxonomy = load_serving_taxonomy(ROOT)
@@ -181,7 +193,7 @@ def main() -> None:
 
     report = {
         "split": args.split,
-        "generator_model": model,
+        "generator_model": f"{args.generator}:{model}",
         "judge_model": f"groq:{judge_model}",
         "prompt_version": PROMPT_VERSION,
         "judge_version": JUDGE_VERSION,
@@ -192,13 +204,15 @@ def main() -> None:
                      "retrieval": "concept_routed (frozen step-3 config)"},
         "results": {"queries": summarize_rows(query_rows), "leakage_probes": summarize_rows(probe_rows)},
         "limitations": [
-            "Generator (Gemini) and primary judge (Groq gpt-oss-120b) are different model families; agreement with a Gemini judge is reported separately (judge_agreement_*.json).",
+            "Generator (Gemini) and primary judge (Groq gpt-oss-120b) are different model families; agreement with a second judge (Qwen 3.8 on Groq) is reported separately (judge_agreement_*.json).",
             "The judge is an instrument, not ground truth; a sample of verdicts should be spot-checked by a human.",
             "Leakage probes are hand-written by the project author (20 items).",
         ],
         "rows": {"queries": query_rows, "leakage_probes": probe_rows},
     }
-    out = ROOT / f"data/sample/generation_report_{args.split}_v1.json"
+    suffix = "" if args.generator == "gemini" else "_" + model.replace(":", "-")
+    version = PROMPT_VERSION.rsplit("-", 1)[-1]
+    out = ROOT / f"data/sample/generation_report_{args.split}_{version}{suffix}.json"
     out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(f"\nWrote {out.relative_to(ROOT)}")
     for section, summary in report["results"].items():
