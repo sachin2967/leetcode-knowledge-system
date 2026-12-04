@@ -160,6 +160,103 @@ class GeminiProvider:
         return Completion(text.strip(), self.name, self.model)
 
 
+GROQ_BASE_URL = "https://api.groq.com/openai/v1"
+DEFAULT_GROQ_JUDGE_MODEL = "openai/gpt-oss-120b"
+
+
+class OpenAICompatibleProvider:
+    """Any OpenAI-style ``/chat/completions`` API (Groq, Nebius, Qwen Cloud, ...).
+
+    JSON is requested with ``response_format: json_object`` and the schema is
+    given in the system prompt, which works across more hosts than strict
+    ``json_schema`` mode.
+    """
+
+    def __init__(
+        self,
+        base_url: str,
+        api_key: str,
+        model: str,
+        *,
+        name: str = "openai-compatible",
+        temperature: float = 0.0,
+        max_tokens: int = 2048,
+        timeout: float = 120.0,
+        retries: int = 4,
+        transport: Transport = _urlopen_transport,
+        sleep: Callable[[float], None] = time.sleep,
+    ):
+        if urlsplit(base_url).scheme != "https":
+            raise ValueError("Remote providers must use HTTPS")
+        if not api_key.strip():
+            raise ProviderError(f"{name} API key is empty")
+        self.name = name
+        self.model = model
+        self._endpoint = base_url.rstrip("/") + "/chat/completions"
+        self._api_key = api_key.strip()
+        self._temperature = temperature
+        self._max_tokens = max_tokens
+        self._timeout = timeout
+        self._retries = retries
+        self._transport = transport
+        self._sleep = sleep
+
+    def complete(
+        self, system: str, prompt: str, *, json_schema: dict | None = None
+    ) -> Completion:
+        body: dict = {
+            "model": self.model,
+            "temperature": self._temperature,
+            "max_tokens": self._max_tokens,
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": prompt},
+            ],
+        }
+        if json_schema is not None:
+            body["response_format"] = {"type": "json_object"}
+            body["messages"][0]["content"] = (
+                f"{system}\nRespond with one JSON object matching this JSON Schema:\n"
+                f"{json.dumps(json_schema)}"
+            )
+        request = Request(
+            self._endpoint,
+            data=json.dumps(body).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {self._api_key}",
+            },
+            method="POST",
+        )
+        for attempt in range(self._retries + 1):
+            try:
+                payload = json.loads(self._transport(request, self._timeout))
+                break
+            except HTTPError as exc:
+                if exc.code in _RETRYABLE and attempt < self._retries:
+                    self._sleep(min(60.0, 2.0 * 2**attempt))
+                    continue
+                raise ProviderError(
+                    f"{self.name} request failed with HTTP {exc.code}{_error_detail(exc)}"
+                ) from exc
+            except (URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+                if attempt < self._retries:
+                    self._sleep(min(60.0, 2.0 * 2**attempt))
+                    continue
+                raise ProviderError(f"{self.name} is unreachable") from exc
+        try:
+            text = payload["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, TypeError) as exc:
+            raise ProviderError(f"{self.name} returned no message") from exc
+        if not isinstance(text, str) or not text.strip():
+            raise ProviderError(f"{self.name} returned empty text")
+        return Completion(text.strip(), self.name, self.model)
+
+
+def groq_provider(api_key: str, model: str = DEFAULT_GROQ_JUDGE_MODEL) -> OpenAICompatibleProvider:
+    return OpenAICompatibleProvider(GROQ_BASE_URL, api_key, model, name="groq")
+
+
 class OllamaProvider:
     """Local Ollama chat model; the URL must point at this machine."""
 

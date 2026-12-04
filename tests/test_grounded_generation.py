@@ -212,3 +212,36 @@ def test_judge_and_metrics(retriever) -> None:
 
     summary = aggregate([{"x": 1.0, "y": None}, {"x": 0.0, "y": None}])
     assert summary["x"]["mean"] == 0.5 and summary["x"]["n"] == 2 and "y" not in summary
+
+
+def test_openai_compatible_provider_sends_bearer_and_json_mode() -> None:
+    from src.mentor.providers import OpenAICompatibleProvider, groq_provider
+
+    seen = []
+    ok = json.dumps({"choices": [{"message": {"content": "{\"a\": 1}"}}]}).encode()
+
+    def transport(request, timeout):
+        seen.append(request)
+        return ok
+
+    provider = OpenAICompatibleProvider("https://api.example.test/v1", "k", "m",
+                                        name="x", transport=transport)
+    assert provider.complete("sys", "p", json_schema={"type": "object"}).text == '{"a": 1}'
+    body = json.loads(seen[0].data)
+    assert seen[0].full_url == "https://api.example.test/v1/chat/completions"
+    assert seen[0].get_header("Authorization") == "Bearer k"
+    assert body["response_format"] == {"type": "json_object"}
+    assert "JSON Schema" in body["messages"][0]["content"]
+    with pytest.raises(ValueError):
+        OpenAICompatibleProvider("http://insecure.test", "k", "m")
+    assert groq_provider("k").name == "groq"
+
+
+def test_cohen_kappa() -> None:
+    from src.evaluation.agreement import agreement, cohen_kappa
+
+    assert cohen_kappa([1, 0, 1, 0], [1, 0, 1, 0]) == 1.0
+    assert cohen_kappa([1, 1, 0, 0], [1, 0, 1, 0]) == 0.0
+    assert cohen_kappa([True, True], [True, True]) is None
+    assert cohen_kappa([], []) is None
+    assert agreement(["a", "b"], ["a", "a"])["percent_agreement"] == 0.5
