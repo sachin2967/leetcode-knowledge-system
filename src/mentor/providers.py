@@ -20,7 +20,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-DEFAULT_GEMINI_MODEL = "gemini-3.6-flash"
+DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
 GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta"
 _RETRYABLE = {429, 500, 502, 503, 504}
 
@@ -52,6 +52,16 @@ Transport = Callable[[Request, float], bytes]
 def _urlopen_transport(request: Request, timeout: float) -> bytes:
     with urlopen(request, timeout=timeout) as response:
         return response.read()
+
+
+def _error_detail(exc: HTTPError) -> str:
+    """Status and message from a Google API error body (it never echoes the key)."""
+    try:
+        error = json.loads(exc.read() or b"{}").get("error", {})
+    except (OSError, ValueError, AttributeError):
+        return ""
+    status, message = error.get("status", ""), str(error.get("message", ""))[:200]
+    return f" {status}: {message}".rstrip(": ") if status or message else ""
 
 
 def to_gemini_schema(schema: dict) -> dict:
@@ -128,7 +138,9 @@ class GeminiProvider:
                 if exc.code in _RETRYABLE and attempt < self._retries:
                     self._sleep(min(60.0, 2.0 * 2**attempt))
                     continue
-                raise ProviderError(f"Gemini request failed with HTTP {exc.code}") from exc
+                raise ProviderError(
+                    f"Gemini request failed with HTTP {exc.code}{_error_detail(exc)}"
+                ) from exc
             except (URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
                 if attempt < self._retries:
                     self._sleep(min(60.0, 2.0 * 2**attempt))

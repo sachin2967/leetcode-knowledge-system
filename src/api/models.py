@@ -76,4 +76,5 @@ class MentorResponse(BaseModel):
     retrieved_concepts: tuple[str, ...]
     retrieved_evidence: tuple[str, ...]
     generation_mode: str
-    safety: str
+    safety: str = "Hints only; executable solutions are blocked."
+    citations: tuple[str, ...] = ()

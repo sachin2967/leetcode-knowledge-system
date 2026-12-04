@@ -45,8 +45,14 @@ from src.knowledge_profile.prerequisite_graph import (
     validate_dag,
 )
 from src.knowledge_profile.profile import KnowledgeProfile, build_profile
+from src.mentor.grounded import (
+    GroundedGenerationError,
+    GroundedRetriever,
+    generate_grounded_hint,
+)
 from src.mentor.guardrails import GuardrailError
 from src.mentor.mentor import MentorGenerationError, ollama_generator, retrieve_hint
+from src.mentor.providers import Provider, provider_from_env
 from src.ranking.ranker import rank_problems, solved_problem_ids
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -56,6 +62,8 @@ def create_app(
     root: Path = ROOT,
     *,
     public_fetcher: Callable[..., SolvedList] = fetch_public_solved,
+    provider_factory: Callable[[], Provider | None] = provider_from_env,
+    retriever_factory: Callable[[Path, tuple[Problem, ...]], GroundedRetriever] | None = None,
 ) -> FastAPI:
     """Load validated local snapshots at startup; injectable public I/O for tests."""
 
@@ -74,6 +82,29 @@ def create_app(
             taxonomy_version=SERVING_TAXONOMY_VERSION,
         )
         yield
+
+    grounded_backend: dict[str, tuple[GroundedRetriever, Provider] | None] = {}
+
+    def grounded() -> tuple[GroundedRetriever, Provider] | None:
+        """Lazily build the cited-hint backend; None keeps hints deterministic."""
+        if serving_mode != "trusted_local":
+            return None  # demo mode never calls a model
+        if "backend" not in grounded_backend:
+            provider = provider_factory()
+            if provider is None:
+                grounded_backend["backend"] = None
+            else:
+                if retriever_factory is None:
+                    from src.retrieval.service import load_grounded_retriever
+
+                    factory = load_grounded_retriever
+                else:
+                    factory = retriever_factory
+                grounded_backend["backend"] = (
+                    factory(root, tuple(application.state.catalog)),
+                    provider,
+                )
+        return grounded_backend["backend"]
 
     application = FastAPI(
         title="LeetCode Knowledge-Aware RAG & Socratic Mentor",
@@ -180,7 +211,51 @@ def create_app(
             raise HTTPException(422, str(exc)) from exc
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
-        return MentorResponse(**hint.__dict__)
+        # The deterministic hint above has already applied every input check
+        # (including the topic check), so only validated questions reach a model.
+        try:
+            backend = grounded()
+        except Exception as exc:  # misconfiguration or a missing/stale index
+            raise HTTPException(
+                503, "Grounded hints are unavailable; run `make index` or clear LKS_GENERATOR."
+            ) from exc
+        if backend is None:
+            return MentorResponse(**hint.__dict__)
+        retriever, provider = backend
+        try:
+            grounded_hint = generate_grounded_hint(
+                request.question, request.level, retriever, provider, target
+            )
+        except GuardrailError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        except GroundedGenerationError:
+            # Provider down or out of quota: serve the deterministic hint instead.
+            return MentorResponse(
+                **{**hint.__dict__, "generation_mode": "deterministic-fallback"}
+            )
+        if not grounded_hint.safe:
+            raise HTTPException(422, grounded_hint.blocked_reason)
+        concepts = tuple(
+            dict.fromkeys(
+                concept
+                for source in grounded_hint.sources
+                for concept in retriever.index.get(source.chunk_id).concepts
+            )
+        )
+        cited = {s.chunk_id: s.text for s in grounded_hint.sources}
+        return MentorResponse(
+            problem_id=target.problem_id,
+            title=target.title,
+            level=grounded_hint.level,
+            level_name=grounded_hint.level_name,
+            hint=grounded_hint.hint,
+            retrieved_concepts=concepts,
+            retrieved_evidence=tuple(
+                f"{chunk_id}: {cited[chunk_id]}" for chunk_id in grounded_hint.citations
+            ),
+            generation_mode=f"grounded-{grounded_hint.provider}",
+            citations=grounded_hint.citations,
+        )
 
     @application.post("/profiles", response_model=KnowledgeProfile)
     def profiles(request: ProfileRequest) -> KnowledgeProfile:
