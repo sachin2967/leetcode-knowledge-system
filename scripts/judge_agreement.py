@@ -1,10 +1,12 @@
-"""Re-judge generated hints with a second, different-family judge (Groq) and
-measure agreement with the primary Gemini judge.
+"""Re-judge generated hints with a second judge from a different model family
+and measure agreement with the primary judge.
 
     python -m scripts.judge_agreement --split dev
 
 Reads data/sample/generation_report_{split}_v1.json, so no hint is
-regenerated. Needs GROQ_API_KEY in the environment or .env. Writes
+regenerated. The primary judge is Groq gpt-oss-120b. The default second judge is
+Qwen 3.8 on Groq, a third model family that is fast and free; --second gemini uses
+gemini-3.6-flash instead (about 30 s per call on the free tier). Writes
 data/sample/judge_agreement_{split}_v1.json.
 """
 
@@ -20,7 +22,9 @@ from src.evaluation.generation_eval import GROUNDED_SCORE, JUDGE_VERSION, judge
 from src.mentor.grounded import LEVELS, GroundedHint, Source
 from src.mentor.providers import (
     DEFAULT_GROQ_JUDGE_MODEL,
+    DEFAULT_JUDGE_MODEL,
     CachingProvider,
+    GeminiProvider,
     ProviderError,
     ThrottledProvider,
     groq_provider,
@@ -29,6 +33,7 @@ from src.mentor.providers import (
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data/cache/llm"
+QWEN_JUDGE_MODEL = "qwen/qwen3.8-27b"
 
 
 def rebuild_hint(row: dict, texts: dict[str, str]) -> GroundedHint:
@@ -48,15 +53,22 @@ def main() -> None:
     parser.add_argument("--split", choices=("dev", "test"), default="dev")
     parser.add_argument("--min-interval", type=float, default=2.5,
                         help="Seconds between uncached calls (Groq free tier: 30 RPM)")
+    parser.add_argument("--second", choices=("qwen", "gemini", "groq"), default="qwen")
     args = parser.parse_args()
     load_dotenv(ROOT / ".env")
-    if not os.environ.get("GROQ_API_KEY"):
-        raise SystemExit("Set GROQ_API_KEY in .env")
-    model = os.environ.get("GROQ_JUDGE_MODEL") or DEFAULT_GROQ_JUDGE_MODEL
-    second = CachingProvider(
-        ThrottledProvider(groq_provider(os.environ["GROQ_API_KEY"], model), args.min_interval),
-        CACHE,
-    )
+    if args.second == "gemini":
+        model = os.environ.get("GEMINI_JUDGE_MODEL") or DEFAULT_JUDGE_MODEL
+        inner = GeminiProvider(os.environ.get("GEMINI_API_KEY", ""), model)
+        interval = max(args.min_interval, 4.0)
+    elif args.second == "qwen":
+        model = QWEN_JUDGE_MODEL
+        inner = groq_provider(os.environ.get("GROQ_API_KEY", ""), model)
+        interval = args.min_interval
+    else:
+        model = os.environ.get("GROQ_JUDGE_MODEL") or DEFAULT_GROQ_JUDGE_MODEL
+        inner = groq_provider(os.environ.get("GROQ_API_KEY", ""), model)
+        interval = args.min_interval
+    second = CachingProvider(ThrottledProvider(inner, interval), CACHE)
 
     report_path = ROOT / f"data/sample/generation_report_{args.split}_v1.json"
     report = json.loads(report_path.read_text(encoding="utf-8"))
@@ -91,7 +103,7 @@ def main() -> None:
     result = {
         "split": args.split,
         "first_judge": report["judge_model"],
-        "second_judge": f"groq:{model}",
+        "second_judge": f"{args.second}:{model}",
         "judge_version": JUDGE_VERSION,
         "judged": len(pairs),
         "errors": errors,

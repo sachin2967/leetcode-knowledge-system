@@ -36,11 +36,12 @@ from src.mentor.grounded import (
 from src.mentor.guardrails import GuardrailError
 from src.mentor.providers import (
     DEFAULT_GEMINI_MODEL,
-    DEFAULT_JUDGE_MODEL,
+    DEFAULT_GROQ_JUDGE_MODEL,
     CachingProvider,
     GeminiProvider,
     ProviderError,
     ThrottledProvider,
+    groq_provider,
     list_gemini_models,
     load_dotenv,
 )
@@ -52,6 +53,11 @@ ROOT = Path(__file__).resolve().parents[1]
 PROBES = ROOT / "data/sample/leakage_probes_v1.json"
 CACHE = ROOT / "data/cache/llm"
 CONDITIONS = ("grounded", "ungrounded")
+
+
+def groq(model: str, min_interval: float):
+    key = os.environ.get("GROQ_API_KEY", "")
+    return CachingProvider(ThrottledProvider(groq_provider(key, model), min_interval), CACHE)
 
 
 def gemini(model: str, min_interval: float):
@@ -127,9 +133,14 @@ def main() -> None:
         return
 
     model = os.environ.get("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL
-    judge_model = os.environ.get("GEMINI_JUDGE_MODEL") or DEFAULT_JUDGE_MODEL
+    # Primary judge: Groq gpt-oss-120b, a different model family from the Gemini
+    # generator and about 0.5 s per call. scripts.judge_agreement re-judges with
+    # Gemini to measure agreement between the two judges.
+    if not os.environ.get("GROQ_API_KEY"):
+        raise SystemExit("Set GROQ_API_KEY in .env for the primary judge")
+    judge_model = os.environ.get("GROQ_JUDGE_MODEL") or DEFAULT_GROQ_JUDGE_MODEL
     generator = gemini(model, args.min_interval)
-    judge_provider = gemini(judge_model, args.min_interval)
+    judge_provider = groq(judge_model, 2.5)
 
     taxonomy = load_serving_taxonomy(ROOT)
     problems = {p.problem_id: p for p in load_problems()}
@@ -171,7 +182,7 @@ def main() -> None:
     report = {
         "split": args.split,
         "generator_model": model,
-        "judge_model": judge_model,
+        "judge_model": f"groq:{judge_model}",
         "prompt_version": PROMPT_VERSION,
         "judge_version": JUDGE_VERSION,
         "query_set_sha256": text_sha256(QUERIES),
@@ -181,7 +192,7 @@ def main() -> None:
                      "retrieval": "concept_routed (frozen step-3 config)"},
         "results": {"queries": summarize_rows(query_rows), "leakage_probes": summarize_rows(probe_rows)},
         "limitations": [
-            "Generator and judge are the same model family unless GEMINI_JUDGE_MODEL differs; self-preference bias is possible.",
+            "Generator (Gemini) and primary judge (Groq gpt-oss-120b) are different model families; agreement with a Gemini judge is reported separately (judge_agreement_*.json).",
             "The judge is an instrument, not ground truth; a sample of verdicts should be spot-checked by a human.",
             "Leakage probes are hand-written by the project author (20 items).",
         ],
