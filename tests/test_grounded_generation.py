@@ -282,3 +282,10 @@ def test_ollama_provider_sends_gpu_layers_only_when_set():
     OllamaProvider("http://127.0.0.1:11434", "m", num_gpu=99, transport=transport).complete("s", "p")
     assert bodies[0]["options"] == {"temperature": 0}
     assert bodies[1]["options"] == {"temperature": 0, "num_gpu": 99}
+
+
+def test_provider_from_env_reads_ollama_gpu_layers():
+    provider = provider_from_env({"LKS_GENERATOR": "ollama", "LKS_OLLAMA_MODEL": "m",
+                                  "LKS_OLLAMA_NUM_GPU": "99"})
+    assert isinstance(provider, OllamaProvider) and provider._num_gpu == 99
+    assert provider_from_env({"LKS_GENERATOR": "ollama", "LKS_OLLAMA_MODEL": "m"})._num_gpu is None

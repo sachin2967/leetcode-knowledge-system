@@ -421,8 +421,11 @@ def provider_from_env(environ: dict[str, str] | None = None) -> Provider | None:
             env.get("GEMINI_API_KEY", ""), env.get("GEMINI_MODEL") or DEFAULT_GEMINI_MODEL
         )
     if choice == "ollama":
+        num_gpu = env.get("LKS_OLLAMA_NUM_GPU", "").strip()
         return OllamaProvider(
-            env.get("LKS_OLLAMA_URL", "http://127.0.0.1:11434"), env.get("LKS_OLLAMA_MODEL", "")
+            env.get("LKS_OLLAMA_URL", "http://127.0.0.1:11434"),
+            env.get("LKS_OLLAMA_MODEL", ""),
+            num_gpu=int(num_gpu) if num_gpu else None,
         )
     raise ValueError("LKS_GENERATOR must be gemini, ollama, or empty")
 
