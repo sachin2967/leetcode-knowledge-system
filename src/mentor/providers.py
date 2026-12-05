@@ -286,6 +286,7 @@ class OllamaProvider:
         model: str,
         *,
         timeout: float = 60.0,
+        num_gpu: int | None = None,
         transport: Transport = _urlopen_transport,
     ):
         parsed = urlsplit(base_url)
@@ -301,15 +302,21 @@ class OllamaProvider:
         self.model = model
         self._endpoint = base_url.rstrip("/") + "/api/chat"
         self._timeout = timeout
+        # Layers to place on the GPU. Ollama's default can split a model that would
+        # fit in VRAM when system RAM is low, which leaves the GPU idle.
+        self._num_gpu = num_gpu
         self._transport = transport
 
     def complete(
         self, system: str, prompt: str, *, json_schema: dict | None = None
     ) -> Completion:
+        options: dict = {"temperature": 0}
+        if self._num_gpu is not None:
+            options["num_gpu"] = self._num_gpu
         body: dict = {
             "model": self.model,
             "stream": False,
-            "options": {"temperature": 0},
+            "options": options,
             "messages": [
                 {"role": "system", "content": system},
                 {"role": "user", "content": prompt},

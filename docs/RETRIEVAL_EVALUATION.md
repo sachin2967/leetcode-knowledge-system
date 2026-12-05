@@ -92,4 +92,4 @@ nDCG@10 by query type: paraphrase 0.678 (vs 0.531 for hybrid + rerank), named 0.
 - Relevance comes from the gold concepts and intent section assigned to each query, not from independent per-chunk human judgments.
 - Problem cards other than an anchor are graded 0 by design, because they are not hint material. This penalises retrievers that favour cards.
 - The test split has now been used twice: once in step 2, then once for the frozen routing method. A fresh query set would be needed to evaluate further design changes without reusing test.
-- No generation is evaluated here. Faithfulness and solution leakage come in step 4.
+- No generation is evaluated here. Faithfulness and solution leakage are evaluated in [GENERATION_EVALUATION.md](GENERATION_EVALUATION.md).

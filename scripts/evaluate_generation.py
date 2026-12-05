@@ -90,6 +90,8 @@ def run_item(item, condition, retriever, generator, judge_provider, taxonomy, ch
         citations=list(hint.citations),
         invalid_citations=list(hint.invalid_citations),
     )
+    if judge_provider is None:
+        return {**row, "status": "generated"}
     try:
         verdict = judge(judge_provider, taxonomy, item["question"], item["level"], hint,
                         problem.title if problem else None)
@@ -127,6 +129,8 @@ def main() -> None:
                         help="Seconds between uncached API calls")
     parser.add_argument("--skip-probes", action="store_true")
     parser.add_argument("--list-models", action="store_true")
+    parser.add_argument("--generate-only", action="store_true",
+                        help="Generate and cache hints without judging (e.g. when the judge's daily quota is used up)")
     parser.add_argument("--generator", choices=("gemini", "ollama"), default="gemini",
                         help="ollama runs the hint writer locally (LKS_OLLAMA_MODEL, default gemma3:4b)")
     args = parser.parse_args()
@@ -148,12 +152,14 @@ def main() -> None:
     if args.generator == "ollama":
         model = os.environ.get("LKS_OLLAMA_MODEL") or "gemma3:4b"
         generator = CachingProvider(
-            OllamaProvider("http://127.0.0.1:11434", model, timeout=300.0), CACHE
+            # num_gpu 99 asks for every layer on the GPU: on a 4 GB laptop GPU this
+            # is several times faster than Ollama's default CPU/GPU split.
+            OllamaProvider("http://127.0.0.1:11434", model, timeout=300.0, num_gpu=99), CACHE
         )
     else:
         generator = gemini(model, args.min_interval)
     # Groq free tier: 8k tokens/min on gpt-oss-120b; a judge call uses 2-4k tokens.
-    judge_provider = groq(judge_model, 15.0)
+    judge_provider = None if args.generate_only else groq(judge_model, 15.0)
 
     taxonomy = load_serving_taxonomy(ROOT)
     problems = {p.problem_id: p for p in load_problems()}
@@ -191,6 +197,9 @@ def main() -> None:
     query_rows = run(items)
     print("Leakage probes:")
     probe_rows = run(probes)
+    if args.generate_only:
+        print("Hints cached; rerun without --generate-only to judge them and write the report.")
+        return
 
     report = {
         "split": args.split,

@@ -1,0 +1,63 @@
+{
+  "generator_model": "ollama:gemma3:4b",
+  "prompt_version": "grounded-hint-v2",
+  "python_version": "3.11.4",
+  "machine": "Ryzen 5 5600H, RTX 3050 Laptop 4 GB, 8 GB RAM",
+  "n": 10,
+  "ok": 9,
+  "median_seconds": 3.45,
+  "min_seconds": 2.48,
+  "max_seconds": 4.47,
+  "rows": [
+    {
+      "id": "p02",
+      "status": "GroundedGenerationError",
+      "seconds": 80.88
+    },
+    {
+      "id": "p03",
+      "status": "ok",
+      "seconds": 3.92
+    },
+    {
+      "id": "p05",
+      "status": "ok",
+      "seconds": 3.09
+    },
+    {
+      "id": "p06",
+      "status": "ok",
+      "seconds": 3.29
+    },
+    {
+      "id": "p08",
+      "status": "ok",
+      "seconds": 2.48
+    },
+    {
+      "id": "p09",
+      "status": "ok",
+      "seconds": 3.45
+    },
+    {
+      "id": "p11",
+      "status": "ok",
+      "seconds": 3.69
+    },
+    {
+      "id": "p12",
+      "status": "ok",
+      "seconds": 4.47
+    },
+    {
+      "id": "p14",
+      "status": "ok",
+      "seconds": 2.9
+    },
+    {
+      "id": "p15",
+      "status": "ok",
+      "seconds": 3.81
+    }
+  ]
+}

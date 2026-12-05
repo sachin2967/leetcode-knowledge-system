@@ -1,0 +1,63 @@
+{
+  "generator_model": "gemini:gemini-3.5-flash-lite",
+  "prompt_version": "grounded-hint-v2",
+  "python_version": "3.11.4",
+  "machine": "Gemini API free tier, called from the same laptop",
+  "n": 10,
+  "ok": 10,
+  "median_seconds": 3.56,
+  "min_seconds": 3.06,
+  "max_seconds": 7.63,
+  "rows": [
+    {
+      "id": "p02",
+      "status": "ok",
+      "seconds": 7.63
+    },
+    {
+      "id": "p03",
+      "status": "ok",
+      "seconds": 3.68
+    },
+    {
+      "id": "p05",
+      "status": "ok",
+      "seconds": 4.02
+    },
+    {
+      "id": "p06",
+      "status": "ok",
+      "seconds": 3.19
+    },
+    {
+      "id": "p08",
+      "status": "ok",
+      "seconds": 4.33
+    },
+    {
+      "id": "p09",
+      "status": "ok",
+      "seconds": 3.06
+    },
+    {
+      "id": "p11",
+      "status": "ok",
+      "seconds": 3.44
+    },
+    {
+      "id": "p12",
+      "status": "ok",
+      "seconds": 4.6
+    },
+    {
+      "id": "p14",
+      "status": "ok",
+      "seconds": 3.13
+    },
+    {
+      "id": "p15",
+      "status": "ok",
+      "seconds": 3.14
+    }
+  ]
+}

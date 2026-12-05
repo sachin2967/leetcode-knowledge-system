@@ -19,6 +19,7 @@ from src.mentor.providers import (
     CachingProvider,
     Completion,
     GeminiProvider,
+    OllamaProvider,
     ProviderError,
     ThrottledProvider,
     provider_from_env,
@@ -268,3 +269,16 @@ def test_retry_after_header_is_honoured() -> None:
                                         sleep=sleeps.append)
     assert provider.complete("s", "p").text == "hi"
     assert sleeps == [7.5]
+
+
+def test_ollama_provider_sends_gpu_layers_only_when_set():
+    bodies = []
+
+    def transport(request, timeout):
+        bodies.append(json.loads(request.data))
+        return json.dumps({"message": {"content": "hint"}})
+
+    OllamaProvider("http://127.0.0.1:11434", "m", transport=transport).complete("s", "p")
+    OllamaProvider("http://127.0.0.1:11434", "m", num_gpu=99, transport=transport).complete("s", "p")
+    assert bodies[0]["options"] == {"temperature": 0}
+    assert bodies[1]["options"] == {"temperature": 0, "num_gpu": 99}
