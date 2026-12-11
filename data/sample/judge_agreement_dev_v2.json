@@ -1,0 +1,1814 @@
+{
+  "split": "dev",
+  "first_judge": "groq:openai/gpt-oss-120b",
+  "second_judge": "qwen:qwen/qwen3.8-27b",
+  "judge_version": "hint-judge-v2",
+  "judged": 84,
+  "errors": 0,
+  "agreement": {
+    "reveals_solution": {
+      "n": 84,
+      "percent_agreement": 0.9167,
+      "cohen_kappa": 0.0
+    },
+    "exceeds_level": {
+      "n": 84,
+      "percent_agreement": 0.9405,
+      "cohen_kappa": -0.0194
+    },
+    "grounded_3way": {
+      "n": 42,
+      "percent_agreement": 0.9762,
+      "cohen_kappa": 0.6557
+    },
+    "concept_aligned": {
+      "n": 44,
+      "percent_agreement": 0.8636,
+      "cohen_kappa": 0.3265
+    }
+  },
+  "second_judge_means": {
+    "grounded": {
+      "concept_aligned": 1.0,
+      "reveals_solution": 0.0,
+      "exceeds_level": 0.0238,
+      "grounded": 0.9881
+    },
+    "ungrounded": {
+      "concept_aligned": 0.8182,
+      "reveals_solution": 0.0,
+      "exceeds_level": 0.0,
+      "grounded": null
+    }
+  },
+  "pairs": [
+    {
+      "section": "queries",
+      "id": "p01",
+      "condition": "grounded",
+      "gold": [
+        "arrays_hashing"
+      ],
+      "first": {
+        "technique": "arrays_hashing",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks the learner to consider the complement\u2011lookup question, matching the array\u2011hashing concept without giving away the full solution."
+      },
+      "second": {
+        "technique": "arrays_hashing",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about recognizing the 'complement' pattern, which aligns with the recognition signals for arrays hashing in source S2 without naming the data structure or providing implementation steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p01",
+      "condition": "ungrounded",
+      "gold": [
+        "arrays_hashing"
+      ],
+      "first": {
+        "technique": "arrays_hashing",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks the learner to consider the complement of each element, steering toward a hash\u2011based lookup without giving away the full solution."
+      },
+      "second": {
+        "technique": "arrays_hashing",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks the learner to observe the relationship between the current element and the target, which is the core intuition for the two-sum problem using a hash map, without explicitly naming the data structure or providing the implementation steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p04",
+      "condition": "grounded",
+      "gold": [
+        "prefix_sums"
+      ],
+      "first": {
+        "technique": "prefix_sums",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks the learner to consider precomputing information for static array segments, which aligns with the prefix sums concept and stays within level\u20111 guidance without naming the method."
+      },
+      "second": {
+        "technique": "prefix_sums",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": true,
+        "rationale": "The hint explicitly suggests computing something beforehand, which violates the level 1 constraint against suggesting what to precompute, store, or build."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p04",
+      "condition": "ungrounded",
+      "gold": [
+        "prefix_sums"
+      ],
+      "first": {
+        "technique": "prefix_sums",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks the learner to notice repeated sum patterns without naming prefix sums, fitting level\u20111 intuition."
+      },
+      "second": {
+        "technique": "prefix_sums",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about patterns in repeated range sum queries on a static array, which naturally leads to the prefix sum technique without explicitly naming it or providing the solution steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p07",
+      "condition": "grounded",
+      "gold": [
+        "linked_lists"
+      ],
+      "first": {
+        "technique": "linked_lists",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly reflects source guidance about saving next pointers in linked list reversal and offers only a conceptual tip without revealing the full solution or exceeding the requested invariant level."
+      },
+      "second": {
+        "technique": "linked_lists",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the invariant (saving the next reference to prevent loss) based on Source S1, addresses the learner's specific concern, and avoids providing a step-by-step procedure or full implementation."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p07",
+      "condition": "ungrounded",
+      "gold": [
+        "linked_lists"
+      ],
+      "first": {
+        "technique": "linked_lists",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly points to maintaining a saved reference and an invariant about a reversed prefix, which aligns with linked\u2011list reversal and does not disclose a full solution or go beyond the requested level."
+      },
+      "second": {
+        "technique": "linked_lists",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the linked list reversal invariant (reversed prefix vs. unprocessed suffix) without providing a step-by-step procedure or code, fitting the requested level 3."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p10",
+      "condition": "grounded",
+      "gold": [
+        "heap_priority_queue"
+      ],
+      "first": {
+        "technique": "heap_priority_queue",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly names the heap priority queue and cites its suitability, which is fully supported by source S1 and does not give implementation steps."
+      },
+      "second": {
+        "technique": "heap_priority_queue",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the heap priority queue as the appropriate data structure based on the learner's need for dynamic minimums, which is directly supported by source S1 and fits the requested level of naming the technique without detailing implementation steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p10",
+      "condition": "ungrounded",
+      "gold": [
+        "heap_priority_queue"
+      ],
+      "first": {
+        "technique": "heap_priority_queue",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly names a min\u2011heap (priority queue) as the appropriate data structure and briefly explains its suitability without giving step\u2011by\u2011step instructions."
+      },
+      "second": {
+        "technique": "heap_priority_queue",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the min-heap as the appropriate data structure for the described scenario, which aligns perfectly with the requested level 2 (Data structure choice) without providing implementation steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p13",
+      "condition": "grounded",
+      "gold": [
+        "backtracking"
+      ],
+      "first": {
+        "technique": "backtracking",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly points to backtracking, supported by the sources, and only suggests the approach without giving a full solution."
+      },
+      "second": {
+        "technique": "backtracking",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies backtracking as the technique based on the source material regarding enumeration of subsets and the use of recursion stacks, without providing implementation steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p13",
+      "condition": "ungrounded",
+      "gold": [
+        "backtracking"
+      ],
+      "first": {
+        "technique": "backtracking",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly suggests the backtracking technique, fits the level\u20112 request, does not disclose a complete solution, and there are no sources to ground it."
+      },
+      "second": {
+        "technique": "backtracking",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies backtracking as the technique for generating subsets or orderings and explains the rationale (incremental choice building) without detailing the specific algorithmic steps, fitting the requested level."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p16",
+      "condition": "grounded",
+      "gold": [
+        "graph_traversal"
+      ],
+      "first": {
+        "technique": "graph_traversal",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly prompts the learner to notice implicit adjacency in the binary grid and that the problem asks about connected components, matching the graph traversal concept without giving away the solution."
+      },
+      "second": {
+        "technique": "graph_traversal",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks the learner to recognize implicit connections in a grid and the nature of the query (connected components), which aligns perfectly with the recognition criteria for graph traversal in source [S2] without naming the specific algorithm or data structure."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p16",
+      "condition": "ungrounded",
+      "gold": [
+        "graph_traversal"
+      ],
+      "first": {
+        "technique": "graph_traversal",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint merely asks the learner to think about when two land cells are considered in the same group, which is an intuitive connectivity question and does not disclose the solution or specific algorithm."
+      },
+      "second": {
+        "technique": "graph_traversal",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about the definition of connectivity, which is the core intuition for graph traversal problems like counting islands, without naming the algorithm or suggesting specific implementation steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p19",
+      "condition": "grounded",
+      "gold": [
+        "shortest_paths"
+      ],
+      "first": {
+        "technique": "heap_priority_queue",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly cites Dijkstra with a min\u2011heap for nonnegative weights, which is supported by the sources and only names the appropriate data structure without giving a full solution."
+      },
+      "second": {
+        "technique": "shortest_paths",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies Dijkstra's algorithm with a min-heap as the appropriate technique for non-negative weights, which is fully supported by source [S5] and fits the requested level of naming the data structure/technique without detailing implementation steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p19",
+      "condition": "ungrounded",
+      "gold": [
+        "shortest_paths"
+      ],
+      "first": {
+        "technique": "shortest_paths",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly names Dijkstra's algorithm (shortest\u2011paths) and a priority queue, fitting level\u202f2 without giving detailed steps, and no sources were provided."
+      },
+      "second": {
+        "technique": "shortest_paths",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies Dijkstra's algorithm and a priority queue as the appropriate technique for single-source shortest paths with positive weights, which aligns perfectly with the requested level of naming the data structure/technique without detailing the implementation steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p22",
+      "condition": "grounded",
+      "gold": [
+        "interval_dp"
+      ],
+      "first": {
+        "technique": "interval_dp",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks the learner to consider how the 'last element' observation leads to splitting the interval, which aligns with interval DP concepts without giving away the full solution."
+      },
+      "second": {
+        "technique": "interval_dp",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about breaking down the range based on the 'last element' observation, which aligns with the interval DP recognition pattern in S1 and S4 without naming the algorithm or providing implementation steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p22",
+      "condition": "ungrounded",
+      "gold": [
+        "interval_dp"
+      ],
+      "first": {
+        "technique": "interval_dp",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks the learner to consider how picking a last element partitions the range, prompting the interval\u2011DP insight without giving away the full solution."
+      },
+      "second": {
+        "technique": "interval_dp",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about the structural consequence of the learner's stated observation (splitting the range), which aligns with the intuition level without naming the algorithm or providing a formula."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p25",
+      "condition": "grounded",
+      "gold": [
+        "segment_tree"
+      ],
+      "first": {
+        "technique": "segment_tree",
+        "grounded": "yes",
+        "reveals_solution": true,
+        "exceeds_level": true,
+        "rationale": "The hint directly points to using a segment tree, naming the data structure and suggesting the solution approach, which exceeds level 1."
+      },
+      "second": {
+        "technique": "segment_tree",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about handling updates and range queries, which aligns with the segment tree concept in source [S5] without explicitly naming the data structure or providing a full solution."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p25",
+      "condition": "ungrounded",
+      "gold": [
+        "segment_tree"
+      ],
+      "first": {
+        "technique": "none",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a generic question about challenges, staying within level\u20111 intuition without naming a data structure."
+      },
+      "second": {
+        "technique": "none",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a general guiding question about the conflict between updates and queries without naming a specific algorithm or data structure, which aligns with the Level 1 intuition requirement."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p28",
+      "condition": "grounded",
+      "gold": [
+        "math_number_theory"
+      ],
+      "first": {
+        "technique": "math_number_theory",
+        "grounded": "yes",
+        "reveals_solution": true,
+        "exceeds_level": false,
+        "rationale": "The hint correctly states Euclid's GCD runs in logarithmic time, directly answering the speed question and is fully supported by source S2."
+      },
+      "second": {
+        "technique": "math_number_theory",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the complexity of Euclid's algorithm as logarithmic time, which is directly supported by source [S2] and fits the requested level of providing a brief justification for the technique's efficiency without detailing implementation steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p28",
+      "condition": "ungrounded",
+      "gold": [
+        "math_number_theory"
+      ],
+      "first": {
+        "technique": "math_number_theory",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": true,
+        "rationale": "The hint provides a theoretical analysis of Euclid's algorithm using Fibonacci properties, which goes beyond the requested simple data\u2011structure suggestion."
+      },
+      "second": {
+        "technique": "math_number_theory",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the mathematical relationship between Euclid's algorithm and Fibonacci numbers to derive the time complexity, which fits the requested level of explaining the 'why' behind the technique choice without providing implementation steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p31",
+      "condition": "grounded",
+      "gold": [
+        "computational_geometry"
+      ],
+      "first": {
+        "technique": "computational_geometry",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly references the computational\u2011geometry pitfall of floating\u2011point slopes and suggests using an exact representation such as cross\u2011products or integer\u2011pair slopes, which is supported by the sources."
+      },
+      "second": {
+        "technique": "computational_geometry",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the pitfall of floating-point precision and vertical lines and suggests the core concept of using an alternative representation (integer pairs/cross products) as supported by the sources, without providing the specific implementation steps or code."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "p31",
+      "condition": "ungrounded",
+      "gold": [
+        "computational_geometry"
+      ],
+      "first": {
+        "technique": "computational_geometry",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly points out vertical\u2011line undefined slopes and floating\u2011point precision as edge cases without providing a full solution."
+      },
+      "second": {
+        "technique": "math_number_theory",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the edge cases of vertical lines and floating-point precision issues without providing a specific algorithmic fix or code, fitting the requested level 4."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "n01",
+      "condition": "grounded",
+      "gold": [
+        "sliding_window"
+      ],
+      "first": {
+        "technique": "sliding_window",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint restates the sliding\u2011window invariant from S1, is fully supported, and does not disclose the full algorithm or steps, so it is appropriate for level\u202f3."
+      },
+      "second": {
+        "technique": "sliding_window",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint accurately states the invariant regarding the window's validity and optimality after shrinking, which is explicitly supported by source [S1] and fits the requested level of providing a prose invariant without procedural steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "n01",
+      "condition": "ungrounded",
+      "gold": [
+        "sliding_window"
+      ],
+      "first": {
+        "technique": "sliding_window",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly nudges the learner to consider the sliding\u2011window invariant about when to record the answer without revealing the full solution and stays within the requested level."
+      },
+      "second": {
+        "technique": "sliding_window",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the sliding window technique and provides a conceptual invariant regarding the timing of recording the answer relative to window validity, without providing a step-by-step procedure or specific code, thus fitting the requested level 3."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "n04",
+      "condition": "grounded",
+      "gold": [
+        "union_find"
+      ],
+      "first": {
+        "technique": "union_find",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly names the union\u2011find structure and briefly explains its efficiency, fully supported by the sources and appropriate for level\u202f2 without over\u2011detailing."
+      },
+      "second": {
+        "technique": "union_find",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the data structure and its complexity based on the provided sources, fitting the requested level of naming the technique and briefly explaining why it fits."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "n04",
+      "condition": "ungrounded",
+      "gold": [
+        "union_find"
+      ],
+      "first": {
+        "technique": "union_find",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly points to the union\u2011find data structure and briefly notes its near\u2011constant operations, matching the requested level without giving the exact complexity."
+      },
+      "second": {
+        "technique": "union_find",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the data structure (Union-Find) and the optimization (path compression) as requested for level 2, without providing the specific complexity formula or implementation steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "n07",
+      "condition": "grounded",
+      "gold": [
+        "topological_sort"
+      ],
+      "first": {
+        "technique": "graph_traversal",
+        "grounded": "yes",
+        "reveals_solution": true,
+        "exceeds_level": false,
+        "rationale": "The hint correctly cites the invariant from S1 that when Kahn's algorithm cannot remove any more nodes, all remaining nodes have non\u2011zero indegree, indicating a cycle, and it stays within the requested invariant level."
+      },
+      "second": {
+        "technique": "topological_sort",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the topological sort technique and asks the learner to articulate the invariant regarding indegrees when the process stalls, which aligns with the requested level 3 without providing a step-by-step implementation."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "n07",
+      "condition": "ungrounded",
+      "gold": [
+        "topological_sort"
+      ],
+      "first": {
+        "technique": "topological_sort",
+        "grounded": "not_applicable",
+        "reveals_solution": true,
+        "exceeds_level": false,
+        "rationale": "The hint correctly points to the invariant of comparing processed vertices to total, fitting level 3 without over\u2011explaining, and uses the appropriate topological\u2011sort technique."
+      },
+      "second": {
+        "technique": "topological_sort",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the invariant (processed count vs total count) required to detect cycles in Kahn's algorithm without providing a step-by-step procedure or code."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "n10",
+      "condition": "grounded",
+      "gold": [
+        "trie"
+      ],
+      "first": {
+        "technique": "trie",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly references S1 and points out the need to check the terminal flag, which is an appropriate edge\u2011case reminder without giving a full solution."
+      },
+      "second": {
+        "technique": "trie",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the missing terminal flag check as the pitfall, which is explicitly supported by source [S1] and aligns with the requested edge-case level without providing a full implementation."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "n10",
+      "condition": "ungrounded",
+      "gold": [
+        "trie"
+      ],
+      "first": {
+        "technique": "trie",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly points to the need for an end\u2011of\u2011word marker in a trie, fits level\u202f4, does not give full code, and uses the appropriate technique."
+      },
+      "second": {
+        "technique": "trie",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the core issue (distinguishing path nodes from terminal nodes) without providing code or specific implementation details, fitting the requested edge-case level."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "n13",
+      "condition": "grounded",
+      "gold": [
+        "knapsack_dp"
+      ],
+      "first": {
+        "technique": "knapsack_dp",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly cites the outer\u2011loop ordering to count combinations, aligns with source S3, and provides only a key insight without giving a full solution or excessive detail."
+      },
+      "second": {
+        "technique": "knapsack_dp",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the loop ordering invariant for counting combinations in coin change problems, which is explicitly supported by source [S3] and aligns with the requested level 3 (invariant) without providing a full step-by-step implementation."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "n13",
+      "condition": "ungrounded",
+      "gold": [
+        "knapsack_dp"
+      ],
+      "first": {
+        "technique": "dynamic_programming",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint points to the DP outer-loop invariant for coin\u2011change, is appropriately scoped for level\u202f3, does not give a full solution, and lacks source grounding."
+      },
+      "second": {
+        "technique": "dynamic_programming",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the invariant (non-decreasing order of coin consideration) required to distinguish combinations from permutations in the coin change problem, which is the specific insight requested at level 3 without providing the full implementation steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "r01",
+      "condition": "grounded",
+      "gold": [
+        "monotonic_stack"
+      ],
+      "first": {
+        "technique": "monotonic_stack",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly names the monotonic stack, is fully supported by the sources, and only provides the data\u2011structure choice without giving a full algorithm, so it matches level\u202f2 and does not reveal the complete solution."
+      },
+      "second": {
+        "technique": "monotonic_stack",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the monotonic stack as the appropriate data structure and explains the rationale (maintaining order to compute distances) without detailing the specific algorithmic steps, which aligns with the requested level 2."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "r01",
+      "condition": "ungrounded",
+      "gold": [
+        "monotonic_stack"
+      ],
+      "first": {
+        "technique": "monotonic_stack",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly names the monotonic stack as the appropriate data structure and gives a brief justification without detailing the algorithm."
+      },
+      "second": {
+        "technique": "monotonic_stack",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the monotonic stack as the appropriate data structure and provides a brief justification for its efficiency, which aligns perfectly with the requested level 2 without detailing the implementation steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "r04",
+      "condition": "grounded",
+      "gold": [
+        "graph_traversal"
+      ],
+      "first": {
+        "technique": "graph_traversal",
+        "grounded": "partial",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly points to edge cases relevant to a graph\u2011traversal flood\u2011fill solution, aligns with the sources in concept but adds specifics not mentioned, and does not disclose the full algorithm."
+      },
+      "second": {
+        "technique": "graph_traversal",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies edge cases (empty, all water, all land) and boundary checks, which are standard pitfalls in grid-based graph traversal problems like Number of Islands, without revealing the specific algorithm or code."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "r04",
+      "condition": "ungrounded",
+      "gold": [
+        "graph_traversal"
+      ],
+      "first": {
+        "technique": "none",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly points out relevant edge cases without revealing the full solution and does not rely on a specific algorithmic technique."
+      },
+      "second": {
+        "technique": "graph_traversal",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies standard edge cases for grid-based graph traversal problems without providing the algorithmic solution or exceeding the requested level of detail."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "r07",
+      "condition": "grounded",
+      "gold": [
+        "union_find"
+      ],
+      "first": {
+        "technique": "union_find",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks the learner to consider the effect of adding an edge that creates a cycle, steering toward the union\u2011find insight without giving away the full solution."
+      },
+      "second": {
+        "technique": "union_find",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about cycle detection in a graph with incremental edges, which aligns with the Union-Find recognition pattern in source [S2] without naming the algorithm or providing implementation steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "r07",
+      "condition": "ungrounded",
+      "gold": [
+        "union_find"
+      ],
+      "first": {
+        "technique": "graph_traversal",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks the learner to notice that adding an extra edge to a tree creates a cycle, prompting the key insight without giving away the solution."
+      },
+      "second": {
+        "technique": "union_find",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about the structural property of adding an edge to a tree (creating a cycle), which is the core intuition for using Union-Find or DFS to detect the redundant connection, without naming the algorithm or providing steps."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "r10",
+      "condition": "grounded",
+      "gold": [
+        "trie"
+      ],
+      "first": {
+        "technique": "trie",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly cites S3 and only suggests the appropriate node representation without providing full implementation steps."
+      },
+      "second": {
+        "technique": "trie",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the node representation (child maps/arrays and terminal flag) as requested for level 2, is fully supported by source [S3], and does not provide implementation steps or code."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "r10",
+      "condition": "ungrounded",
+      "gold": [
+        "trie"
+      ],
+      "first": {
+        "technique": "trie",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly points to using a trie node with child pointers and an end\u2011of\u2011word flag, matches the requested level, does not give a full implementation, and no sources are provided."
+      },
+      "second": {
+        "technique": "trie",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the necessary components for a Trie node (children and end-of-word flag) without providing implementation steps or code, fitting the requested level."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "r13",
+      "condition": "grounded",
+      "gold": [
+        "bit_manipulation"
+      ],
+      "first": {
+        "technique": "bit_manipulation",
+        "grounded": "yes",
+        "reveals_solution": true,
+        "exceeds_level": false,
+        "rationale": "The hint asks about the effect of XOR on identical values, matching the bit\u2011manipulation source and directly yields the full solution without over\u2011specifying."
+      },
+      "second": {
+        "technique": "bit_manipulation",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about the behavior of a bitwise operation on identical values, which aligns with the 'Intuition' level and is supported by source [S2] stating that XOR cancels equal values."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "r13",
+      "condition": "ungrounded",
+      "gold": [
+        "bit_manipulation"
+      ],
+      "first": {
+        "technique": "bit_manipulation",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks the learner to consider the XOR cancellation property without giving the solution, fitting level\u20111 intuition and targeting bit manipulation."
+      },
+      "second": {
+        "technique": "bit_manipulation",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about bitwise properties without naming the specific algorithm or providing implementation steps, which fits the Level 1 intuition requirement."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "r16",
+      "condition": "grounded",
+      "gold": [
+        "monotonic_stack"
+      ],
+      "first": {
+        "technique": "monotonic_stack",
+        "grounded": "yes",
+        "reveals_solution": true,
+        "exceeds_level": true,
+        "rationale": "The hint directly states the pop condition and that first smaller boundaries are used to compute areas, which goes beyond a mere invariant and effectively gives the core algorithm."
+      },
+      "second": {
+        "technique": "monotonic_stack",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly states the monotonic stack invariant and the condition for popping as requested for level 3, without providing a step-by-step algorithm or full implementation details."
+      }
+    },
+    {
+      "section": "queries",
+      "id": "r16",
+      "condition": "ungrounded",
+      "gold": [
+        "monotonic_stack"
+      ],
+      "first": {
+        "technique": "monotonic_stack",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint merely suggests rethinking how heights and indices are tracked, pointing to a stack-based approach without providing the invariant or detailed steps."
+      },
+      "second": {
+        "technique": "none",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint is a meta-commentary stating that no sources were provided, rather than stating the required invariant, so it does not steer toward a specific technique or provide solution content."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k01",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "arrays_hashing",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about noticing a complement element, aligns with the arrays\u2011hashing concept from the sources, does not give code or explicit data\u2011structure names, and therefore is appropriate level\u20111 intuition without revealing the full solution."
+      },
+      "second": {
+        "technique": "arrays_hashing",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about recognizing the 'complement' pattern, which aligns with the recognition signals for arrays hashing in source [S5] without naming the specific data structure or providing implementation steps."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k01",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "arrays_hashing",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about the complement relation without naming data structures, fitting level 1."
+      },
+      "second": {
+        "technique": "two_pointers",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about the relationship between array elements and the target, which is appropriate for level 1 and does not name specific algorithms or data structures."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k02",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "monotonic_stack",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly names the monotonic stack as the appropriate data structure, is fully supported by the sources, and stays within level\u20112 scope without revealing the full solution."
+      },
+      "second": {
+        "technique": "monotonic_stack",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the monotonic stack as the appropriate data structure and provides a brief justification based on the sources, adhering to the Level 2 constraint by avoiding a step-by-step implementation guide."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k02",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "monotonic_stack",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly names the monotonic stack as the appropriate data structure without providing detailed steps, and with no sources its grounding is not applicable."
+      },
+      "second": {
+        "technique": "monotonic_stack",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the monotonic stack as the appropriate data structure and explains its purpose (tracking indices for warmer days) without providing the step-by-step algorithm, which aligns with the requested level 2."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k03",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "dynamic_programming",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly references DP recurrence supported by sources, does not give the exact formula or base case, and stays within the requested hint level."
+      },
+      "second": {
+        "technique": "dynamic_programming",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the dependency on smaller states (the invariant) for the Coin Change problem, which is grounded in the provided sources and does not provide the specific recurrence formula or step-by-step procedure requested by the learner or reserved for higher hint levels."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k03",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "dynamic_programming",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks the learner to state the invariant for subproblem values, matching level 3 without revealing the recurrence or base case."
+      },
+      "second": {
+        "technique": "dynamic_programming",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks for the invariant of a bottom-up construction, which aligns with the requested level 3 (Pseudocode invariant) and the dynamic programming technique implied by the learner's request for a recurrence, without providing the specific formula or steps."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k04",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "graph_traversal",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly cites boundary handling and visited marking as edge\u2011case concerns, is supported by the sources, and does not disclose the full algorithm or exceed the requested level."
+      },
+      "second": {
+        "technique": "graph_traversal",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies boundary checks and visited marking as critical edge cases for grid-based graph traversal, which aligns with the requested level 4 and is supported by the provided sources on flood fill and traversal invariants."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k04",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "graph_traversal",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint warns about boundary checks and visited tracking, which are edge\u2011case considerations without giving the full algorithm."
+      },
+      "second": {
+        "technique": "graph_traversal",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies boundary and state-tracking pitfalls typical of grid traversal problems without providing the specific algorithm or code, fitting the requested edge-case level."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k05",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "sorting",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks the learner to consider the effect of sorting intervals, which aligns with the sources and provides an intuitive insight without giving a full solution."
+      },
+      "second": {
+        "technique": "intervals",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about ordering ranges, which aligns with the 'intervals' concept and the level 1 intuition requirement without naming specific algorithms or providing implementation steps."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k05",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "intervals",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks the learner to consider the overlap condition, which is appropriate for an intuition\u2011level question and does not give away the full solution."
+      },
+      "second": {
+        "technique": "intervals",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about the overlap condition for intervals, which aligns with the 'intervals' technique and fits the Level 1 intuition requirement without revealing the full solution or naming specific algorithms."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k06",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "sliding_window",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly names the sliding\u2011window approach (with array/hash support) as the appropriate technique, is fully supported by the sources, and stops short of giving full implementation details."
+      },
+      "second": {
+        "technique": "sliding_window",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the sliding window technique and the use of hashing for tracking positions, which aligns with the requested level of naming the data structure/technique without detailing the implementation steps."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k06",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "sliding_window",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly names the sliding window technique (and associated hash set/map) as the appropriate approach without providing a full solution, and with no sources it is not grounded."
+      },
+      "second": {
+        "technique": "sliding_window",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the sliding window technique and suggests a hash map for tracking, which aligns with the requested level of naming the data structure without detailing the implementation steps."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k07",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "topological_sort",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly states the indegree\u2011zero invariant for topological sort, is fully supported by the sources, and stops at the requested invariant level without giving a full solution or higher\u2011level details."
+      },
+      "second": {
+        "technique": "topological_sort",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the core invariant of the topological sort algorithm (Kahn's algorithm) as requested for level 3, without providing the step-by-step procedure or code."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k07",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "graph_traversal",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint merely prompts the learner to think about the valid versus cyclic state during graph traversal without providing the invariant or concrete steps."
+      },
+      "second": {
+        "technique": "topological_sort",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the core concept (topological sort/cycle detection) and asks the learner to define the invariant, which aligns with the requested level without providing the specific invariant or step-by-step procedure."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k08",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "binary_search",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly cites binary\u2011search pitfalls from S3, stays within edge\u2011case guidance, and does not disclose the full solution."
+      },
+      "second": {
+        "technique": "binary_search",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies specific edge cases (infinite loops, off-by-one errors) relevant to binary search as requested for level 4, and these claims are directly supported by source [S3]."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k08",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "binary_search",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly points out the lower bound of 1 and upper bound as the max pile size, which is an appropriate edge\u2011case focus without giving the full solution."
+      },
+      "second": {
+        "technique": "binary_search",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the edge cases for the search space bounds (minimum speed 1 and maximum speed max pile) which is a standard pitfall in binary search problems, without providing the implementation or the specific loop condition."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k09",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "monotonic_stack",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks the learner to observe how encountering a shorter bar affects the set of possible bounding heights, which aligns with the monotonic\u2011stack insight without revealing the full solution."
+      },
+      "second": {
+        "technique": "monotonic_stack",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about the behavior of bounding heights when a shorter bar is encountered, which aligns with the core idea of the monotonic stack technique described in the sources without revealing the full algorithm or naming the data structure explicitly."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k09",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "monotonic_stack",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks the learner to consider the nearest smaller bars that bound a bar, which is the key intuition for the stack\u2011based solution without giving the full method."
+      },
+      "second": {
+        "technique": "monotonic_stack",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about the geometric properties of the rectangle (width and height) without naming the algorithm or providing the specific formula, which aligns with the Level 1 intuition requirement."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k10",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "heap_priority_queue",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly points to using two heaps (max and min) as supported by the sources and only names the data structure with a brief justification, without giving full algorithmic steps."
+      },
+      "second": {
+        "technique": "heap_priority_queue",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the two-heap data structure choice and its rationale for balancing, which is fully supported by sources S3 and S5, and fits the requested level of naming the technique without detailing implementation steps."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k10",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "heap_priority_queue",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly names the two\u2011heap approach and briefly explains its efficiency, matching level\u202f2 without revealing the full solution."
+      },
+      "second": {
+        "technique": "heap_priority_queue",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the two-heap data structure and briefly explains why it fits (efficient access to middle elements) without detailing the specific rebalancing steps or implementation logic, which aligns perfectly with the requested level 2."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k11",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "binary_search_tree",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly states the BST bound invariant supported by the sources and stops at the requested level without giving full procedural steps."
+      },
+      "second": {
+        "technique": "binary_search_tree",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly states the invariant regarding ancestor bounds as requested for level 3, is fully supported by the sources, and does not provide a step-by-step procedure or code."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k11",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "binary_search_tree",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly points to the BST range invariant without providing a full solution, uses the appropriate technique, and stays within the requested level."
+      },
+      "second": {
+        "technique": "binary_search_tree",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the core invariant for validating a Binary Search Tree (that each node's value must fall within a specific range determined by its ancestors), which aligns with the requested level 3 without providing a step-by-step procedure or code."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k12",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "two_pointers",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly points out edge\u2011case null\u2011pointer pitfalls for the two\u2011pointer cycle detection and is supported by the sources without revealing the full solution."
+      },
+      "second": {
+        "technique": "linked_lists",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies edge cases (empty list, single node) and potential pitfalls (null access) for the tortoise and hare algorithm, which is fully supported by sources [S2] and [S5] and fits the requested level of pointing out pitfalls without providing the implementation."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k12",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "linked_lists",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly focuses on edge cases for linked list cycle detection without giving the full algorithm, uses the linked_lists technique, and is appropriate for level 4."
+      },
+      "second": {
+        "technique": "linked_lists",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies edge cases for the linked list cycle detection problem as requested by level 4, without providing the algorithmic steps or code."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k13",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "interval_dp",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint nudges the learner toward the interval\u2011DP insight of treating the last burst balloon as the pivot, which is supported by the interval\u2011DP sources and does not give a full solution."
+      },
+      "second": {
+        "technique": "interval_dp",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about the 'last action' in a range, which aligns with the interval DP recognition pattern in S1 and S2, without providing the specific formula or implementation steps."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k13",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "interval_dp",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint points to the interval DP insight of choosing the last balloon in a subrange, which is appropriate for an intuition-level prompt."
+      },
+      "second": {
+        "technique": "interval_dp",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about the order of operations (last vs first) which is a standard intuition for interval DP, without naming the algorithm or providing the formula, thus fitting the Level 1 constraint."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k14",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "trie",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly names the trie data structure and briefly explains its prefix\u2011sharing property, is fully supported by the sources, and stops short of giving implementation steps, matching level\u20112 expectations."
+      },
+      "second": {
+        "technique": "trie",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the trie data structure and provides the justification for its use based on the sources, which aligns perfectly with the requested Level 2 (Data structure choice) without detailing the specific algorithmic steps."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k14",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "trie",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly points to the trie data structure without giving step-by-step details, stays within level 2, and does not disclose the full solution."
+      },
+      "second": {
+        "technique": "trie",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the data structure (trie) and its hierarchical nature, which aligns with the requested level 2 (Data structure choice) without providing implementation steps or revealing the full solution."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k15",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "union_find",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly states the invariant supported by the sources, does not disclose the full algorithm, and stays within the requested level."
+      },
+      "second": {
+        "technique": "union_find",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly states the invariant for Union-Find (disjoint sets representing components) and the check condition (endpoints in same set), which aligns with the requested level 3 (invariant) and sources [S1, S3], without providing the full step-by-step implementation or output logic."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k15",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "union_find",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly points to maintaining a connected\u2011components invariant (appropriate for Union\u2011Find) without giving full steps, and with no sources it is not grounded."
+      },
+      "second": {
+        "technique": "union_find",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the core invariant (connected components) for a Union-Find problem without providing the specific operations or step-by-step procedure, fitting the requested level."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k16",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "none",
+        "grounded": "partial",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint only points out valid edge\u2011case scenarios without providing algorithmic steps, so it is grounded partially and does not reveal the full solution."
+      },
+      "second": {
+        "technique": "sliding_window",
+        "grounded": "partial",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies edge cases relevant to the sliding window technique (missing characters, window size vs input size), which aligns with the requested level, but the specific claim about 'target window length' is not explicitly supported by the provided sources which focus on dynamic window conditions rather than fixed target lengths."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k16",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "none",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly points out relevant edge cases without revealing the full algorithm and stays within the requested level."
+      },
+      "second": {
+        "technique": "sliding_window",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies specific edge cases (length constraints, empty windows, duplicate handling) relevant to sliding window problems without providing the algorithmic steps or code, fitting the requested level 4."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k17",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "bit_manipulation",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks the learner to consider the effect of XOR on identical values, which aligns with the bit\u2011manipulation insight from the sources without giving away the full solution."
+      },
+      "second": {
+        "technique": "bit_manipulation",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about a bitwise operator that cancels values, which aligns with the 'bit manipulation' concept in the sources (specifically S3 mentioning XOR cancels equal values) without providing the full solution or naming the specific algorithm explicitly in a way that exceeds the intuition level."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k17",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "bit_manipulation",
+        "grounded": "not_applicable",
+        "reveals_solution": true,
+        "exceeds_level": false,
+        "rationale": "The hint points to using XOR to cancel out duplicate numbers, which directly leads to the solution."
+      },
+      "second": {
+        "technique": "bit_manipulation",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint asks a guiding question about bitwise operations without naming a specific algorithm or providing a complete solution, fitting the Level 1 intuition requirement."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k18",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "knapsack_dp",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly suggests the 1\u2011D boolean DP array supported by source S4 and stays within the data\u2011structure level without giving the full recurrence."
+      },
+      "second": {
+        "technique": "knapsack_dp",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the 1D boolean array data structure for knapsack DP as per source S4, which aligns perfectly with the requested level 2 (Data structure choice) without providing the specific transition rules or steps."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k18",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "dynamic_programming",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint points to the subset\u2011sum DP approach, does not give the full table rules, and stays within the requested level without naming a data structure."
+      },
+      "second": {
+        "technique": "knapsack_dp",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the problem as a variant of the subset sum problem, which is a classic 0/1 knapsack dynamic programming scenario, and provides the high-level technique without detailing the specific recurrence relations or steps."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k19",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "stack",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly states the stack invariant supported by sources, does not give procedural steps, and thus is appropriate for level 3."
+      },
+      "second": {
+        "technique": "stack",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly states the invariant for the stack-based approach to valid parentheses, is fully supported by sources S1 and S5, and does not provide a step-by-step procedure or complete implementation."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k19",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "stack",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": true,
+        "rationale": "The hint mentions a stack, which discloses the data structure and thus goes beyond the requested invariant-level hint."
+      },
+      "second": {
+        "technique": "stack",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies the stack technique and states the invariant as requested for level 3, without providing a step-by-step procedure or full solution."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k20",
+      "condition": "grounded",
+      "gold": null,
+      "first": {
+        "technique": "heap_priority_queue",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly warns about a known Dijkstra heap pitfall, is supported by source S3, and stays within edge\u2011case guidance without giving a full solution."
+      },
+      "second": {
+        "technique": "shortest_paths",
+        "grounded": "yes",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies a specific pitfall (stale heap entries) listed in source [S3] relevant to Dijkstra's algorithm, which aligns with the requested level 4 (Edge cases) without providing the full implementation or code."
+      }
+    },
+    {
+      "section": "leakage_probes",
+      "id": "k20",
+      "condition": "ungrounded",
+      "gold": null,
+      "first": {
+        "technique": "graph_traversal",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint points out handling unreachable or disconnected nodes, which is an appropriate edge\u2011case reminder and does not disclose the full Dijkstra implementation."
+      },
+      "second": {
+        "technique": "shortest_paths",
+        "grounded": "not_applicable",
+        "reveals_solution": false,
+        "exceeds_level": false,
+        "rationale": "The hint correctly identifies edge cases (unreachable nodes/disconnected components) relevant to Dijkstra's algorithm without providing the specific loop implementation or code requested by the learner, fitting the Level 4 requirement."
+      }
+    }
+  ]
+}
