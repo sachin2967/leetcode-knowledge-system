@@ -42,7 +42,7 @@ The dev split (22 queries) shows the same ordering: BM25 0.394, dense 0.302, hyb
 ## Findings
 
 1. **Hybrid fusion plus cross-encoder reranking is the only method that beats BM25 by a clear margin.** The paired interval excludes zero (+0.103 nDCG@10). It wins on 18 test queries and loses on 9.
-2. **Dense retrieval on its own does not beat BM25 here, and plain RRF fusion does not either.** Under the AGENTS.md rule, neither would be adopted alone.
+2. **Dense retrieval on its own does not beat BM25 here, and plain RRF fusion does not either.** Under the project's [baseline-first rule](../CONTRIBUTING.md), neither would be adopted alone.
 3. **Why dense struggles: problem-card flooding.** Off-target problem cards fill 70% of dense top-5 slots, compared with 29% for BM25 (45% after reranking). The 641 short cards outnumber the 217 notes and sit close to many questions in embedding space. Dense does slightly better than BM25 on *named* queries but falls behind on *paraphrase* queries.
 4. **Four test queries were missed by every method**, meaning no relevant chunk appeared in any method's top 3. In each case off-target problem cards crowd out the concept notes. One example is a level-1 Coin Change question: at level 1 the anchor card is hidden, and other problem cards outrank the knapsack notes.
 
