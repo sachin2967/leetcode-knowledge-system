@@ -2,7 +2,6 @@
 
 **Reports:** [`generation_report_test_v2.json`](../data/sample/generation_report_test_v2.json) ·
 [`judge_agreement_test_v2.json`](../data/sample/judge_agreement_test_v2.json) ·
-[`generation_report_test_v2_gemma3-4b.json`](../data/sample/generation_report_test_v2_gemma3-4b.json) ·
 dev: [`generation_report_dev_v1.json`](../data/sample/generation_report_dev_v1.json),
 [`generation_report_dev_v2.json`](../data/sample/generation_report_dev_v2.json),
 [`judge_agreement_dev_v2.json`](../data/sample/judge_agreement_dev_v2.json)

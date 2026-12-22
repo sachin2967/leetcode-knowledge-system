@@ -1,4 +1,4 @@
-# Instructions for future agents
+# Development guidelines
 
 Read [docs/BRD.md](docs/BRD.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [docs/CONCEPT_TAXONOMY.md](docs/CONCEPT_TAXONOMY.md) before changing product behavior. The master BRD is Version 2.0, 12 October 2026; these files are the repository contract for Project 1. If they conflict, document the discrepancy and resolve it explicitly before changing scope.
 
@@ -47,5 +47,3 @@ python -m streamlit run streamlit_app/app.py --server.address 127.0.0.1 --server
 M6 entry points are `src.api.app:app` and `streamlit_app/app.py`. The UI calls the API; keep domain logic in the existing packages. `/docs` exposes the request/response contracts. Demo mode is offline; public mode makes an explicit public recent-accept request without persisting history. Tests must mock that boundary.
 
 Bind both services to loopback. Personal import and retrieval require explicit owner acknowledgement, but this is a trusted local tool, not authenticated multi-user hosting. Import sources are relative to ignored `data/raw/`; no arbitrary absolute server paths or code uploads are accepted. Never add real personal-code fixtures.
-
-Commit and push each completed milestone and major change to the configured GitHub remote after applicable local checks. Preserve user changes, use normal pushes, and never force-push or amend without explicit authorization.
